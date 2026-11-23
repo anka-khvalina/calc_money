@@ -1,128 +1,128 @@
-mt_date,fid,ps_id,home,away,score,status,fxdate,href
-2026-08-15,4909448,1632358406,Sevilla FC,Rayo Vallecano,2-1,FT,15.08,/tm_fixture/laliga-sevilla_fc-rayo_vallecano/4909448/
-2026-08-15,4909440,1632359429,Alavés,Getafe,3-0,FT,15.08,/tm_fixture/laliga-alav%C3%A9s-getafe/4909440/
-2026-08-16,4909444,1632359425,Espanyol,Levante,3-0,FT,16.08,/tm_fixture/laliga-espanyol-levante/4909444/
-2026-08-16,4909446,1632359426,Racing,Villarreal,2-2,FT,16.08,/tm_fixture/laliga-racing-villarreal/4909446/
-2026-08-17,4909443,1632358407,Dep. A Coruña,Elche CF,1-1,FT,17.08,/tm_fixture/laliga-dep._a_coruna-elche_cf/4909443/
-2026-08-19,4909441,1632359428,Atlético,Málaga CF,2-0,FT,19.08,/tm_fixture/laliga-atl%C3%A9tico-malaga_cf/4909441/
-2026-08-20,4909476,1632985448,Rayo Vallecano,Alavés,1-1,FT,20.08,/tm_fixture/laliga-rayo_vallecano-alav%C3%A9s/4909476/
-2026-08-21,4909470,1633550441,Real Betis,Real Sociedad,1-0,FT,21.08,/tm_fixture/laliga-real_betis-real_sociedad/4909470/
-2026-08-22,4909472,1633668744,Espanyol,Real Madrid,1-2,FT,22.08,/tm_fixture/laliga-espanyol-real_madrid/4909472/
-2026-08-22,4909477,1633663881,Valencia,Celta,0-0,FT,22.08,/tm_fixture/laliga-valencia-celta/4909477/
-2026-08-22,4909468,1633642520,Athletic Club,Sevilla FC,1-3,FT,22.08,/tm_fixture/laliga-athletic_club-sevilla_fc/4909468/
-2026-08-23,4909471,1633707536,Elche CF,Barcelona,0-5,FT,23.08,/tm_fixture/laliga-elche_cf-barcelona/4909471/
-2026-08-23,4909473,1632983562,Getafe,Racing,1-0,FT,23.08,/tm_fixture/laliga-getafe-racing/4909473/
-2026-08-23,4909469,1633709350,Atlético,Villarreal,2-2,FT,23.08,/tm_fixture/laliga-atl%C3%A9tico-villarreal/4909469/
-2026-08-24,4909474,1633731080,Málaga CF,Dep. A Coruña,1-1,FT,24.08,/tm_fixture/laliga-malaga_cf-dep._a_coruna/4909474/
-2026-08-24,4909475,1633731178,CA Osasuna,Levante,0-0,FT,24.08,/tm_fixture/laliga-ca_osasuna-levante/4909475/
-2026-08-25,4909449,1632362568,Valencia,Real Betis,0-1,FT,25.08,/tm_fixture/laliga-valencia-real_betis/4909449/
-2026-08-26,4909447,1632358405,Real Madrid,Real Sociedad,4-1,FT,26.08,/tm_fixture/laliga-real_madrid-real_sociedad/4909447/
-2026-08-27,4909445,1632362569,Barcelona,Athletic Club,2-0,FT,27.08,/tm_fixture/laliga-barcelona-athletic_club/4909445/
-2026-08-27,4909442,1632359427,Celta,CA Osasuna,1-2,FT,27.08,/tm_fixture/laliga-celta-ca_osasuna/4909442/
-2026-08-28,4909478,1634444746,Alavés,Villarreal,1-0,FT,28.08,/tm_fixture/laliga-alav%C3%A9s-villarreal/4909478/
-2026-08-28,4909484,1634444745,Racing,Elche CF,3-2,FT,28.08,/tm_fixture/laliga-racing-elche_cf/4909484/
-2026-08-29,4909487,1634444747,Sevilla FC,Atlético,1-3,FT,29.08,/tm_fixture/laliga-sevilla_fc-atl%C3%A9tico/4909487/
-2026-08-29,4909486,1634425793,Real Sociedad,Espanyol,2-1,FT,29.08,/tm_fixture/laliga-real_sociedad-espanyol/4909486/
-2026-08-29,4909482,1634425792,Levante,Real Betis,5-2,FT,29.08,/tm_fixture/laliga-levante-real_betis/4909482/
-2026-08-30,4909479,1634440428,Celta,Athletic Club,0-2,FT,30.08,/tm_fixture/laliga-celta-athletic_club/4909479/
-2026-08-30,4909480,1634425795,Dep. A Coruña,Valencia,3-1,FT,30.08,/tm_fixture/laliga-dep._a_coruna-valencia/4909480/
-2026-08-30,4909485,1634425794,Real Madrid,Málaga CF,4-0,FT,30.08,/tm_fixture/laliga-real_madrid-malaga_cf/4909485/
-2026-08-31,4909481,1634444748,Barcelona,Rayo Vallecano,5-2,FT,31.08,/tm_fixture/laliga-barcelona-rayo_vallecano/4909481/
-2026-08-31,4909483,1634440429,CA Osasuna,Getafe,1-0,FT,31.08,/tm_fixture/laliga-ca_osasuna-getafe/4909483/
-2026-09-03,4909566,1634440430,Real Sociedad,Celta,0-0,FT,03.09,/tm_fixture/laliga-real_sociedad-celta/4909566/
-2026-09-04,4909498,1634471644,Real Betis,Real Madrid,1-0,FT,04.09,/tm_fixture/laliga-real_betis-real_madrid/4909498/
-2026-09-05,4909505,1634606481,Villarreal,Dep. A Coruña,2-3,FT,05.09,/tm_fixture/laliga-villarreal-dep._a_coruna/4909505/
-2026-09-05,4909503,1634603252,Rayo Vallecano,Racing,3-2,FT,05.09,/tm_fixture/laliga-rayo_vallecano-racing/4909503/
-2026-09-05,4909497,1634585066,Athletic Club,Atlético,3-0,FT,05.09,/tm_fixture/laliga-athletic_club-atl%C3%A9tico/4909497/
-2026-09-06,4909500,1634659787,Espanyol,Sevilla FC,1-1,FT,06.09,/tm_fixture/laliga-espanyol-sevilla_fc/4909500/
-2026-09-06,4909496,1634665835,Alavés,CA Osasuna,5-2,FT,06.09,/tm_fixture/laliga-alav%C3%A9s-ca_osasuna/4909496/
-2026-09-06,4909502,1634659755,Málaga CF,Levante,0-0,FT,06.09,/tm_fixture/laliga-malaga_cf-levante/4909502/
-2026-09-06,4909504,1634659718,Valencia,Barcelona,0-5,FT,06.09,/tm_fixture/laliga-valencia-barcelona/4909504/
-2026-09-07,4909499,1634713377,Elche CF,Real Sociedad,2-3,FT,07.09,/tm_fixture/laliga-elche_cf-real_sociedad/4909499/
-2026-09-07,4909501,1634713358,Getafe,Celta,1-1,FT,07.09,/tm_fixture/laliga-getafe-celta/4909501/
-2026-09-11,4909532,1635205014,Sevilla FC,Valencia,1-0,FT,11.09,/tm_fixture/laliga-sevilla_fc-valencia/4909532/
-2026-09-12,4909530,1635205107,Real Madrid,Rayo Vallecano,4-1,FT,12.09,/tm_fixture/laliga-real_madrid-rayo_vallecano/4909530/
-2026-09-12,4909524,1635205097,Athletic Club,Elche CF,1-1,FT,12.09,/tm_fixture/laliga-athletic_club-elche_cf/4909524/
-2026-09-12,4909528,1635204982,CA Osasuna,Espanyol,0-2,FT,12.09,/tm_fixture/laliga-ca_osasuna-espanyol/4909528/
-2026-09-12,4909529,1635205015,Racing,Alavés,2-1,FT,12.09,/tm_fixture/laliga-racing-alav%C3%A9s/4909529/
-2026-09-13,4909531,1635208802,Real Sociedad,Atlético,0-3,FT,13.09,/tm_fixture/laliga-real_sociedad-atl%C3%A9tico/4909531/
-2026-09-13,4909526,1635208789,Getafe,Dep. A Coruña,1-1,FT,13.09,/tm_fixture/laliga-getafe-dep._a_coruna/4909526/
-2026-09-13,4909527,1635205013,Levante,Barcelona,2-4,FT,13.09,/tm_fixture/laliga-levante-barcelona/4909527/
-2026-09-13,4909525,1635208790,Celta,Málaga CF,1-1,FT,13.09,/tm_fixture/laliga-celta-malaga_cf/4909525/
-2026-09-14,4909533,1635205192,Villarreal,Real Betis,1-2,FT,14.09,/tm_fixture/laliga-villarreal-real_betis/4909533/
-2026-09-15,4909564,1635334118,Elche CF,Real Madrid,2-3,FT,15.09,/tm_fixture/laliga-elche_cf-real_madrid/4909564/
-2026-09-15,4909560,1635334080,Alavés,Valencia,0-1,FT,15.09,/tm_fixture/laliga-alav%C3%A9s-valencia/4909560/
-2026-09-15,4909625,1635334563,Rayo Vallecano,Espanyol,2-1,FT,15.09,/tm_fixture/laliga-rayo_vallecano-espanyol/4909625/
-2026-09-16,4909565,1635452333,Barcelona,Racing,7-2,FT,16.09,/tm_fixture/laliga-barcelona-racing/4909565/
-2026-09-16,4909561,1635414328,Atlético,CA Osasuna,4-0,FT,16.09,/tm_fixture/laliga-atl%C3%A9tico-ca_osasuna/4909561/
-2026-09-16,4909563,1635414329,Dep. A Coruña,Sevilla FC,0-1,FT,16.09,/tm_fixture/laliga-dep._a_coruna-sevilla_fc/4909563/
-2026-09-17,4909624,1635494124,Málaga CF,Villarreal,1-3,FT,17.09,/tm_fixture/laliga-malaga_cf-villarreal/4909624/
-2026-09-17,4909562,1635494084,Real Betis,Getafe,1-0,FT,17.09,/tm_fixture/laliga-real_betis-getafe/4909562/
-2026-09-18,4909612,1635809669,Espanyol,Elche CF,1-3,FT,18.09,/tm_fixture/laliga-espanyol-elche_cf/4909612/
-2026-09-19,4909615,1635919085,Sevilla FC,Barcelona,1-3,FT,19.09,/tm_fixture/laliga-sevilla_fc-barcelona/4909615/
-2026-09-19,4909610,1635918931,Celta,Racing,5-0,FT,19.09,/tm_fixture/laliga-celta-racing/4909610/
-2026-09-19,4909608,1635909026,Athletic Club,Alavés,0-0,FT,19.09,/tm_fixture/laliga-athletic_club-alav%C3%A9s/4909608/
-2026-09-19,4909614,1635870527,CA Osasuna,Rayo Vallecano,1-1,FT,19.09,/tm_fixture/laliga-ca_osasuna-rayo_vallecano/4909614/
-2026-09-20,4909616,1635992346,Valencia,Real Sociedad,2-3,FT,20.09,/tm_fixture/laliga-valencia-real_sociedad/4909616/
-2026-09-20,4909611,1635995377,Dep. A Coruña,Real Betis,1-1,FT,20.09,/tm_fixture/laliga-dep._a_coruna-real_betis/4909611/
-2026-09-20,4909617,1635992345,Villarreal,Levante,3-1,FT,20.09,/tm_fixture/laliga-villarreal-levante/4909617/
-2026-09-20,4909609,1635992344,Atlético,Real Madrid,2-1,FT,20.09,/tm_fixture/laliga-atl%C3%A9tico-real_madrid/4909609/
-2026-09-20,4909613,1635980529,Getafe,Málaga CF,1-0,FT,20.09,/tm_fixture/laliga-getafe-malaga_cf/4909613/
-2026-10-09,4909723,1636739062,Málaga CF,Espanyol,1-1,FT,09.10,/tm_fixture/laliga-malaga_cf-espanyol/4909723/
-2026-10-10,4909726,1636760042,Real Madrid,Villarreal,1-0,FT,10.10,/tm_fixture/laliga-real_madrid-villarreal/4909726/
-2026-10-10,4909721,1636738966,Barcelona,Getafe,3-0,FT,10.10,/tm_fixture/laliga-barcelona-getafe/4909721/
-2026-10-10,4909718,1636739064,Alavés,Atlético,1-2,FT,10.10,/tm_fixture/laliga-alav%C3%A9s-atl%C3%A9tico/4909718/
-2026-10-11,4909724,1636769009,Racing,Valencia,2-2,FT,11.10,/tm_fixture/laliga-racing-valencia/4909724/
-2026-10-11,4909719,1636739065,Real Betis,CA Osasuna,5-2,FT,11.10,/tm_fixture/laliga-real_betis-ca_osasuna/4909719/
-2026-10-11,4909727,1636760043,Real Sociedad,Dep. A Coruña,3-2,FT,11.10,/tm_fixture/laliga-real_sociedad-dep._a_coruna/4909727/
-2026-10-11,4909720,1636734375,Elche CF,Celta,0-0,FT,11.10,/tm_fixture/laliga-elche_cf-celta/4909720/
-2026-10-12,4909722,1636769010,Levante,Sevilla FC,3-3,FT,12.10,/tm_fixture/laliga-levante-sevilla_fc/4909722/
-2026-10-16,4909730,1637159039,Dep. A Coruña,Levante,1-1,FT,16.10,/tm_fixture/laliga-dep._a_coruna-levante/4909730/
-2026-10-17,4909736,1637159042,Valencia,Athletic Club,0-0,FT,17.10,/tm_fixture/laliga-valencia-athletic_club/4909736/
-2026-10-17,4909728,1637158333,Real Betis,Barcelona,2-5,FT,17.10,/tm_fixture/laliga-real_betis-barcelona/4909728/
-2026-10-17,4909737,1637159040,Villarreal,Elche CF,0-0,FT,17.10,/tm_fixture/laliga-villarreal-elche_cf/4909737/
-2026-10-17,4909731,1637158332,Espanyol,Atlético,0-1,FT,17.10,/tm_fixture/laliga-espanyol-atl%C3%A9tico/4909731/
-2026-10-18,4909735,1637157181,Real Madrid,Sevilla FC,4-1,FT,18.10,/tm_fixture/laliga-real_madrid-sevilla_fc/4909735/
-2026-10-18,4909733,1637159045,Málaga CF,Real Sociedad,2-5,FT,18.10,/tm_fixture/laliga-malaga_cf-real_sociedad/4909733/
-2026-10-18,4909729,1637157180,Celta,Alavés,2-1,FT,18.10,/tm_fixture/laliga-celta-alav%C3%A9s/4909729/
-2026-10-18,4909734,1637159044,CA Osasuna,Racing,2-0,FT,18.10,/tm_fixture/laliga-ca_osasuna-racing/4909734/
-2026-10-19,4909732,1637158334,Getafe,Rayo Vallecano,1-1,FT,19.10,/tm_fixture/laliga-getafe-rayo_vallecano/4909732/
-2026-10-23,4918415,1638087073,Alavés,Málaga CF,1-1,FT,23.10,/tm_fixture/laliga-alav%C3%A9s-malaga_cf/4918415/
-2026-10-24,4918417,1638180866,Atlético,Dep. A Coruña,1-0,FT,24.10,/tm_fixture/laliga-atl%C3%A9tico-dep._a_coruna/4918417/
-2026-10-24,4918424,1638176984,Valencia,Villarreal,1-2,FT,24.10,/tm_fixture/laliga-valencia-villarreal/4918424/
-2026-10-24,4918420,1638164833,Racing,Espanyol,2-1,FT,24.10,/tm_fixture/laliga-racing-espanyol/4918420/
-2026-10-24,4918421,1638142183,Rayo Vallecano,Elche CF,0-3,FT,24.10,/tm_fixture/laliga-rayo_vallecano-elche_cf/4918421/
-2026-10-25,4918419,1638210556,Barcelona,Real Madrid,1-2,FT,25.10,/tm_fixture/laliga-barcelona-real_madrid/4918419/
-2026-10-25,4918422,1638210555,Real Sociedad,Levante,2-1,FT,25.10,/tm_fixture/laliga-real_sociedad-levante/4918422/
-2026-10-25,4918418,1638204461,Celta,Real Betis,0-0,FT,25.10,/tm_fixture/laliga-celta-real_betis/4918418/
-2026-10-25,4918416,1638210554,Athletic Club,Getafe,4-0,FT,25.10,/tm_fixture/laliga-athletic_club-getafe/4918416/
-2026-10-26,4918423,1638204682,Sevilla FC,CA Osasuna,2-0,FT,26.10,/tm_fixture/laliga-sevilla_fc-ca_osasuna/4918423/
-2026-10-30,4918434,1638595628,Villarreal,Espanyol,0-1,FT,30.10,/tm_fixture/laliga-villarreal-espanyol/4918434/
-2026-10-31,4918429,1638698300,Barcelona,Alavés,6-1,FT,31.10,/tm_fixture/laliga-barcelona-alav%C3%A9s/4918429/
-2026-10-31,4918426,1638693703,Real Betis,Málaga CF,2-1,FT,31.10,/tm_fixture/laliga-real_betis-malaga_cf/4918426/
-2026-10-31,4918433,1638676269,Rayo Vallecano,Celta,3-0,FT,31.10,/tm_fixture/laliga-rayo_vallecano-celta/4918433/
-2026-10-31,4918431,1638653668,Levante,Atlético,0-2,FT,31.10,/tm_fixture/laliga-levante-atl%C3%A9tico/4918431/
-2026-11-01,4918425,1638746445,Athletic Club,Real Sociedad,2-1,FT,01.11,/tm_fixture/laliga-athletic_club-real_sociedad/4918425/
-2026-11-01,4918428,1638745635,Elche CF,Valencia,0-1,FT,01.11,/tm_fixture/laliga-elche_cf-valencia/4918428/
-2026-11-01,4918432,1638738319,Racing,Real Madrid,0-3,FT,01.11,/tm_fixture/laliga-racing-real_madrid/4918432/
-2026-11-01,4918430,1638738252,Getafe,Sevilla FC,3-1,FT,01.11,/tm_fixture/laliga-getafe-sevilla_fc/4918430/
-2026-11-02,4918427,1638746446,Dep. A Coruña,CA Osasuna,2-1,FT,02.11,/tm_fixture/laliga-dep._a_coruna-ca_osasuna/4918427/
-2026-11-06,4918442,1639121172,Sevilla FC,Alavés,0-0,FT,06.11,/tm_fixture/laliga-sevilla_fc-alav%C3%A9s/4918442/
-2026-11-07,4918443,1639227168,Valencia,Real Madrid,0-3,FT,07.11,/tm_fixture/laliga-valencia-real_madrid/4918443/
-2026-11-07,4918440,1639216441,CA Osasuna,Athletic Club,1-1,FT,07.11,/tm_fixture/laliga-ca_osasuna-athletic_club/4918440/
-2026-11-07,4918438,1639210924,Espanyol,Dep. A Coruña,0-0,FT,07.11,/tm_fixture/laliga-espanyol-dep._a_coruna/4918438/
-2026-11-07,4918439,1639183559,Málaga CF,Racing,1-2,FT,07.11,/tm_fixture/laliga-malaga_cf-racing/4918439/
-2026-11-08,4918435,1639275628,Atlético,Barcelona,1-2,FT,08.11,/tm_fixture/laliga-atl%C3%A9tico-barcelona/4918435/
-2026-11-08,4918436,1639273737,Celta,Levante,0-0,FT,08.11,/tm_fixture/laliga-celta-levante/4918436/
-2026-11-08,4918444,1639275270,Villarreal,Getafe,2-0,FT,08.11,/tm_fixture/laliga-villarreal-getafe/4918444/
-2026-11-08,4918441,1639270423,Real Sociedad,Rayo Vallecano,1-0,FT,08.11,/tm_fixture/laliga-real_sociedad-rayo_vallecano/4918441/
-2026-11-08,4918437,1639256627,Elche CF,Real Betis,0-2,FT,08.11,/tm_fixture/laliga-elche_cf-real_betis/4918437/
-2026-11-20,4918446,1639848676,Athletic Club,Espanyol,0-1,FT,20.11,/tm_fixture/laliga-athletic_club-espanyol/4918446/
-2026-11-21,4918453,1639848675,Real Madrid,Celta,2-1,FT,21.11,/tm_fixture/laliga-real_madrid-celta/4918453/
-2026-11-21,4918454,1639848576,Sevilla FC,Real Betis,1-1,FT,21.11,/tm_fixture/laliga-sevilla_fc-real_betis/4918454/
-2026-11-21,4918452,1639848677,Rayo Vallecano,Valencia,0-1,FT,21.11,/tm_fixture/laliga-rayo_vallecano-valencia/4918452/
-2026-11-21,4918445,1639848577,Alavés,Dep. A Coruña,3-1,FT,21.11,/tm_fixture/laliga-alav%C3%A9s-dep._a_coruna/4918445/
-2026-11-22,4918448,1639848486,Getafe,Atlético,0-3,FT,22.11,/tm_fixture/laliga-getafe-atl%C3%A9tico/4918448/
-2026-11-22,4918450,1639848487,CA Osasuna,Málaga CF,1-0,FT,22.11,/tm_fixture/laliga-ca_osasuna-malaga_cf/4918450/
-2026-11-22,4918451,1639848578,Racing,Real Sociedad,3-2,FT,22.11,/tm_fixture/laliga-racing-real_sociedad/4918451/
-2026-11-22,4918447,1639848579,Barcelona,Villarreal,3-2,FT,22.11,/tm_fixture/laliga-barcelona-villarreal/4918447/
+mt_date,match_id,fid,ps_id,home,away,score,status,fxdate,href,db_home,db_away,db_date_was,date_updated
+2026-08-15,14066,4909448,1632358406,Sevilla FC,Rayo Vallecano,2-1,FT,15.08,/tm_fixture/laliga-sevilla_fc-rayo_vallecano/4909448/,Sevilla,Vallecano,,no_change
+2026-08-15,14065,4909440,1632359429,Alavés,Getafe,3-0,FT,15.08,/tm_fixture/laliga-alav%C3%A9s-getafe/4909440/,Alaves,Getafe,,no_change
+2026-08-16,14068,4909444,1632359425,Espanyol,Levante,3-0,FT,16.08,/tm_fixture/laliga-espanyol-levante/4909444/,Espanol,Levante,,no_change
+2026-08-16,14067,4909446,1632359426,Racing,Villarreal,2-2,FT,16.08,/tm_fixture/laliga-racing-villarreal/4909446/,Racing,Villarreal,,no_change
+2026-08-17,14070,4909443,1632358407,Dep. A Coruña,Elche CF,1-1,FT,17.08,/tm_fixture/laliga-dep._a_coruna-elche_cf/4909443/,Deportivo,Elche,,no_change
+2026-08-19,14071,4909441,1632359428,Atlético,Málaga CF,2-0,FT,19.08,/tm_fixture/laliga-atl%C3%A9tico-malaga_cf/4909441/,Ath Madrid,Malaga,,no_change
+2026-08-20,14072,4909476,1632985448,Rayo Vallecano,Alavés,1-1,FT,20.08,/tm_fixture/laliga-rayo_vallecano-alav%C3%A9s/4909476/,Vallecano,Alaves,,no_change
+2026-08-21,14073,4909470,1633550441,Real Betis,Real Sociedad,1-0,FT,21.08,/tm_fixture/laliga-real_betis-real_sociedad/4909470/,Betis,Sociedad,,no_change
+2026-08-22,14076,4909472,1633668744,Espanyol,Real Madrid,1-2,FT,22.08,/tm_fixture/laliga-espanyol-real_madrid/4909472/,Espanol,Real Madrid,,no_change
+2026-08-22,14075,4909477,1633663881,Valencia,Celta,0-0,FT,22.08,/tm_fixture/laliga-valencia-celta/4909477/,Valencia,Celta,,no_change
+2026-08-22,14074,4909468,1633642520,Athletic Club,Sevilla FC,1-3,FT,22.08,/tm_fixture/laliga-athletic_club-sevilla_fc/4909468/,Ath Bilbao,Sevilla,,no_change
+2026-08-23,14079,4909471,1633707536,Elche CF,Barcelona,0-5,FT,23.08,/tm_fixture/laliga-elche_cf-barcelona/4909471/,Elche,Barcelona,,no_change
+2026-08-23,14078,4909473,1632983562,Getafe,Racing,1-0,FT,23.08,/tm_fixture/laliga-getafe-racing/4909473/,Getafe,Racing,,no_change
+2026-08-23,14077,4909469,1633709350,Atlético,Villarreal,2-2,FT,23.08,/tm_fixture/laliga-atl%C3%A9tico-villarreal/4909469/,Ath Madrid,Villarreal,,no_change
+2026-08-24,14081,4909474,1633731080,Málaga CF,Dep. A Coruña,1-1,FT,24.08,/tm_fixture/laliga-malaga_cf-dep._a_coruna/4909474/,Malaga,Deportivo,,no_change
+2026-08-24,14080,4909475,1633731178,CA Osasuna,Levante,0-0,FT,24.08,/tm_fixture/laliga-ca_osasuna-levante/4909475/,Osasuna,Levante,,no_change
+2026-08-25,14082,4909449,1632362568,Valencia,Real Betis,0-1,FT,25.08,/tm_fixture/laliga-valencia-real_betis/4909449/,Valencia,Betis,,no_change
+2026-08-26,14083,4909447,1632358405,Real Madrid,Real Sociedad,4-1,FT,26.08,/tm_fixture/laliga-real_madrid-real_sociedad/4909447/,Real Madrid,Sociedad,,no_change
+2026-08-27,14084,4909445,1632362569,Barcelona,Athletic Club,2-0,FT,27.08,/tm_fixture/laliga-barcelona-athletic_club/4909445/,Barcelona,Ath Bilbao,,no_change
+2026-08-27,14069,4909442,1632359427,Celta,CA Osasuna,1-2,FT,27.08,/tm_fixture/laliga-celta-ca_osasuna/4909442/,Celta,Osasuna,,yes
+2026-08-28,14086,4909478,1634444746,Alavés,Villarreal,1-0,FT,28.08,/tm_fixture/laliga-alav%C3%A9s-villarreal/4909478/,Alaves,Villarreal,,no_change
+2026-08-28,14085,4909484,1634444745,Racing,Elche CF,3-2,FT,28.08,/tm_fixture/laliga-racing-elche_cf/4909484/,Racing,Elche,,no_change
+2026-08-29,14089,4909487,1634444747,Sevilla FC,Atlético,1-3,FT,29.08,/tm_fixture/laliga-sevilla_fc-atl%C3%A9tico/4909487/,Sevilla,Ath Madrid,,no_change
+2026-08-29,14088,4909486,1634425793,Real Sociedad,Espanyol,2-1,FT,29.08,/tm_fixture/laliga-real_sociedad-espanyol/4909486/,Sociedad,Espanol,,no_change
+2026-08-29,14087,4909482,1634425792,Levante,Real Betis,5-2,FT,29.08,/tm_fixture/laliga-levante-real_betis/4909482/,Levante,Betis,,no_change
+2026-08-30,14092,4909479,1634440428,Celta,Athletic Club,0-2,FT,30.08,/tm_fixture/laliga-celta-athletic_club/4909479/,Celta,Ath Bilbao,,no_change
+2026-08-30,14091,4909480,1634425795,Dep. A Coruña,Valencia,3-1,FT,30.08,/tm_fixture/laliga-dep._a_coruna-valencia/4909480/,Deportivo,Valencia,,no_change
+2026-08-30,14090,4909485,1634425794,Real Madrid,Málaga CF,4-0,FT,30.08,/tm_fixture/laliga-real_madrid-malaga_cf/4909485/,Real Madrid,Malaga,,no_change
+2026-08-31,14094,4909481,1634444748,Barcelona,Rayo Vallecano,5-2,FT,31.08,/tm_fixture/laliga-barcelona-rayo_vallecano/4909481/,Barcelona,Vallecano,,no_change
+2026-08-31,14093,4909483,1634440429,CA Osasuna,Getafe,1-0,FT,31.08,/tm_fixture/laliga-ca_osasuna-getafe/4909483/,Osasuna,Getafe,,no_change
+2026-09-03,14124,4909566,1634440430,Real Sociedad,Celta,0-0,FT,03.09,/tm_fixture/laliga-real_sociedad-celta/4909566/,Sociedad,Celta,,yes
+2026-09-04,14095,4909498,1634471644,Real Betis,Real Madrid,1-0,FT,04.09,/tm_fixture/laliga-real_betis-real_madrid/4909498/,Betis,Real Madrid,,no_change
+2026-09-05,14098,4909505,1634606481,Villarreal,Dep. A Coruña,2-3,FT,05.09,/tm_fixture/laliga-villarreal-dep._a_coruna/4909505/,Villarreal,Deportivo,,no_change
+2026-09-05,14097,4909503,1634603252,Rayo Vallecano,Racing,3-2,FT,05.09,/tm_fixture/laliga-rayo_vallecano-racing/4909503/,Vallecano,Racing,,no_change
+2026-09-05,14096,4909497,1634585066,Athletic Club,Atlético,3-0,FT,05.09,/tm_fixture/laliga-athletic_club-atl%C3%A9tico/4909497/,Ath Bilbao,Ath Madrid,,no_change
+2026-09-06,14102,4909500,1634659787,Espanyol,Sevilla FC,1-1,FT,06.09,/tm_fixture/laliga-espanyol-sevilla_fc/4909500/,Espanol,Sevilla,,no_change
+2026-09-06,14100,4909496,1634665835,Alavés,CA Osasuna,5-2,FT,06.09,/tm_fixture/laliga-alav%C3%A9s-ca_osasuna/4909496/,Alaves,Osasuna,,no_change
+2026-09-06,14101,4909502,1634659755,Málaga CF,Levante,0-0,FT,06.09,/tm_fixture/laliga-malaga_cf-levante/4909502/,Malaga,Levante,,no_change
+2026-09-06,14099,4909504,1634659718,Valencia,Barcelona,0-5,FT,06.09,/tm_fixture/laliga-valencia-barcelona/4909504/,Valencia,Barcelona,,no_change
+2026-09-07,14104,4909499,1634713377,Elche CF,Real Sociedad,2-3,FT,07.09,/tm_fixture/laliga-elche_cf-real_sociedad/4909499/,Elche,Sociedad,,no_change
+2026-09-07,14103,4909501,1634713358,Getafe,Celta,1-1,FT,07.09,/tm_fixture/laliga-getafe-celta/4909501/,Getafe,Celta,,no_change
+2026-09-11,14113,4909532,1635205014,Sevilla FC,Valencia,1-0,FT,11.09,/tm_fixture/laliga-sevilla_fc-valencia/4909532/,Sevilla,Valencia,,yes
+2026-09-12,14111,4909530,1635205107,Real Madrid,Rayo Vallecano,4-1,FT,12.09,/tm_fixture/laliga-real_madrid-rayo_vallecano/4909530/,Real Madrid,Vallecano,,yes
+2026-09-12,14105,4909524,1635205097,Athletic Club,Elche CF,1-1,FT,12.09,/tm_fixture/laliga-athletic_club-elche_cf/4909524/,Ath Bilbao,Elche,,yes
+2026-09-12,14109,4909528,1635204982,CA Osasuna,Espanyol,0-2,FT,12.09,/tm_fixture/laliga-ca_osasuna-espanyol/4909528/,Osasuna,Espanol,,yes
+2026-09-12,14110,4909529,1635205015,Racing,Alavés,2-1,FT,12.09,/tm_fixture/laliga-racing-alav%C3%A9s/4909529/,Racing,Alaves,,yes
+2026-09-13,14112,4909531,1635208802,Real Sociedad,Atlético,0-3,FT,13.09,/tm_fixture/laliga-real_sociedad-atl%C3%A9tico/4909531/,Sociedad,Ath Madrid,,no_change
+2026-09-13,14107,4909526,1635208789,Getafe,Dep. A Coruña,1-1,FT,13.09,/tm_fixture/laliga-getafe-dep._a_coruna/4909526/,Getafe,Deportivo,,no_change
+2026-09-13,14108,4909527,1635205013,Levante,Barcelona,2-4,FT,13.09,/tm_fixture/laliga-levante-barcelona/4909527/,Levante,Barcelona,,no_change
+2026-09-13,14106,4909525,1635208790,Celta,Málaga CF,1-1,FT,13.09,/tm_fixture/laliga-celta-malaga_cf/4909525/,Celta,Malaga,,no_change
+2026-09-14,14114,4909533,1635205192,Villarreal,Real Betis,1-2,FT,14.09,/tm_fixture/laliga-villarreal-real_betis/4909533/,Villarreal,Betis,,yes
+2026-09-15,14119,4909564,1635334118,Elche CF,Real Madrid,2-3,FT,15.09,/tm_fixture/laliga-elche_cf-real_madrid/4909564/,Elche,Real Madrid,,yes
+2026-09-15,14115,4909560,1635334080,Alavés,Valencia,0-1,FT,15.09,/tm_fixture/laliga-alav%C3%A9s-valencia/4909560/,Alaves,Valencia,,yes
+2026-09-15,14123,4909625,1635334563,Rayo Vallecano,Espanyol,2-1,FT,15.09,/tm_fixture/laliga-rayo_vallecano-espanyol/4909625/,Vallecano,Espanol,,yes
+2026-09-16,14120,4909565,1635452333,Barcelona,Racing,7-2,FT,16.09,/tm_fixture/laliga-barcelona-racing/4909565/,Barcelona,Racing,,no_change
+2026-09-16,14116,4909561,1635414328,Atlético,CA Osasuna,4-0,FT,16.09,/tm_fixture/laliga-atl%C3%A9tico-ca_osasuna/4909561/,Ath Madrid,Osasuna,,no_change
+2026-09-16,14118,4909563,1635414329,Dep. A Coruña,Sevilla FC,0-1,FT,16.09,/tm_fixture/laliga-dep._a_coruna-sevilla_fc/4909563/,Deportivo,Sevilla,,no_change
+2026-09-17,14122,4909624,1635494124,Málaga CF,Villarreal,1-3,FT,17.09,/tm_fixture/laliga-malaga_cf-villarreal/4909624/,Malaga,Villarreal,,yes
+2026-09-17,14117,4909562,1635494084,Real Betis,Getafe,1-0,FT,17.09,/tm_fixture/laliga-real_betis-getafe/4909562/,Betis,Getafe,,yes
+2026-09-18,14129,4909612,1635809669,Espanyol,Elche CF,1-3,FT,18.09,/tm_fixture/laliga-espanyol-elche_cf/4909612/,Espanol,Elche,,yes
+2026-09-19,14132,4909615,1635919085,Sevilla FC,Barcelona,1-3,FT,19.09,/tm_fixture/laliga-sevilla_fc-barcelona/4909615/,Sevilla,Barcelona,,yes
+2026-09-19,14127,4909610,1635918931,Celta,Racing,5-0,FT,19.09,/tm_fixture/laliga-celta-racing/4909610/,Celta,Racing,,yes
+2026-09-19,14125,4909608,1635909026,Athletic Club,Alavés,0-0,FT,19.09,/tm_fixture/laliga-athletic_club-alav%C3%A9s/4909608/,Ath Bilbao,Alaves,,yes
+2026-09-19,14131,4909614,1635870527,CA Osasuna,Rayo Vallecano,1-1,FT,19.09,/tm_fixture/laliga-ca_osasuna-rayo_vallecano/4909614/,Osasuna,Vallecano,,yes
+2026-09-20,14133,4909616,1635992346,Valencia,Real Sociedad,2-3,FT,20.09,/tm_fixture/laliga-valencia-real_sociedad/4909616/,Valencia,Sociedad,,no_change
+2026-09-20,14128,4909611,1635995377,Dep. A Coruña,Real Betis,1-1,FT,20.09,/tm_fixture/laliga-dep._a_coruna-real_betis/4909611/,Deportivo,Betis,,no_change
+2026-09-20,14134,4909617,1635992345,Villarreal,Levante,3-1,FT,20.09,/tm_fixture/laliga-villarreal-levante/4909617/,Villarreal,Levante,,no_change
+2026-09-20,14126,4909609,1635992344,Atlético,Real Madrid,2-1,FT,20.09,/tm_fixture/laliga-atl%C3%A9tico-real_madrid/4909609/,Ath Madrid,Real Madrid,,no_change
+2026-09-20,14130,4909613,1635980529,Getafe,Málaga CF,1-0,FT,20.09,/tm_fixture/laliga-getafe-malaga_cf/4909613/,Getafe,Malaga,,no_change
+2026-10-09,14140,4909723,1636739062,Málaga CF,Espanyol,1-1,FT,09.10,/tm_fixture/laliga-malaga_cf-espanyol/4909723/,Malaga,Espanol,,yes
+2026-10-10,14143,4909726,1636760042,Real Madrid,Villarreal,1-0,FT,10.10,/tm_fixture/laliga-real_madrid-villarreal/4909726/,Real Madrid,Villarreal,,yes
+2026-10-10,14138,4909721,1636738966,Barcelona,Getafe,3-0,FT,10.10,/tm_fixture/laliga-barcelona-getafe/4909721/,Barcelona,Getafe,,yes
+2026-10-10,14135,4909718,1636739064,Alavés,Atlético,1-2,FT,10.10,/tm_fixture/laliga-alav%C3%A9s-atl%C3%A9tico/4909718/,Alaves,Ath Madrid,,yes
+2026-10-11,14141,4909724,1636769009,Racing,Valencia,2-2,FT,11.10,/tm_fixture/laliga-racing-valencia/4909724/,Racing,Valencia,,no_change
+2026-10-11,14136,4909719,1636739065,Real Betis,CA Osasuna,5-2,FT,11.10,/tm_fixture/laliga-real_betis-ca_osasuna/4909719/,Betis,Osasuna,,no_change
+2026-10-11,14144,4909727,1636760043,Real Sociedad,Dep. A Coruña,3-2,FT,11.10,/tm_fixture/laliga-real_sociedad-dep._a_coruna/4909727/,Sociedad,Deportivo,,no_change
+2026-10-11,14137,4909720,1636734375,Elche CF,Celta,0-0,FT,11.10,/tm_fixture/laliga-elche_cf-celta/4909720/,Elche,Celta,,no_change
+2026-10-12,14139,4909722,1636769010,Levante,Sevilla FC,3-3,FT,12.10,/tm_fixture/laliga-levante-sevilla_fc/4909722/,Levante,Sevilla,,yes
+2026-10-16,14147,4909730,1637159039,Dep. A Coruña,Levante,1-1,FT,16.10,/tm_fixture/laliga-dep._a_coruna-levante/4909730/,Deportivo,Levante,,yes
+2026-10-17,14153,4909736,1637159042,Valencia,Athletic Club,0-0,FT,17.10,/tm_fixture/laliga-valencia-athletic_club/4909736/,Valencia,Ath Bilbao,,yes
+2026-10-17,14145,4909728,1637158333,Real Betis,Barcelona,2-5,FT,17.10,/tm_fixture/laliga-real_betis-barcelona/4909728/,Betis,Barcelona,,yes
+2026-10-17,14154,4909737,1637159040,Villarreal,Elche CF,0-0,FT,17.10,/tm_fixture/laliga-villarreal-elche_cf/4909737/,Villarreal,Elche,,yes
+2026-10-17,14148,4909731,1637158332,Espanyol,Atlético,0-1,FT,17.10,/tm_fixture/laliga-espanyol-atl%C3%A9tico/4909731/,Espanol,Ath Madrid,,yes
+2026-10-18,14152,4909735,1637157181,Real Madrid,Sevilla FC,4-1,FT,18.10,/tm_fixture/laliga-real_madrid-sevilla_fc/4909735/,Real Madrid,Sevilla,,no_change
+2026-10-18,14150,4909733,1637159045,Málaga CF,Real Sociedad,2-5,FT,18.10,/tm_fixture/laliga-malaga_cf-real_sociedad/4909733/,Malaga,Sociedad,,no_change
+2026-10-18,14146,4909729,1637157180,Celta,Alavés,2-1,FT,18.10,/tm_fixture/laliga-celta-alav%C3%A9s/4909729/,Celta,Alaves,,no_change
+2026-10-18,14151,4909734,1637159044,CA Osasuna,Racing,2-0,FT,18.10,/tm_fixture/laliga-ca_osasuna-racing/4909734/,Osasuna,Racing,,no_change
+2026-10-19,14149,4909732,1637158334,Getafe,Rayo Vallecano,1-1,FT,19.10,/tm_fixture/laliga-getafe-rayo_vallecano/4909732/,Getafe,Vallecano,,yes
+2026-10-23,14155,4918415,1638087073,Alavés,Málaga CF,1-1,FT,23.10,/tm_fixture/laliga-alav%C3%A9s-malaga_cf/4918415/,Alaves,Malaga,,yes
+2026-10-24,14157,4918417,1638180866,Atlético,Dep. A Coruña,1-0,FT,24.10,/tm_fixture/laliga-atl%C3%A9tico-dep._a_coruna/4918417/,Ath Madrid,Deportivo,,yes
+2026-10-24,14164,4918424,1638176984,Valencia,Villarreal,1-2,FT,24.10,/tm_fixture/laliga-valencia-villarreal/4918424/,Valencia,Villarreal,,yes
+2026-10-24,14160,4918420,1638164833,Racing,Espanyol,2-1,FT,24.10,/tm_fixture/laliga-racing-espanyol/4918420/,Racing,Espanol,,yes
+2026-10-24,14161,4918421,1638142183,Rayo Vallecano,Elche CF,0-3,FT,24.10,/tm_fixture/laliga-rayo_vallecano-elche_cf/4918421/,Vallecano,Elche,,yes
+2026-10-25,14159,4918419,1638210556,Barcelona,Real Madrid,1-2,FT,25.10,/tm_fixture/laliga-barcelona-real_madrid/4918419/,Barcelona,Real Madrid,,no_change
+2026-10-25,14162,4918422,1638210555,Real Sociedad,Levante,2-1,FT,25.10,/tm_fixture/laliga-real_sociedad-levante/4918422/,Sociedad,Levante,,no_change
+2026-10-25,14158,4918418,1638204461,Celta,Real Betis,0-0,FT,25.10,/tm_fixture/laliga-celta-real_betis/4918418/,Celta,Betis,,no_change
+2026-10-25,14156,4918416,1638210554,Athletic Club,Getafe,4-0,FT,25.10,/tm_fixture/laliga-athletic_club-getafe/4918416/,Ath Bilbao,Getafe,,no_change
+2026-10-26,14163,4918423,1638204682,Sevilla FC,CA Osasuna,2-0,FT,26.10,/tm_fixture/laliga-sevilla_fc-ca_osasuna/4918423/,Sevilla,Osasuna,,yes
+2026-10-30,14174,4918434,1638595628,Villarreal,Espanyol,0-1,FT,30.10,/tm_fixture/laliga-villarreal-espanyol/4918434/,Villarreal,Espanol,,yes
+2026-10-31,14169,4918429,1638698300,Barcelona,Alavés,6-1,FT,31.10,/tm_fixture/laliga-barcelona-alav%C3%A9s/4918429/,Barcelona,Alaves,,yes
+2026-10-31,14166,4918426,1638693703,Real Betis,Málaga CF,2-1,FT,31.10,/tm_fixture/laliga-real_betis-malaga_cf/4918426/,Betis,Malaga,,yes
+2026-10-31,14173,4918433,1638676269,Rayo Vallecano,Celta,3-0,FT,31.10,/tm_fixture/laliga-rayo_vallecano-celta/4918433/,Vallecano,Celta,,yes
+2026-10-31,14171,4918431,1638653668,Levante,Atlético,0-2,FT,31.10,/tm_fixture/laliga-levante-atl%C3%A9tico/4918431/,Levante,Ath Madrid,,yes
+2026-11-01,14165,4918425,1638746445,Athletic Club,Real Sociedad,2-1,FT,01.11,/tm_fixture/laliga-athletic_club-real_sociedad/4918425/,Ath Bilbao,Sociedad,,no_change
+2026-11-01,14168,4918428,1638745635,Elche CF,Valencia,0-1,FT,01.11,/tm_fixture/laliga-elche_cf-valencia/4918428/,Elche,Valencia,,no_change
+2026-11-01,14172,4918432,1638738319,Racing,Real Madrid,0-3,FT,01.11,/tm_fixture/laliga-racing-real_madrid/4918432/,Racing,Real Madrid,,no_change
+2026-11-01,14170,4918430,1638738252,Getafe,Sevilla FC,3-1,FT,01.11,/tm_fixture/laliga-getafe-sevilla_fc/4918430/,Getafe,Sevilla,,no_change
+2026-11-02,14167,4918427,1638746446,Dep. A Coruña,CA Osasuna,2-1,FT,02.11,/tm_fixture/laliga-dep._a_coruna-ca_osasuna/4918427/,Deportivo,Osasuna,,yes
+2026-11-06,14182,4918442,1639121172,Sevilla FC,Alavés,0-0,FT,06.11,/tm_fixture/laliga-sevilla_fc-alav%C3%A9s/4918442/,Sevilla,Alaves,,yes
+2026-11-07,14183,4918443,1639227168,Valencia,Real Madrid,0-3,FT,07.11,/tm_fixture/laliga-valencia-real_madrid/4918443/,Valencia,Real Madrid,,yes
+2026-11-07,14180,4918440,1639216441,CA Osasuna,Athletic Club,1-1,FT,07.11,/tm_fixture/laliga-ca_osasuna-athletic_club/4918440/,Osasuna,Ath Bilbao,,yes
+2026-11-07,14178,4918438,1639210924,Espanyol,Dep. A Coruña,0-0,FT,07.11,/tm_fixture/laliga-espanyol-dep._a_coruna/4918438/,Espanol,Deportivo,,yes
+2026-11-07,14179,4918439,1639183559,Málaga CF,Racing,1-2,FT,07.11,/tm_fixture/laliga-malaga_cf-racing/4918439/,Malaga,Racing,,yes
+2026-11-08,14175,4918435,1639275628,Atlético,Barcelona,1-2,FT,08.11,/tm_fixture/laliga-atl%C3%A9tico-barcelona/4918435/,Ath Madrid,Barcelona,,no_change
+2026-11-08,14176,4918436,1639273737,Celta,Levante,0-0,FT,08.11,/tm_fixture/laliga-celta-levante/4918436/,Celta,Levante,,no_change
+2026-11-08,14184,4918444,1639275270,Villarreal,Getafe,2-0,FT,08.11,/tm_fixture/laliga-villarreal-getafe/4918444/,Villarreal,Getafe,,no_change
+2026-11-08,14181,4918441,1639270423,Real Sociedad,Rayo Vallecano,1-0,FT,08.11,/tm_fixture/laliga-real_sociedad-rayo_vallecano/4918441/,Sociedad,Vallecano,,no_change
+2026-11-08,14177,4918437,1639256627,Elche CF,Real Betis,0-2,FT,08.11,/tm_fixture/laliga-elche_cf-real_betis/4918437/,Elche,Betis,,no_change
+2026-11-20,14186,4918446,1639848676,Athletic Club,Espanyol,0-1,FT,20.11,/tm_fixture/laliga-athletic_club-espanyol/4918446/,Ath Bilbao,Espanol,,yes
+2026-11-21,14193,4918453,1639848675,Real Madrid,Celta,2-1,FT,21.11,/tm_fixture/laliga-real_madrid-celta/4918453/,Real Madrid,Celta,,yes
+2026-11-21,14194,4918454,1639848576,Sevilla FC,Real Betis,1-1,FT,21.11,/tm_fixture/laliga-sevilla_fc-real_betis/4918454/,Sevilla,Betis,,yes
+2026-11-21,14192,4918452,1639848677,Rayo Vallecano,Valencia,0-1,FT,21.11,/tm_fixture/laliga-rayo_vallecano-valencia/4918452/,Vallecano,Valencia,,yes
+2026-11-21,14185,4918445,1639848577,Alavés,Dep. A Coruña,3-1,FT,21.11,/tm_fixture/laliga-alav%C3%A9s-dep._a_coruna/4918445/,Alaves,Deportivo,,yes
+2026-11-22,14188,4918448,1639848486,Getafe,Atlético,0-3,FT,22.11,/tm_fixture/laliga-getafe-atl%C3%A9tico/4918448/,Getafe,Ath Madrid,,no_change
+2026-11-22,14190,4918450,1639848487,CA Osasuna,Málaga CF,1-0,FT,22.11,/tm_fixture/laliga-ca_osasuna-malaga_cf/4918450/,Osasuna,Malaga,,no_change
+2026-11-22,14191,4918451,1639848578,Racing,Real Sociedad,3-2,FT,22.11,/tm_fixture/laliga-racing-real_sociedad/4918451/,Racing,Sociedad,,no_change
+2026-11-22,14187,4918447,1639848579,Barcelona,Villarreal,3-2,FT,22.11,/tm_fixture/laliga-barcelona-villarreal/4918447/,Barcelona,Villarreal,,no_change
