@@ -1,0 +1,794 @@
+# Ligue 1 userbet arhive 2026-08-21 .. 2026-11-23
+# matched=99 ambiguous=0 unmatched=0 dates=43 charts=99
+
+2026-08-21  match_id=14445  fid="4894904"
+   ps_id="1632362586"
+   mt_date="2026-08-21">
+  <!-- fxdate: 21.08 / FT -->
+  <!-- fxteams: Marseille / R. Strasbourg -->
+  <!-- score: 4-0 -->
+  <!-- DB: Marseille / Strasbourg date_updated=no_change -->
+
+2026-08-22  match_id=14447  fid="4894902"
+   ps_id="1632358426"
+   mt_date="2026-08-22">
+  <!-- fxdate: 22.08 / FT -->
+  <!-- fxteams: Le Mans FC / Stade Brestois -->
+  <!-- score: 2-2 -->
+  <!-- DB: Le Mans / Brest date_updated=no_change -->
+
+2026-08-22  match_id=14448  fid="4894905"
+   ps_id="1632362585"
+   mt_date="2026-08-22">
+  <!-- fxdate: 22.08 / FT -->
+  <!-- fxteams: Nice / FC Lorient -->
+  <!-- score: 0-0 -->
+  <!-- DB: Nice / Lorient date_updated=no_change -->
+
+2026-08-22  match_id=14449  fid="4894907"
+   ps_id="1632358428"
+   mt_date="2026-08-22">
+  <!-- fxdate: 22.08 / FT -->
+  <!-- fxteams: Toulouse / Lyon -->
+  <!-- score: 0-2 -->
+  <!-- DB: Toulouse / Lyon date_updated=no_change -->
+
+2026-08-22  match_id=14450  fid="4894908"
+   ps_id="1632358429"
+   mt_date="2026-08-22">
+  <!-- fxdate: 22.08 / FT -->
+  <!-- fxteams: Troyes / Paris FC -->
+  <!-- score: 0-0 -->
+  <!-- DB: Troyes / Paris FC date_updated=no_change -->
+
+2026-08-22  match_id=14446  fid="4894903"
+   ps_id="1632359458"
+   mt_date="2026-08-22">
+  <!-- fxdate: 22.08 / FT -->
+  <!-- fxteams: Lens / AJ Auxerre -->
+  <!-- score: 5-2 -->
+  <!-- DB: Lens / Auxerre date_updated=no_change -->
+
+2026-08-23  match_id=14649  fid="4894906"
+   ps_id="1632358427"
+   mt_date="2026-08-23">
+  <!-- fxdate: 23.08 / FT -->
+  <!-- fxteams: Rennes / PSG -->
+  <!-- score: 2-2 -->
+  <!-- DB: Rennes / Paris SG date_updated=yes -->
+
+2026-08-23  match_id=14452  fid="4894901"
+   ps_id="1632362584"
+   mt_date="2026-08-23">
+  <!-- fxdate: 23.08 / FT -->
+  <!-- fxteams: Le Havre AC / Monaco -->
+  <!-- score: 0-1 -->
+  <!-- DB: Le Havre / Monaco date_updated=no_change -->
+
+2026-08-23  match_id=14451  fid="4894900"
+   ps_id="1632362583"
+   mt_date="2026-08-23">
+  <!-- fxdate: 23.08 / FT -->
+  <!-- fxteams: Angers SCO / Lille -->
+  <!-- score: 0-2 -->
+  <!-- DB: Angers / Lille date_updated=no_change -->
+
+2026-08-28  match_id=14454  fid="4894911"
+   ps_id="1634031224"
+   mt_date="2026-08-28">
+  <!-- fxdate: 28.08 / FT -->
+  <!-- fxteams: Lille / PSG -->
+  <!-- score: 2-2 -->
+  <!-- DB: Lille / Paris SG date_updated=no_change -->
+
+2026-08-29  match_id=14456  fid="4894909"
+   ps_id="1634112960"
+   mt_date="2026-08-29">
+  <!-- fxdate: 29.08 / FT -->
+  <!-- fxteams: AJ Auxerre / Angers SCO -->
+  <!-- score: 1-3 -->
+  <!-- DB: Auxerre / Angers date_updated=no_change -->
+
+2026-08-29  match_id=14457  fid="4894910"
+   ps_id="1634107490"
+   mt_date="2026-08-29">
+  <!-- fxdate: 29.08 / FT -->
+  <!-- fxteams: Stade Brestois / Toulouse -->
+  <!-- score: 2-2 -->
+  <!-- DB: Brest / Toulouse date_updated=no_change -->
+
+2026-08-29  match_id=14458  fid="4894912"
+   ps_id="1634112961"
+   mt_date="2026-08-29">
+  <!-- fxdate: 29.08 / FT -->
+  <!-- fxteams: FC Lorient / Troyes -->
+  <!-- score: 1-2 -->
+  <!-- DB: Lorient / Troyes date_updated=no_change -->
+
+2026-08-29  match_id=14459  fid="4894913"
+   ps_id="1634112877"
+   mt_date="2026-08-29">
+  <!-- fxdate: 29.08 / FT -->
+  <!-- fxteams: Lyon / Le Havre AC -->
+  <!-- score: 1-1 -->
+  <!-- DB: Lyon / Le Havre date_updated=no_change -->
+
+2026-08-29  match_id=14455  fid="4894917"
+   ps_id="1634112812"
+   mt_date="2026-08-29">
+  <!-- fxdate: 29.08 / FT -->
+  <!-- fxteams: R. Strasbourg / Lens -->
+  <!-- score: 2-1 -->
+  <!-- DB: Strasbourg / Lens date_updated=no_change -->
+
+2026-08-30  match_id=14462  fid="4894914"
+   ps_id="1634172505"
+   mt_date="2026-08-30">
+  <!-- fxdate: 30.08 / FT -->
+  <!-- fxteams: Monaco / Marseille -->
+  <!-- score: 2-0 -->
+  <!-- DB: Monaco / Marseille date_updated=no_change -->
+
+2026-08-30  match_id=14461  fid="4894916"
+   ps_id="1634164174"
+   mt_date="2026-08-30">
+  <!-- fxdate: 30.08 / FT -->
+  <!-- fxteams: Rennes / Le Mans FC -->
+  <!-- score: 3-2 -->
+  <!-- DB: Rennes / Le Mans date_updated=no_change -->
+
+2026-08-30  match_id=14460  fid="4894915"
+   ps_id="1634164706"
+   mt_date="2026-08-30">
+  <!-- fxdate: 30.08 / FT -->
+  <!-- fxteams: Paris FC / Nice -->
+  <!-- score: 3-0 -->
+  <!-- DB: Paris FC / Nice date_updated=no_change -->
+
+2026-09-03  match_id=14463  fid="4894925"
+   ps_id="1634388919"
+   mt_date="2026-09-03">
+  <!-- fxdate: 03.09 / FT -->
+  <!-- fxteams: Toulouse / Lille -->
+  <!-- score: 0-1 -->
+  <!-- DB: Toulouse / Lille date_updated=no_change -->
+
+2026-09-04  match_id=14464  fid="4894924"
+   ps_id="1634462590"
+   mt_date="2026-09-04">
+  <!-- fxdate: 04.09 / FT -->
+  <!-- fxteams: PSG / Monaco -->
+  <!-- score: 1-2 -->
+  <!-- DB: Paris SG / Monaco date_updated=no_change -->
+
+2026-09-04  match_id=14465  fid="4894921"
+   ps_id="1634471595"
+   mt_date="2026-09-04">
+  <!-- fxdate: 04.09 / FT -->
+  <!-- fxteams: Lyon / AJ Auxerre -->
+  <!-- score: 3-1 -->
+  <!-- DB: Lyon / Auxerre date_updated=yes -->
+
+2026-09-05  match_id=14467  fid="4894919"
+   ps_id="1635126714"
+   mt_date="2026-09-05">
+  <!-- fxdate: 05.09 / FT -->
+  <!-- fxteams: Le Havre AC / Stade Brestois -->
+  <!-- score: 1-2 -->
+  <!-- DB: Le Havre / Brest date_updated=no_change -->
+
+2026-09-05  match_id=14468  fid="4894923"
+   ps_id="1635126713"
+   mt_date="2026-09-05">
+  <!-- fxdate: 05.09 / FT -->
+  <!-- fxteams: Nice / Le Mans FC -->
+  <!-- score: 1-1 -->
+  <!-- DB: Nice / Le Mans date_updated=no_change -->
+
+2026-09-05  match_id=14466  fid="4894920"
+   ps_id="1635113826"
+   mt_date="2026-09-05">
+  <!-- fxdate: 05.09 / FT -->
+  <!-- fxteams: Lens / FC Lorient -->
+  <!-- score: 0-1 -->
+  <!-- DB: Lens / Lorient date_updated=no_change -->
+
+2026-09-06  match_id=14471  fid="4894922"
+   ps_id="1635196876"
+   mt_date="2026-09-06">
+  <!-- fxdate: 06.09 / FT -->
+  <!-- fxteams: Marseille / Paris FC -->
+  <!-- score: 2-3 -->
+  <!-- DB: Marseille / Paris FC date_updated=no_change -->
+
+2026-09-06  match_id=14470  fid="4894918"
+   ps_id="1635183231"
+   mt_date="2026-09-06">
+  <!-- fxdate: 06.09 / FT -->
+  <!-- fxteams: Angers SCO / Rennes -->
+  <!-- score: 1-2 -->
+  <!-- DB: Angers / Rennes date_updated=no_change -->
+
+2026-09-06  match_id=14469  fid="4894926"
+   ps_id="1635193831"
+   mt_date="2026-09-06">
+  <!-- fxdate: 06.09 / FT -->
+  <!-- fxteams: Troyes / R. Strasbourg -->
+  <!-- score: 2-6 -->
+  <!-- DB: Troyes / Strasbourg date_updated=no_change -->
+
+2026-09-11  match_id=14472  fid="4894934"
+   ps_id="1635196877"
+   mt_date="2026-09-11">
+  <!-- fxdate: 11.09 / FT -->
+  <!-- fxteams: Rennes / Marseille -->
+  <!-- score: 1-0 -->
+  <!-- DB: Rennes / Marseille date_updated=no_change -->
+
+2026-09-12  match_id=14474  fid="4894927"
+   ps_id="1635197901"
+   mt_date="2026-09-12">
+  <!-- fxdate: 12.09 / FT -->
+  <!-- fxteams: AJ Auxerre / Nice -->
+  <!-- score: 1-0 -->
+  <!-- DB: Auxerre / Nice date_updated=no_change -->
+
+2026-09-12  match_id=14475  fid="4894929"
+   ps_id="1635193836"
+   mt_date="2026-09-12">
+  <!-- fxdate: 12.09 / FT -->
+  <!-- fxteams: Le Havre AC / Angers SCO -->
+  <!-- score: 0-0 -->
+  <!-- DB: Le Havre / Angers date_updated=no_change -->
+
+2026-09-12  match_id=14476  fid="4894932"
+   ps_id="1635183224"
+   mt_date="2026-09-12">
+  <!-- fxdate: 12.09 / FT -->
+  <!-- fxteams: FC Lorient / Toulouse -->
+  <!-- score: 2-2 -->
+  <!-- DB: Lorient / Toulouse date_updated=no_change -->
+
+2026-09-12  match_id=14477  fid="4894933"
+   ps_id="1635196880"
+   mt_date="2026-09-12">
+  <!-- fxdate: 12.09 / FT -->
+  <!-- fxteams: Paris FC / Lyon -->
+  <!-- score: 0-0 -->
+  <!-- DB: Paris FC / Lyon date_updated=no_change -->
+
+2026-09-12  match_id=14473  fid="4894935"
+   ps_id="1635197881"
+   mt_date="2026-09-12">
+  <!-- fxdate: 12.09 / FT -->
+  <!-- fxteams: R. Strasbourg / Monaco -->
+  <!-- score: 1-1 -->
+  <!-- DB: Strasbourg / Monaco date_updated=no_change -->
+
+2026-09-13  match_id=14480  fid="4894928"
+   ps_id="1635208796"
+   mt_date="2026-09-13">
+  <!-- fxdate: 13.09 / FT -->
+  <!-- fxteams: Stade Brestois / PSG -->
+  <!-- score: 0-1 -->
+  <!-- DB: Brest / Paris SG date_updated=no_change -->
+
+2026-09-13  match_id=14479  fid="4894930"
+   ps_id="1635197920"
+   mt_date="2026-09-13">
+  <!-- fxdate: 13.09 / FT -->
+  <!-- fxteams: Le Mans FC / Lens -->
+  <!-- score: 2-2 -->
+  <!-- DB: Le Mans / Lens date_updated=no_change -->
+
+2026-09-13  match_id=14478  fid="4894931"
+   ps_id="1635193851"
+   mt_date="2026-09-13">
+  <!-- fxdate: 13.09 / FT -->
+  <!-- fxteams: Lille / Troyes -->
+  <!-- score: 2-0 -->
+  <!-- DB: Lille / Troyes date_updated=no_change -->
+
+2026-09-18  match_id=14486  fid="4894941"
+   ps_id="1635985151"
+   mt_date="2026-09-18">
+  <!-- fxdate: 18.09 / FT -->
+  <!-- fxteams: Monaco / Lens -->
+  <!-- score: 2-1 -->
+  <!-- DB: Monaco / Lens date_updated=yes -->
+
+2026-09-19  match_id=14481  fid="4894936"
+   ps_id="1635985152"
+   mt_date="2026-09-19">
+  <!-- fxdate: 19.09 / FT -->
+  <!-- fxteams: Angers SCO / Troyes -->
+  <!-- score: 2-0 -->
+  <!-- DB: Angers / Troyes date_updated=no_change -->
+
+2026-09-19  match_id=14483  fid="4894938"
+   ps_id="1635980513"
+   mt_date="2026-09-19">
+  <!-- fxdate: 19.09 / FT -->
+  <!-- fxteams: Le Mans FC / FC Lorient -->
+  <!-- score: 2-1 -->
+  <!-- DB: Le Mans / Lorient date_updated=no_change -->
+
+2026-09-19  match_id=14484  fid="4894939"
+   ps_id="1635985153"
+   mt_date="2026-09-19">
+  <!-- fxdate: 19.09 / FT -->
+  <!-- fxteams: Lyon / Rennes -->
+  <!-- score: 4-0 -->
+  <!-- DB: Lyon / Rennes date_updated=no_change -->
+
+2026-09-19  match_id=14489  fid="4894944"
+   ps_id="1635980514"
+   mt_date="2026-09-19">
+  <!-- fxdate: 19.09 / FT -->
+  <!-- fxteams: Toulouse / Le Havre AC -->
+  <!-- score: 3-2 -->
+  <!-- DB: Toulouse / Le Havre date_updated=no_change -->
+
+2026-09-19  match_id=14488  fid="4894943"
+   ps_id="1635980512"
+   mt_date="2026-09-19">
+  <!-- fxdate: 19.09 / FT -->
+  <!-- fxteams: Paris FC / R. Strasbourg -->
+  <!-- score: 2-1 -->
+  <!-- DB: Paris FC / Strasbourg date_updated=no_change -->
+
+2026-09-20  match_id=14485  fid="4894940"
+   ps_id="1635985154"
+   mt_date="2026-09-20">
+  <!-- fxdate: 20.09 / FT -->
+  <!-- fxteams: Marseille / PSG -->
+  <!-- score: 1-2 -->
+  <!-- DB: Marseille / Paris SG date_updated=yes -->
+
+2026-09-20  match_id=14487  fid="4894942"
+   ps_id="1635980516"
+   mt_date="2026-09-20">
+  <!-- fxdate: 20.09 / FT -->
+  <!-- fxteams: Nice / Lille -->
+  <!-- score: 2-1 -->
+  <!-- DB: Nice / Lille date_updated=yes -->
+
+2026-09-20  match_id=14482  fid="4894937"
+   ps_id="1635980515"
+   mt_date="2026-09-20">
+  <!-- fxdate: 20.09 / FT -->
+  <!-- fxteams: AJ Auxerre / Stade Brestois -->
+  <!-- score: 2-1 -->
+  <!-- DB: Auxerre / Brest date_updated=yes -->
+
+2026-10-09  match_id=14491  fid="4894946"
+   ps_id="1636549960"
+   mt_date="2026-10-09">
+  <!-- fxdate: 09.10 / FT -->
+  <!-- fxteams: Lens / Lyon -->
+  <!-- score: 2-1 -->
+  <!-- DB: Lens / Lyon date_updated=yes -->
+
+2026-10-10  match_id=14490  fid="4894945"
+   ps_id="1636537514"
+   mt_date="2026-10-10">
+  <!-- fxdate: 10.10 / FT -->
+  <!-- fxteams: Stade Brestois / Angers SCO -->
+  <!-- score: 5-1 -->
+  <!-- DB: Brest / Angers date_updated=no_change -->
+
+2026-10-10  match_id=14493  fid="4894948"
+   ps_id="1636537322"
+   mt_date="2026-10-10">
+  <!-- fxdate: 10.10 / FT -->
+  <!-- fxteams: FC Lorient / Paris FC -->
+  <!-- score: 1-0 -->
+  <!-- DB: Lorient / Paris FC date_updated=no_change -->
+
+2026-10-10  match_id=14494  fid="4894949"
+   ps_id="1636537513"
+   mt_date="2026-10-10">
+  <!-- fxdate: 10.10 / FT -->
+  <!-- fxteams: Monaco / Toulouse -->
+  <!-- score: 2-2 -->
+  <!-- DB: Monaco / Toulouse date_updated=no_change -->
+
+2026-10-10  match_id=14496  fid="4894951"
+   ps_id="1636549962"
+   mt_date="2026-10-10">
+  <!-- fxdate: 10.10 / FT -->
+  <!-- fxteams: PSG / Le Mans FC -->
+  <!-- score: 3-1 -->
+  <!-- DB: Paris SG / Le Mans date_updated=no_change -->
+
+2026-10-10  match_id=14492  fid="4894947"
+   ps_id="1636537321"
+   mt_date="2026-10-10">
+  <!-- fxdate: 10.10 / FT -->
+  <!-- fxteams: Lille / Le Havre AC -->
+  <!-- score: 1-0 -->
+  <!-- DB: Lille / Le Havre date_updated=no_change -->
+
+2026-10-11  match_id=14498  fid="4894953"
+   ps_id="1636549963"
+   mt_date="2026-10-11">
+  <!-- fxdate: 11.10 / FT -->
+  <!-- fxteams: Troyes / Marseille -->
+  <!-- score: 0-2 -->
+  <!-- DB: Troyes / Marseille date_updated=yes -->
+
+2026-10-11  match_id=14497  fid="4894952"
+   ps_id="1636537515"
+   mt_date="2026-10-11">
+  <!-- fxdate: 11.10 / FT -->
+  <!-- fxteams: Rennes / AJ Auxerre -->
+  <!-- score: 4-1 -->
+  <!-- DB: Rennes / Auxerre date_updated=yes -->
+
+2026-10-11  match_id=14495  fid="4894950"
+   ps_id="1636537516"
+   mt_date="2026-10-11">
+  <!-- fxdate: 11.10 / FT -->
+  <!-- fxteams: Nice / R. Strasbourg -->
+  <!-- score: 2-1 -->
+  <!-- DB: Nice / Strasbourg date_updated=yes -->
+
+2026-10-16  match_id=14501  fid="4894956"
+   ps_id="1637155050"
+   mt_date="2026-10-16">
+  <!-- fxdate: 16.10 / FT -->
+  <!-- fxteams: Le Mans FC / Toulouse -->
+  <!-- score: 0-3 -->
+  <!-- DB: Le Mans / Toulouse date_updated=yes -->
+
+2026-10-17  match_id=14502  fid="4894957"
+   ps_id="1637154820"
+   mt_date="2026-10-17">
+  <!-- fxdate: 17.10 / FT -->
+  <!-- fxteams: Lille / Stade Brestois -->
+  <!-- score: 1-1 -->
+  <!-- DB: Lille / Brest date_updated=no_change -->
+
+2026-10-17  match_id=14507  fid="4894962"
+   ps_id="1637155049"
+   mt_date="2026-10-17">
+  <!-- fxdate: 17.10 / FT -->
+  <!-- fxteams: Troyes / Lens -->
+  <!-- score: 1-3 -->
+  <!-- DB: Troyes / Lens date_updated=no_change -->
+
+2026-10-17  match_id=14506  fid="4894961"
+   ps_id="1637154821"
+   mt_date="2026-10-17">
+  <!-- fxdate: 17.10 / FT -->
+  <!-- fxteams: R. Strasbourg / PSG -->
+  <!-- score: 1-3 -->
+  <!-- DB: Strasbourg / Paris SG date_updated=no_change -->
+
+2026-10-18  match_id=14504  fid="4894959"
+   ps_id="1637154291"
+   mt_date="2026-10-18">
+  <!-- fxdate: 18.10 / FT -->
+  <!-- fxteams: Lyon / Nice -->
+  <!-- score: 2-1 -->
+  <!-- DB: Lyon / Nice date_updated=yes -->
+
+2026-10-18  match_id=14500  fid="4894955"
+   ps_id="1637155048"
+   mt_date="2026-10-18">
+  <!-- fxdate: 18.10 / FT -->
+  <!-- fxteams: Le Havre AC / AJ Auxerre -->
+  <!-- score: 1-3 -->
+  <!-- DB: Le Havre / Auxerre date_updated=yes -->
+
+2026-10-18  match_id=14503  fid="4894958"
+   ps_id="1637154289"
+   mt_date="2026-10-18">
+  <!-- fxdate: 18.10 / FT -->
+  <!-- fxteams: FC Lorient / Monaco -->
+  <!-- score: 1-0 -->
+  <!-- DB: Lorient / Monaco date_updated=yes -->
+
+2026-10-18  match_id=14505  fid="4894960"
+   ps_id="1637154290"
+   mt_date="2026-10-18">
+  <!-- fxdate: 18.10 / FT -->
+  <!-- fxteams: Paris FC / Rennes -->
+  <!-- score: 4-3 -->
+  <!-- DB: Paris FC / Rennes date_updated=yes -->
+
+2026-10-18  match_id=14499  fid="4894954"
+   ps_id="1637154292"
+   mt_date="2026-10-18">
+  <!-- fxdate: 18.10 / FT -->
+  <!-- fxteams: Angers SCO / Marseille -->
+  <!-- score: 2-5 -->
+  <!-- DB: Angers / Marseille date_updated=yes -->
+
+2026-10-23  match_id=14510  fid="4894965"
+   ps_id="1638073271"
+   mt_date="2026-10-23">
+  <!-- fxdate: 23.10 / FT -->
+  <!-- fxteams: Stade Brestois / Nice -->
+  <!-- score: 1-2 -->
+  <!-- DB: Brest / Nice date_updated=yes -->
+
+2026-10-24  match_id=14511  fid="4894966"
+   ps_id="1638180860"
+   mt_date="2026-10-24">
+  <!-- fxdate: 24.10 / FT -->
+  <!-- fxteams: Lens / Paris FC -->
+  <!-- score: 2-1 -->
+  <!-- DB: Lens / Paris FC date_updated=no_change -->
+
+2026-10-25  match_id=14508  fid="4894963"
+   ps_id="1638204676"
+   mt_date="2026-10-25">
+  <!-- fxdate: 25.10 / FT -->
+  <!-- fxteams: Angers SCO / FC Lorient -->
+  <!-- score: 0-0 -->
+  <!-- DB: Angers / Lorient date_updated=yes -->
+
+2026-10-25  match_id=14509  fid="4894964"
+   ps_id="1638204673"
+   mt_date="2026-10-25">
+  <!-- fxdate: 25.10 / FT -->
+  <!-- fxteams: AJ Auxerre / Le Mans FC -->
+  <!-- score: 1-1 -->
+  <!-- DB: Auxerre / Le Mans date_updated=yes -->
+
+2026-10-25  match_id=14512  fid="4894967"
+   ps_id="1638204674"
+   mt_date="2026-10-25">
+  <!-- fxdate: 25.10 / FT -->
+  <!-- fxteams: Marseille / Le Havre AC -->
+  <!-- score: 4-3 -->
+  <!-- DB: Marseille / Le Havre date_updated=yes -->
+
+2026-10-25  match_id=14515  fid="4894970"
+   ps_id="1638204675"
+   mt_date="2026-10-25">
+  <!-- fxdate: 25.10 / FT -->
+  <!-- fxteams: Rennes / R. Strasbourg -->
+  <!-- score: 3-0 -->
+  <!-- DB: Rennes / Strasbourg date_updated=yes -->
+
+2026-10-25  match_id=14516  fid="4894971"
+   ps_id="1638162050"
+   mt_date="2026-10-25">
+  <!-- fxdate: 25.10 / FT -->
+  <!-- fxteams: Toulouse / Troyes -->
+  <!-- score: 0-0 -->
+  <!-- DB: Toulouse / Troyes date_updated=yes -->
+
+2026-10-25  match_id=14513  fid="4894968"
+   ps_id="1638204448"
+   mt_date="2026-10-25">
+  <!-- fxdate: 25.10 / FT -->
+  <!-- fxteams: Monaco / Lille -->
+  <!-- score: 1-1 -->
+  <!-- DB: Monaco / Lille date_updated=yes -->
+
+2026-10-26  match_id=14514  fid="4894969"
+   ps_id="1638200337"
+   mt_date="2026-10-26">
+  <!-- fxdate: 26.10 / FT -->
+  <!-- fxteams: PSG / Lyon -->
+  <!-- score: 2-0 -->
+  <!-- DB: Paris SG / Lyon date_updated=yes -->
+
+2026-10-30  match_id=14518  fid="4894973"
+   ps_id="1638596143"
+   mt_date="2026-10-30">
+  <!-- fxdate: 30.10 / FT -->
+  <!-- fxteams: Lille / Lens -->
+  <!-- score: 1-0 -->
+  <!-- DB: Lille / Lens date_updated=yes -->
+
+2026-10-30  match_id=14517  fid="4894972"
+   ps_id="1638582101"
+   mt_date="2026-10-30">
+  <!-- fxdate: 30.10 / FT -->
+  <!-- fxteams: Le Havre AC / PSG -->
+  <!-- score: 1-5 -->
+  <!-- DB: Le Havre / Paris SG date_updated=yes -->
+
+2026-10-30  match_id=14522  fid="4894977"
+   ps_id="1638691793"
+   mt_date="2026-10-30">
+  <!-- fxdate: 30.10 / FT -->
+  <!-- fxteams: Nice / Rennes -->
+  <!-- score: 5-2 -->
+  <!-- DB: Nice / Rennes date_updated=yes -->
+
+2026-10-31  match_id=14525  fid="4894980"
+   ps_id="1638694279"
+   mt_date="2026-10-31">
+  <!-- fxdate: 31.10 / FT -->
+  <!-- fxteams: Troyes / Le Mans FC -->
+  <!-- score: 2-0 -->
+  <!-- DB: Troyes / Le Mans date_updated=no_change -->
+
+2026-11-01  match_id=14521  fid="4894976"
+   ps_id="1638748121"
+   mt_date="2026-11-01">
+  <!-- fxdate: 01.11 / FT -->
+  <!-- fxteams: Marseille / Toulouse -->
+  <!-- score: 2-0 -->
+  <!-- DB: Marseille / Toulouse date_updated=yes -->
+
+2026-11-01  match_id=14520  fid="4894975"
+   ps_id="1638694278"
+   mt_date="2026-11-01">
+  <!-- fxdate: 01.11 / FT -->
+  <!-- fxteams: Lyon / Angers SCO -->
+  <!-- score: 2-0 -->
+  <!-- DB: Lyon / Angers date_updated=yes -->
+
+2026-11-01  match_id=14523  fid="4894978"
+   ps_id="1638743385"
+   mt_date="2026-11-01">
+  <!-- fxdate: 01.11 / FT -->
+  <!-- fxteams: Paris FC / Monaco -->
+  <!-- score: 3-1 -->
+  <!-- DB: Paris FC / Monaco date_updated=yes -->
+
+2026-11-01  match_id=14524  fid="4894979"
+   ps_id="1638734053"
+   mt_date="2026-11-01">
+  <!-- fxdate: 01.11 / FT -->
+  <!-- fxteams: R. Strasbourg / AJ Auxerre -->
+  <!-- score: 5-1 -->
+  <!-- DB: Strasbourg / Auxerre date_updated=yes -->
+
+2026-11-02  match_id=14519  fid="4894974"
+   ps_id="1638693755"
+   mt_date="2026-11-02">
+  <!-- fxdate: 02.11 / FT -->
+  <!-- fxteams: FC Lorient / Stade Brestois -->
+  <!-- score: 0-2 -->
+  <!-- DB: Lorient / Brest date_updated=yes -->
+
+2026-11-06  match_id=14534  fid="4894989"
+   ps_id="1639099896"
+   mt_date="2026-11-06">
+  <!-- fxdate: 06.11 / FT -->
+  <!-- fxteams: Toulouse / R. Strasbourg -->
+  <!-- score: 3-1 -->
+  <!-- DB: Toulouse / Strasbourg date_updated=yes -->
+
+2026-11-07  match_id=14532  fid="4894987"
+   ps_id="1639222234"
+   mt_date="2026-11-07">
+  <!-- fxdate: 07.11 / FT -->
+  <!-- fxteams: PSG / Troyes -->
+  <!-- score: 1-0 -->
+  <!-- DB: Paris SG / Troyes date_updated=no_change -->
+
+2026-11-07  match_id=14527  fid="4894982"
+   ps_id="1639202161"
+   mt_date="2026-11-07">
+  <!-- fxdate: 07.11 / FT -->
+  <!-- fxteams: AJ Auxerre / Paris FC -->
+  <!-- score: 0-1 -->
+  <!-- DB: Auxerre / Paris FC date_updated=no_change -->
+
+2026-11-08  match_id=14531  fid="4894986"
+   ps_id="1639273759"
+   mt_date="2026-11-08">
+  <!-- fxdate: 08.11 / FT -->
+  <!-- fxteams: Lens / Marseille -->
+  <!-- score: 1-2 -->
+  <!-- DB: Lens / Marseille date_updated=yes -->
+
+2026-11-08  match_id=14526  fid="4894981"
+   ps_id="1639273712"
+   mt_date="2026-11-08">
+  <!-- fxdate: 08.11 / FT -->
+  <!-- fxteams: Angers SCO / Nice -->
+  <!-- score: 0-2 -->
+  <!-- DB: Angers / Nice date_updated=yes -->
+
+2026-11-08  match_id=14528  fid="4894983"
+   ps_id="1639273713"
+   mt_date="2026-11-08">
+  <!-- fxdate: 08.11 / FT -->
+  <!-- fxteams: Stade Brestois / Lyon -->
+  <!-- score: 2-0 -->
+  <!-- DB: Brest / Lyon date_updated=yes -->
+
+2026-11-08  match_id=14529  fid="4894984"
+   ps_id="1639270578"
+   mt_date="2026-11-08">
+  <!-- fxdate: 08.11 / FT -->
+  <!-- fxteams: Le Havre AC / FC Lorient -->
+  <!-- score: 0-2 -->
+  <!-- DB: Le Havre / Lorient date_updated=yes -->
+
+2026-11-08  match_id=14530  fid="4894985"
+   ps_id="1639270577"
+   mt_date="2026-11-08">
+  <!-- fxdate: 08.11 / FT -->
+  <!-- fxteams: Le Mans FC / Monaco -->
+  <!-- score: 1-1 -->
+  <!-- DB: Le Mans / Monaco date_updated=yes -->
+
+2026-11-08  match_id=14533  fid="4894988"
+   ps_id="1639261672"
+   mt_date="2026-11-08">
+  <!-- fxdate: 08.11 / FT -->
+  <!-- fxteams: Rennes / Lille -->
+  <!-- score: 1-2 -->
+  <!-- DB: Rennes / Lille date_updated=yes -->
+
+2026-11-20  match_id=14543  fid="4894998"
+   ps_id="1639768423"
+   mt_date="2026-11-20">
+  <!-- fxdate: 20.11 / FT -->
+  <!-- fxteams: Troyes / Le Havre AC -->
+  <!-- score: 3-1 -->
+  <!-- DB: Troyes / Le Havre date_updated=yes -->
+
+2026-11-21  match_id=14535  fid="4894990"
+   ps_id="1639768551"
+   mt_date="2026-11-21">
+  <!-- fxdate: 21.11 / FT -->
+  <!-- fxteams: Lens / Toulouse -->
+  <!-- score: 1-1 -->
+  <!-- DB: Lens / Toulouse date_updated=no_change -->
+
+2026-11-21  match_id=14536  fid="4894991"
+   ps_id="1639768427"
+   mt_date="2026-11-21">
+  <!-- fxdate: 21.11 / FT -->
+  <!-- fxteams: Lille / Lyon -->
+  <!-- score: 0-1 -->
+  <!-- DB: Lille / Lyon date_updated=no_change -->
+
+2026-11-21  match_id=14539  fid="4894994"
+   ps_id="1639768425"
+   mt_date="2026-11-21">
+  <!-- fxdate: 21.11 / FT -->
+  <!-- fxteams: Monaco / AJ Auxerre -->
+  <!-- score: 1-1 -->
+  <!-- DB: Monaco / Auxerre date_updated=no_change -->
+
+2026-11-21  match_id=14542  fid="4894997"
+   ps_id="1639768550"
+   mt_date="2026-11-21">
+  <!-- fxdate: 21.11 / FT -->
+  <!-- fxteams: R. Strasbourg / Stade Brestois -->
+  <!-- score: 0-1 -->
+  <!-- DB: Strasbourg / Brest date_updated=no_change -->
+
+2026-11-21  match_id=14540  fid="4894995"
+   ps_id="1639768549"
+   mt_date="2026-11-21">
+  <!-- fxdate: 21.11 / FT -->
+  <!-- fxteams: Nice / PSG -->
+  <!-- score: 2-3 -->
+  <!-- DB: Nice / Paris SG date_updated=no_change -->
+
+2026-11-22  match_id=14538  fid="4894993"
+   ps_id="1639766787"
+   mt_date="2026-11-22">
+  <!-- fxdate: 22.11 / FT -->
+  <!-- fxteams: Marseille / Le Mans FC -->
+  <!-- score: 2-3 -->
+  <!-- DB: Marseille / Le Mans date_updated=yes -->
+
+2026-11-22  match_id=14537  fid="4894992"
+   ps_id="1639766786"
+   mt_date="2026-11-22">
+  <!-- fxdate: 22.11 / FT -->
+  <!-- fxteams: FC Lorient / Rennes -->
+  <!-- score: 1-1 -->
+  <!-- DB: Lorient / Rennes date_updated=yes -->
+
+2026-11-22  match_id=14541  fid="4894996"
+   ps_id="1639768426"
+   mt_date="2026-11-22">
+  <!-- fxdate: 22.11 / FT -->
+  <!-- fxteams: Paris FC / Angers SCO -->
+  <!-- score: 4-0 -->
+  <!-- DB: Paris FC / Angers date_updated=yes -->

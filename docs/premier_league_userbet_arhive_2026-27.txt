@@ -1,0 +1,874 @@
+# Premier League userbet arhive 2026-08-21 .. 2026-11-23
+# matched=109 ambiguous=0 unmatched=0 dates=12 charts=109
+
+2026-08-21  match_id=13379  fid="4899182"
+   ps_id="1632011611"
+   mt_date="2026-08-21">
+  <!-- fxdate: 21.08 / FT -->
+  <!-- fxteams: Arsenal / Coventry -->
+  <!-- score: 3-0 -->
+  <!-- DB: Arsenal / Coventry date_updated=no_change -->
+
+2026-08-22  match_id=13384  fid="4899187"
+   ps_id="1632003668"
+   mt_date="2026-08-22">
+  <!-- fxdate: 22.08 / FT -->
+  <!-- fxteams: Brentford / Tottenham -->
+  <!-- score: 3-0 -->
+  <!-- DB: Brentford / Tottenham date_updated=no_change -->
+
+2026-08-22  match_id=13381  fid="4899184"
+   ps_id="1632003665"
+   mt_date="2026-08-22">
+  <!-- fxdate: 22.08 / FT -->
+  <!-- fxteams: Everton / Crystal Palace -->
+  <!-- score: 2-0 -->
+  <!-- DB: Everton / Crystal Palace date_updated=no_change -->
+
+2026-08-22  match_id=13382  fid="4899185"
+   ps_id="1632011701"
+   mt_date="2026-08-22">
+  <!-- fxdate: 22.08 / FT -->
+  <!-- fxteams: Ipswich / Sunderland -->
+  <!-- score: 2-1 -->
+  <!-- DB: Ipswich / Sunderland date_updated=no_change -->
+
+2026-08-22  match_id=13383  fid="4899186"
+   ps_id="1632003664"
+   mt_date="2026-08-22">
+  <!-- fxdate: 22.08 / FT -->
+  <!-- fxteams: Nott'm Forest / Leeds -->
+  <!-- score: 0-1 -->
+  <!-- DB: Nott'm Forest / Leeds date_updated=no_change -->
+
+2026-08-22  match_id=13380  fid="4899183"
+   ps_id="1632011617"
+   mt_date="2026-08-22">
+  <!-- fxdate: 22.08 / FT -->
+  <!-- fxteams: Hull City / Man United -->
+  <!-- score: 2-0 -->
+  <!-- DB: Hull City / Man United date_updated=no_change -->
+
+2026-08-23  match_id=13387  fid="4899190"
+   ps_id="1632011616"
+   mt_date="2026-08-23">
+  <!-- fxdate: 23.08 / FT -->
+  <!-- fxteams: Newcastle / Liverpool -->
+  <!-- score: 2-2 -->
+  <!-- DB: Newcastle / Liverpool date_updated=no_change -->
+
+2026-08-23  match_id=13385  fid="4899188"
+   ps_id="1634164708"
+   mt_date="2026-08-23">
+  <!-- fxdate: 23.08 / FT -->
+  <!-- fxteams: Brighton / Aston Villa -->
+  <!-- score: 4-0 -->
+  <!-- DB: Brighton / Aston Villa date_updated=no_change -->
+
+2026-08-23  match_id=13386  fid="4899189"
+   ps_id="1632003667"
+   mt_date="2026-08-23">
+  <!-- fxdate: 23.08 / FT -->
+  <!-- fxteams: Man City / Bournemouth -->
+  <!-- score: 2-1 -->
+  <!-- DB: Man City / Bournemouth date_updated=no_change -->
+
+2026-08-24  match_id=13388  fid="4899191"
+   ps_id="1632003666"
+   mt_date="2026-08-24">
+  <!-- fxdate: 24.08 / FT -->
+  <!-- fxteams: Fulham / Chelsea -->
+  <!-- score: 2-3 -->
+  <!-- DB: Fulham / Chelsea date_updated=no_change -->
+
+2026-08-28  match_id=13389  fid="4899196"
+   ps_id="1633204546"
+   mt_date="2026-08-28">
+  <!-- fxdate: 28.08 / FT -->
+  <!-- fxteams: Crystal Palace / Man City -->
+  <!-- score: 1-4 -->
+  <!-- DB: Crystal Palace / Man City date_updated=no_change -->
+
+2026-08-29  match_id=13393  fid="4899201"
+   ps_id="1633204547"
+   mt_date="2026-08-29">
+  <!-- fxdate: 29.08 / FT -->
+  <!-- fxteams: Tottenham / Newcastle -->
+  <!-- score: 0-2 -->
+  <!-- DB: Tottenham / Newcastle date_updated=no_change -->
+
+2026-08-29  match_id=13391  fid="4899193"
+   ps_id="1634425787"
+   mt_date="2026-08-29">
+  <!-- fxdate: 29.08 / FT -->
+  <!-- fxteams: Bournemouth / Everton -->
+  <!-- score: 1-1 -->
+  <!-- DB: Bournemouth / Everton date_updated=no_change -->
+
+2026-08-29  match_id=13392  fid="4899195"
+   ps_id="1634444737"
+   mt_date="2026-08-29">
+  <!-- fxdate: 29.08 / FT -->
+  <!-- fxteams: Coventry / Hull City -->
+  <!-- score: 0-1 -->
+  <!-- DB: Coventry / Hull City date_updated=no_change -->
+
+2026-08-29  match_id=13390  fid="4899198"
+   ps_id="1633209171"
+   mt_date="2026-08-29">
+  <!-- fxdate: 29.08 / FT -->
+  <!-- fxteams: Liverpool / Nott'm Forest -->
+  <!-- score: 2-2 -->
+  <!-- DB: Liverpool / Nott'm Forest date_updated=no_change -->
+
+2026-08-30  match_id=13397  fid="4899199"
+   ps_id="1634425802"
+   mt_date="2026-08-30">
+  <!-- fxdate: 30.08 / FT -->
+  <!-- fxteams: Man United / Ipswich -->
+  <!-- score: 5-2 -->
+  <!-- DB: Man United / Ipswich date_updated=no_change -->
+
+2026-08-30  match_id=13394  fid="4899194"
+   ps_id="1634440436"
+   mt_date="2026-08-30">
+  <!-- fxdate: 30.08 / FT -->
+  <!-- fxteams: Chelsea / Brighton -->
+  <!-- score: 4-3 -->
+  <!-- DB: Chelsea / Brighton date_updated=no_change -->
+
+2026-08-30  match_id=13395  fid="4899197"
+   ps_id="1634444752"
+   mt_date="2026-08-30">
+  <!-- fxdate: 30.08 / FT -->
+  <!-- fxteams: Leeds / Brentford -->
+  <!-- score: 1-1 -->
+  <!-- DB: Leeds / Brentford date_updated=no_change -->
+
+2026-08-30  match_id=13396  fid="4899200"
+   ps_id="1634440437"
+   mt_date="2026-08-30">
+  <!-- fxdate: 30.08 / FT -->
+  <!-- fxteams: Sunderland / Fulham -->
+  <!-- score: 1-0 -->
+  <!-- DB: Sunderland / Fulham date_updated=no_change -->
+
+2026-08-31  match_id=13398  fid="4899192"
+   ps_id="1634440427"
+   mt_date="2026-08-31">
+  <!-- fxdate: 31.08 / FT -->
+  <!-- fxteams: Aston Villa / Arsenal -->
+  <!-- score: 0-1 -->
+  <!-- DB: Aston Villa / Arsenal date_updated=no_change -->
+
+2026-09-04  match_id=13399  fid="4899273"
+   ps_id="1634444777"
+   mt_date="2026-09-04">
+  <!-- fxdate: 04.09 / FT -->
+  <!-- fxteams: Ipswich / Liverpool -->
+  <!-- score: 0-2 -->
+  <!-- DB: Ipswich / Liverpool date_updated=no_change -->
+
+2026-09-05  match_id=13406  fid="4899272"
+   ps_id="1634530180"
+   mt_date="2026-09-05">
+  <!-- fxdate: 05.09 / FT -->
+  <!-- fxteams: Hull City / Aston Villa -->
+  <!-- score: 0-0 -->
+  <!-- DB: Hull City / Aston Villa date_updated=no_change -->
+
+2026-09-05  match_id=13401  fid="4899268"
+   ps_id="1634530080"
+   mt_date="2026-09-05">
+  <!-- fxdate: 05.09 / FT -->
+  <!-- fxteams: Brentford / Sunderland -->
+  <!-- score: 1-1 -->
+  <!-- DB: Brentford / Sunderland date_updated=no_change -->
+
+2026-09-05  match_id=13402  fid="4899269"
+   ps_id="1634530079"
+   mt_date="2026-09-05">
+  <!-- fxdate: 05.09 / FT -->
+  <!-- fxteams: Brighton / Leeds -->
+  <!-- score: 1-1 -->
+  <!-- DB: Brighton / Leeds date_updated=no_change -->
+
+2026-09-05  match_id=13403  fid="4899271"
+   ps_id="1634530286"
+   mt_date="2026-09-05">
+  <!-- fxdate: 05.09 / FT -->
+  <!-- fxteams: Fulham / Crystal Palace -->
+  <!-- score: 2-3 -->
+  <!-- DB: Fulham / Crystal Palace date_updated=no_change -->
+
+2026-09-05  match_id=13404  fid="4899274"
+   ps_id="1634530078"
+   mt_date="2026-09-05">
+  <!-- fxdate: 05.09 / FT -->
+  <!-- fxteams: Man City / Coventry -->
+  <!-- score: 1-0 -->
+  <!-- DB: Man City / Coventry date_updated=no_change -->
+
+2026-09-05  match_id=13405  fid="4899276"
+   ps_id="1634530181"
+   mt_date="2026-09-05">
+  <!-- fxdate: 05.09 / FT -->
+  <!-- fxteams: Nott'm Forest / Tottenham -->
+  <!-- score: 0-0 -->
+  <!-- DB: Nott'm Forest / Tottenham date_updated=no_change -->
+
+2026-09-05  match_id=13400  fid="4899275"
+   ps_id="1634530182"
+   mt_date="2026-09-05">
+  <!-- fxdate: 05.09 / FT -->
+  <!-- fxteams: Newcastle / Bournemouth -->
+  <!-- score: 2-2 -->
+  <!-- DB: Newcastle / Bournemouth date_updated=no_change -->
+
+2026-09-06  match_id=13408  fid="4899267"
+   ps_id="1634624929"
+   mt_date="2026-09-06">
+  <!-- fxdate: 06.09 / FT -->
+  <!-- fxteams: Arsenal / Chelsea -->
+  <!-- score: 2-1 -->
+  <!-- DB: Arsenal / Chelsea date_updated=no_change -->
+
+2026-09-06  match_id=13407  fid="4899270"
+   ps_id="1634624930"
+   mt_date="2026-09-06">
+  <!-- fxdate: 06.09 / FT -->
+  <!-- fxteams: Everton / Man United -->
+  <!-- score: 2-2 -->
+  <!-- DB: Everton / Man United date_updated=no_change -->
+
+2026-09-12  match_id=13415  fid="4899285"
+   ps_id="1635091694"
+   mt_date="2026-09-12">
+  <!-- fxdate: 12.09 / FT -->
+  <!-- fxteams: Sunderland / Arsenal -->
+  <!-- score: 0-2 -->
+  <!-- DB: Sunderland / Arsenal date_updated=no_change -->
+
+2026-09-12  match_id=13414  fid="4899286"
+   ps_id="1635098601"
+   mt_date="2026-09-12">
+  <!-- fxdate: 12.09 / FT -->
+  <!-- fxteams: Tottenham / Everton -->
+  <!-- score: 0-0 -->
+  <!-- DB: Tottenham / Everton date_updated=no_change -->
+
+2026-09-12  match_id=13409  fid="4899277"
+   ps_id="1635205184"
+   mt_date="2026-09-12">
+  <!-- fxdate: 12.09 / FT -->
+  <!-- fxteams: Bournemouth / Brentford -->
+  <!-- score: 2-2 -->
+  <!-- DB: Bournemouth / Brentford date_updated=no_change -->
+
+2026-09-12  match_id=13410  fid="4899278"
+   ps_id="1635071627"
+   mt_date="2026-09-12">
+  <!-- fxdate: 12.09 / FT -->
+  <!-- fxteams: Aston Villa / Nott'm Forest -->
+  <!-- score: 1-2 -->
+  <!-- DB: Aston Villa / Nott'm Forest date_updated=no_change -->
+
+2026-09-12  match_id=13411  fid="4899279"
+   ps_id="1635091695"
+   mt_date="2026-09-12">
+  <!-- fxdate: 12.09 / FT -->
+  <!-- fxteams: Chelsea / Hull City -->
+  <!-- score: 2-2 -->
+  <!-- DB: Chelsea / Hull City date_updated=no_change -->
+
+2026-09-12  match_id=13412  fid="4899281"
+   ps_id="1635033040"
+   mt_date="2026-09-12">
+  <!-- fxdate: 12.09 / FT -->
+  <!-- fxteams: Crystal Palace / Ipswich -->
+  <!-- score: 2-3 -->
+  <!-- DB: Crystal Palace / Ipswich date_updated=no_change -->
+
+2026-09-12  match_id=13413  fid="4899283"
+   ps_id="1635091693"
+   mt_date="2026-09-12">
+  <!-- fxdate: 12.09 / FT -->
+  <!-- fxteams: Liverpool / Fulham -->
+  <!-- score: 0-0 -->
+  <!-- DB: Liverpool / Fulham date_updated=no_change -->
+
+2026-09-13  match_id=13417  fid="4899284"
+   ps_id="1635132230"
+   mt_date="2026-09-13">
+  <!-- fxdate: 13.09 / FT -->
+  <!-- fxteams: Man United / Man City -->
+  <!-- score: 0-1 -->
+  <!-- DB: Man United / Man City date_updated=no_change -->
+
+2026-09-13  match_id=13416  fid="4899280"
+   ps_id="1635208833"
+   mt_date="2026-09-13">
+  <!-- fxdate: 13.09 / FT -->
+  <!-- fxteams: Coventry / Brighton -->
+  <!-- score: 0-5 -->
+  <!-- DB: Coventry / Brighton date_updated=no_change -->
+
+2026-09-14  match_id=13418  fid="4899282"
+   ps_id="1635196857"
+   mt_date="2026-09-14">
+  <!-- fxdate: 14.09 / FT -->
+  <!-- fxteams: Leeds / Newcastle -->
+  <!-- score: 4-1 -->
+  <!-- DB: Leeds / Newcastle date_updated=no_change -->
+
+2026-09-18  match_id=13419  fid="4899288"
+   ps_id="1635909173"
+   mt_date="2026-09-18">
+  <!-- fxdate: 18.09 / FT -->
+  <!-- fxteams: Brentford / Chelsea -->
+  <!-- score: 3-0 -->
+  <!-- DB: Brentford / Chelsea date_updated=no_change -->
+
+2026-09-19  match_id=13426  fid="4899295"
+   ps_id="1635918927"
+   mt_date="2026-09-19">
+  <!-- fxdate: 19.09 / FT -->
+  <!-- fxteams: Nott'm Forest / Coventry -->
+  <!-- score: 0-1 -->
+  <!-- DB: Nott'm Forest / Coventry date_updated=no_change -->
+
+2026-09-19  match_id=13421  fid="4899289"
+   ps_id="1635909172"
+   mt_date="2026-09-19">
+  <!-- fxdate: 19.09 / FT -->
+  <!-- fxteams: Brighton / Arsenal -->
+  <!-- score: 3-0 -->
+  <!-- DB: Brighton / Arsenal date_updated=no_change -->
+
+2026-09-19  match_id=13422  fid="4899290"
+   ps_id="1635909175"
+   mt_date="2026-09-19">
+  <!-- fxdate: 19.09 / FT -->
+  <!-- fxteams: Everton / Ipswich -->
+  <!-- score: 1-0 -->
+  <!-- DB: Everton / Ipswich date_updated=no_change -->
+
+2026-09-19  match_id=13425  fid="4899294"
+   ps_id="1635918924"
+   mt_date="2026-09-19">
+  <!-- fxdate: 19.09 / FT -->
+  <!-- fxteams: Newcastle / Hull City -->
+  <!-- score: 2-1 -->
+  <!-- DB: Newcastle / Hull City date_updated=no_change -->
+
+2026-09-19  match_id=13420  fid="4899296"
+   ps_id="1635909174"
+   mt_date="2026-09-19">
+  <!-- fxdate: 19.09 / FT -->
+  <!-- fxteams: Tottenham / Aston Villa -->
+  <!-- score: 2-3 -->
+  <!-- DB: Tottenham / Aston Villa date_updated=no_change -->
+
+2026-09-20  match_id=13428  fid="4899291"
+   ps_id="1635920597"
+   mt_date="2026-09-20">
+  <!-- fxdate: 20.09 / FT -->
+  <!-- fxteams: Fulham / Man United -->
+  <!-- score: 1-1 -->
+  <!-- DB: Fulham / Man United date_updated=no_change -->
+
+2026-09-20  match_id=13427  fid="4899287"
+   ps_id="1635918928"
+   mt_date="2026-09-20">
+  <!-- fxdate: 20.09 / FT -->
+  <!-- fxteams: Bournemouth / Liverpool -->
+  <!-- score: 0-1 -->
+  <!-- DB: Bournemouth / Liverpool date_updated=no_change -->
+
+2026-09-20  match_id=13423  fid="4899292"
+   ps_id="1635918926"
+   mt_date="2026-09-20">
+  <!-- fxdate: 20.09 / FT -->
+  <!-- fxteams: Leeds / Crystal Palace -->
+  <!-- score: 0-0 -->
+  <!-- DB: Leeds / Crystal Palace date_updated=yes -->
+
+2026-09-20  match_id=13424  fid="4899293"
+   ps_id="1635920598"
+   mt_date="2026-09-20">
+  <!-- fxdate: 20.09 / FT -->
+  <!-- fxteams: Man City / Sunderland -->
+  <!-- score: 5-3 -->
+  <!-- DB: Man City / Sunderland date_updated=yes -->
+
+2026-10-10  match_id=13434  fid="4899305"
+   ps_id="1636486484"
+   mt_date="2026-10-10">
+  <!-- fxdate: 10.10 / FT -->
+  <!-- fxteams: Man United / Tottenham -->
+  <!-- score: 1-1 -->
+  <!-- DB: Man United / Tottenham date_updated=no_change -->
+
+2026-10-10  match_id=13430  fid="4899298"
+   ps_id="1636486480"
+   mt_date="2026-10-10">
+  <!-- fxdate: 10.10 / FT -->
+  <!-- fxteams: Aston Villa / Brentford -->
+  <!-- score: 2-2 -->
+  <!-- DB: Aston Villa / Brentford date_updated=no_change -->
+
+2026-10-10  match_id=13431  fid="4899299"
+   ps_id="1636483915"
+   mt_date="2026-10-10">
+  <!-- fxdate: 10.10 / FT -->
+  <!-- fxteams: Chelsea / Bournemouth -->
+  <!-- score: 5-1 -->
+  <!-- DB: Chelsea / Bournemouth date_updated=no_change -->
+
+2026-10-10  match_id=13432  fid="4899303"
+   ps_id="1636480727"
+   mt_date="2026-10-10">
+  <!-- fxdate: 10.10 / FT -->
+  <!-- fxteams: Ipswich / Fulham -->
+  <!-- score: 2-1 -->
+  <!-- DB: Ipswich / Fulham date_updated=no_change -->
+
+2026-10-10  match_id=13433  fid="4899306"
+   ps_id="1636486479"
+   mt_date="2026-10-10">
+  <!-- fxdate: 10.10 / FT -->
+  <!-- fxteams: Sunderland / Brighton -->
+  <!-- score: 0-2 -->
+  <!-- DB: Sunderland / Brighton date_updated=no_change -->
+
+2026-10-10  match_id=13429  fid="4899297"
+   ps_id="1636483914"
+   mt_date="2026-10-10">
+  <!-- fxdate: 10.10 / FT -->
+  <!-- fxteams: Arsenal / Leeds -->
+  <!-- score: 2-1 -->
+  <!-- DB: Arsenal / Leeds date_updated=no_change -->
+
+2026-10-11  match_id=13437  fid="4899304"
+   ps_id="1636549955"
+   mt_date="2026-10-11">
+  <!-- fxdate: 11.10 / FT -->
+  <!-- fxteams: Liverpool / Man City -->
+  <!-- score: 0-3 -->
+  <!-- DB: Liverpool / Man City date_updated=no_change -->
+
+2026-10-11  match_id=13435  fid="4899301"
+   ps_id="1636537510"
+   mt_date="2026-10-11">
+  <!-- fxdate: 11.10 / FT -->
+  <!-- fxteams: Crystal Palace / Nott'm Forest -->
+  <!-- score: 3-1 -->
+  <!-- DB: Crystal Palace / Nott'm Forest date_updated=no_change -->
+
+2026-10-11  match_id=13436  fid="4899302"
+   ps_id="1636549954"
+   mt_date="2026-10-11">
+  <!-- fxdate: 11.10 / FT -->
+  <!-- fxteams: Hull City / Everton -->
+  <!-- score: 2-2 -->
+  <!-- DB: Hull City / Everton date_updated=no_change -->
+
+2026-10-12  match_id=13438  fid="4899300"
+   ps_id="1636549953"
+   mt_date="2026-10-12">
+  <!-- fxdate: 12.10 / FT -->
+  <!-- fxteams: Coventry / Newcastle -->
+  <!-- score: 4-1 -->
+  <!-- DB: Coventry / Newcastle date_updated=no_change -->
+
+2026-10-17  match_id=13443  fid="4899314"
+   ps_id="1637095137"
+   mt_date="2026-10-17">
+  <!-- fxdate: 17.10 / FT -->
+  <!-- fxteams: Newcastle / Aston Villa -->
+  <!-- score: 0-1 -->
+  <!-- DB: Newcastle / Aston Villa date_updated=no_change -->
+
+2026-10-17  match_id=13440  fid="4899308"
+   ps_id="1637090757"
+   mt_date="2026-10-17">
+  <!-- fxdate: 17.10 / FT -->
+  <!-- fxteams: Brentford / Liverpool -->
+  <!-- score: 1-2 -->
+  <!-- DB: Brentford / Liverpool date_updated=no_change -->
+
+2026-10-17  match_id=13441  fid="4899311"
+   ps_id="1637090760"
+   mt_date="2026-10-17">
+  <!-- fxdate: 17.10 / FT -->
+  <!-- fxteams: Fulham / Hull City -->
+  <!-- score: 1-0 -->
+  <!-- DB: Fulham / Hull City date_updated=no_change -->
+
+2026-10-17  match_id=13442  fid="4899313"
+   ps_id="1637095136"
+   mt_date="2026-10-17">
+  <!-- fxdate: 17.10 / FT -->
+  <!-- fxteams: Man City / Ipswich -->
+  <!-- score: 3-2 -->
+  <!-- DB: Man City / Ipswich date_updated=no_change -->
+
+2026-10-17  match_id=13439  fid="4899310"
+   ps_id="1637086528"
+   mt_date="2026-10-17">
+  <!-- fxdate: 17.10 / FT -->
+  <!-- fxteams: Everton / Chelsea -->
+  <!-- score: 0-2 -->
+  <!-- DB: Everton / Chelsea date_updated=no_change -->
+
+2026-10-18  match_id=13447  fid="4899315"
+   ps_id="1637086549"
+   mt_date="2026-10-18">
+  <!-- fxdate: 18.10 / FT -->
+  <!-- fxteams: Nott'm Forest / Arsenal -->
+  <!-- score: 0-1 -->
+  <!-- DB: Nott'm Forest / Arsenal date_updated=no_change -->
+
+2026-10-18  match_id=13444  fid="4899307"
+   ps_id="1637095138"
+   mt_date="2026-10-18">
+  <!-- fxdate: 18.10 / FT -->
+  <!-- fxteams: Bournemouth / Sunderland -->
+  <!-- score: 2-0 -->
+  <!-- DB: Bournemouth / Sunderland date_updated=no_change -->
+
+2026-10-18  match_id=13445  fid="4899309"
+   ps_id="1637090765"
+   mt_date="2026-10-18">
+  <!-- fxdate: 18.10 / FT -->
+  <!-- fxteams: Brighton / Crystal Palace -->
+  <!-- score: 5-0 -->
+  <!-- DB: Brighton / Crystal Palace date_updated=no_change -->
+
+2026-10-18  match_id=13446  fid="4899312"
+   ps_id="1637086547"
+   mt_date="2026-10-18">
+  <!-- fxdate: 18.10 / FT -->
+  <!-- fxteams: Leeds / Man United -->
+  <!-- score: 1-1 -->
+  <!-- DB: Leeds / Man United date_updated=no_change -->
+
+2026-10-19  match_id=13448  fid="4899316"
+   ps_id="1637090767"
+   mt_date="2026-10-19">
+  <!-- fxdate: 19.10 / FT -->
+  <!-- fxteams: Tottenham / Coventry -->
+  <!-- score: 3-1 -->
+  <!-- DB: Tottenham / Coventry date_updated=no_change -->
+
+2026-10-23  match_id=13449  fid="4899331"
+   ps_id="1638176983"
+   mt_date="2026-10-23">
+  <!-- fxdate: 23.10 / FT -->
+  <!-- fxteams: Ipswich / Nott'm Forest -->
+  <!-- score: 1-1 -->
+  <!-- DB: Ipswich / Nott'm Forest date_updated=no_change -->
+
+2026-10-24  match_id=13454  fid="4899327"
+   ps_id="1638176987"
+   mt_date="2026-10-24">
+  <!-- fxdate: 24.10 / FT -->
+  <!-- fxteams: Chelsea / Tottenham -->
+  <!-- score: 0-2 -->
+  <!-- DB: Chelsea / Tottenham date_updated=no_change -->
+
+2026-10-24  match_id=13451  fid="4899325"
+   ps_id="1638176989"
+   mt_date="2026-10-24">
+  <!-- fxdate: 24.10 / FT -->
+  <!-- fxteams: Arsenal / Everton -->
+  <!-- score: 2-0 -->
+  <!-- DB: Arsenal / Everton date_updated=no_change -->
+
+2026-10-24  match_id=13452  fid="4899328"
+   ps_id="1638173819"
+   mt_date="2026-10-24">
+  <!-- fxdate: 24.10 / FT -->
+  <!-- fxteams: Coventry / Fulham -->
+  <!-- score: 0-1 -->
+  <!-- DB: Coventry / Fulham date_updated=no_change -->
+
+2026-10-24  match_id=13450  fid="4899326"
+   ps_id="1638171983"
+   mt_date="2026-10-24">
+  <!-- fxdate: 24.10 / FT -->
+  <!-- fxteams: Aston Villa / Man City -->
+  <!-- score: 2-1 -->
+  <!-- DB: Aston Villa / Man City date_updated=no_change -->
+
+2026-10-25  match_id=13458  fid="4899334"
+   ps_id="1638171986"
+   mt_date="2026-10-25">
+  <!-- fxdate: 25.10 / FT -->
+  <!-- fxteams: Sunderland / Leeds -->
+  <!-- score: 0-0 -->
+  <!-- DB: Sunderland / Leeds date_updated=no_change -->
+
+2026-10-25  match_id=13455  fid="4899329"
+   ps_id="1638171985"
+   mt_date="2026-10-25">
+  <!-- fxdate: 25.10 / FT -->
+  <!-- fxteams: Crystal Palace / Newcastle -->
+  <!-- score: 0-2 -->
+  <!-- DB: Crystal Palace / Newcastle date_updated=no_change -->
+
+2026-10-25  match_id=13456  fid="4899330"
+   ps_id="1638171982"
+   mt_date="2026-10-25">
+  <!-- fxdate: 25.10 / FT -->
+  <!-- fxteams: Hull City / Brentford -->
+  <!-- score: 1-1 -->
+  <!-- DB: Hull City / Brentford date_updated=no_change -->
+
+2026-10-25  match_id=13453  fid="4899332"
+   ps_id="1638171984"
+   mt_date="2026-10-25">
+  <!-- fxdate: 25.10 / FT -->
+  <!-- fxteams: Liverpool / Brighton -->
+  <!-- score: 2-0 -->
+  <!-- DB: Liverpool / Brighton date_updated=yes -->
+
+2026-10-25  match_id=13457  fid="4899333"
+   ps_id="1638176990"
+   mt_date="2026-10-25">
+  <!-- fxdate: 25.10 / FT -->
+  <!-- fxteams: Man United / Bournemouth -->
+  <!-- score: 0-3 -->
+  <!-- DB: Man United / Bournemouth date_updated=no_change -->
+
+2026-10-31  match_id=13466  fid="4899336"
+   ps_id="1638676649"
+   mt_date="2026-10-31">
+  <!-- fxdate: 31.10 / FT -->
+  <!-- fxteams: Aston Villa / Fulham -->
+  <!-- score: 1-1 -->
+  <!-- DB: Aston Villa / Fulham date_updated=yes -->
+
+2026-10-31  match_id=13465  fid="4899344"
+   ps_id="1638686118"
+   mt_date="2026-10-31">
+  <!-- fxdate: 31.10 / FT -->
+  <!-- fxteams: Tottenham / Crystal Palace -->
+  <!-- score: 2-0 -->
+  <!-- DB: Tottenham / Crystal Palace date_updated=no_change -->
+
+2026-10-31  match_id=13460  fid="4899335"
+   ps_id="1638686119"
+   mt_date="2026-10-31">
+  <!-- fxdate: 31.10 / FT -->
+  <!-- fxteams: Bournemouth / Leeds -->
+  <!-- score: 2-0 -->
+  <!-- DB: Bournemouth / Leeds date_updated=no_change -->
+
+2026-10-31  match_id=13461  fid="4899337"
+   ps_id="1638686115"
+   mt_date="2026-10-31">
+  <!-- fxdate: 31.10 / FT -->
+  <!-- fxteams: Brentford / Nott'm Forest -->
+  <!-- score: 2-0 -->
+  <!-- DB: Brentford / Nott'm Forest date_updated=no_change -->
+
+2026-10-31  match_id=13462  fid="4899339"
+   ps_id="1638676650"
+   mt_date="2026-10-31">
+  <!-- fxdate: 31.10 / FT -->
+  <!-- fxteams: Coventry / Sunderland -->
+  <!-- score: 3-1 -->
+  <!-- DB: Coventry / Sunderland date_updated=no_change -->
+
+2026-10-31  match_id=13463  fid="4899340"
+   ps_id="1638676647"
+   mt_date="2026-10-31">
+  <!-- fxdate: 31.10 / FT -->
+  <!-- fxteams: Hull City / Ipswich -->
+  <!-- score: 2-2 -->
+  <!-- DB: Hull City / Ipswich date_updated=no_change -->
+
+2026-10-31  match_id=13464  fid="4899342"
+   ps_id="1638676646"
+   mt_date="2026-10-31">
+  <!-- fxdate: 31.10 / FT -->
+  <!-- fxteams: Man City / Brighton -->
+  <!-- score: 0-1 -->
+  <!-- DB: Man City / Brighton date_updated=no_change -->
+
+2026-10-31  match_id=13459  fid="4899338"
+   ps_id="1638686116"
+   mt_date="2026-10-31">
+  <!-- fxdate: 31.10 / FT -->
+  <!-- fxteams: Chelsea / Man United -->
+  <!-- score: 2-0 -->
+  <!-- DB: Chelsea / Man United date_updated=no_change -->
+
+2026-11-01  match_id=13467  fid="4899341"
+   ps_id="1638388732"
+   mt_date="2026-11-01">
+  <!-- fxdate: 01.11 / FT -->
+  <!-- fxteams: Liverpool / Arsenal -->
+  <!-- score: 0-1 -->
+  <!-- DB: Liverpool / Arsenal date_updated=no_change -->
+
+2026-11-02  match_id=13468  fid="4899343"
+   ps_id="1638676652"
+   mt_date="2026-11-02">
+  <!-- fxdate: 02.11 / FT -->
+  <!-- fxteams: Newcastle / Everton -->
+  <!-- score: 0-1 -->
+  <!-- DB: Newcastle / Everton date_updated=no_change -->
+
+2026-11-06  match_id=13472  fid="4899348"
+   ps_id="1639210947"
+   mt_date="2026-11-06">
+  <!-- fxdate: 06.11 / FT -->
+  <!-- fxteams: Everton / Coventry -->
+  <!-- score: 3-1 -->
+  <!-- DB: Everton / Coventry date_updated=yes -->
+
+2026-11-07  match_id=13477  fid="4899353"
+   ps_id="1639201954"
+   mt_date="2026-11-07">
+  <!-- fxdate: 07.11 / FT -->
+  <!-- fxteams: Nott'm Forest / Man City -->
+  <!-- score: 3-1 -->
+  <!-- DB: Nott'm Forest / Man City date_updated=no_change -->
+
+2026-11-07  match_id=13469  fid="4899345"
+   ps_id="1639210953"
+   mt_date="2026-11-07">
+  <!-- fxdate: 07.11 / FT -->
+  <!-- fxteams: Arsenal / Hull City -->
+  <!-- score: 1-0 -->
+  <!-- DB: Arsenal / Hull City date_updated=no_change -->
+
+2026-11-07  match_id=13473  fid="4899349"
+   ps_id="1639210956"
+   mt_date="2026-11-07">
+  <!-- fxdate: 07.11 / FT -->
+  <!-- fxteams: Fulham / Newcastle -->
+  <!-- score: 1-1 -->
+  <!-- DB: Fulham / Newcastle date_updated=no_change -->
+
+2026-11-07  match_id=13475  fid="4899351"
+   ps_id="1639202150"
+   mt_date="2026-11-07">
+  <!-- fxdate: 07.11 / FT -->
+  <!-- fxteams: Leeds / Tottenham -->
+  <!-- score: 1-0 -->
+  <!-- DB: Leeds / Tottenham date_updated=no_change -->
+
+2026-11-08  match_id=13476  fid="4899352"
+   ps_id="1639201955"
+   mt_date="2026-11-08">
+  <!-- fxdate: 08.11 / FT -->
+  <!-- fxteams: Man United / Aston Villa -->
+  <!-- score: 4-4 -->
+  <!-- DB: Man United / Aston Villa date_updated=yes -->
+
+2026-11-08  match_id=13470  fid="4899346"
+   ps_id="1639210957"
+   mt_date="2026-11-08">
+  <!-- fxdate: 08.11 / FT -->
+  <!-- fxteams: Brighton / Brentford -->
+  <!-- score: 2-0 -->
+  <!-- DB: Brighton / Brentford date_updated=yes -->
+
+2026-11-08  match_id=13471  fid="4899347"
+   ps_id="1639201957"
+   mt_date="2026-11-08">
+  <!-- fxdate: 08.11 / FT -->
+  <!-- fxteams: Crystal Palace / Liverpool -->
+  <!-- score: 1-3 -->
+  <!-- DB: Crystal Palace / Liverpool date_updated=yes -->
+
+2026-11-08  match_id=13474  fid="4899350"
+   ps_id="1639202152"
+   mt_date="2026-11-08">
+  <!-- fxdate: 08.11 / FT -->
+  <!-- fxteams: Ipswich / Bournemouth -->
+  <!-- score: 1-2 -->
+  <!-- DB: Ipswich / Bournemouth date_updated=yes -->
+
+2026-11-08  match_id=13478  fid="4899354"
+   ps_id="1639201953"
+   mt_date="2026-11-08">
+  <!-- fxdate: 08.11 / FT -->
+  <!-- fxteams: Sunderland / Chelsea -->
+  <!-- score: 1-0 -->
+  <!-- DB: Sunderland / Chelsea date_updated=yes -->
+
+2026-11-21  match_id=13487  fid="4899363"
+   ps_id="1639746856"
+   mt_date="2026-11-21">
+  <!-- fxdate: 21.11 / FT -->
+  <!-- fxteams: Newcastle / Arsenal -->
+  <!-- score: 2-2 -->
+  <!-- DB: Newcastle / Arsenal date_updated=no_change -->
+
+2026-11-21  match_id=13479  fid="4899355"
+   ps_id="1639737332"
+   mt_date="2026-11-21">
+  <!-- fxdate: 21.11 / FT -->
+  <!-- fxteams: Bournemouth / Nott'm Forest -->
+  <!-- score: 2-0 -->
+  <!-- DB: Bournemouth / Nott'm Forest date_updated=no_change -->
+
+2026-11-21  match_id=13480  fid="4899356"
+   ps_id="1639746854"
+   mt_date="2026-11-21">
+  <!-- fxdate: 21.11 / FT -->
+  <!-- fxteams: Aston Villa / Sunderland -->
+  <!-- score: 0-0 -->
+  <!-- DB: Aston Villa / Sunderland date_updated=no_change -->
+
+2026-11-21  match_id=13482  fid="4899358"
+   ps_id="1639746857"
+   mt_date="2026-11-21">
+  <!-- fxdate: 21.11 / FT -->
+  <!-- fxteams: Chelsea / Leeds -->
+  <!-- score: 1-4 -->
+  <!-- DB: Chelsea / Leeds date_updated=no_change -->
+
+2026-11-21  match_id=13483  fid="4899359"
+   ps_id="1639740186"
+   mt_date="2026-11-21">
+  <!-- fxdate: 21.11 / FT -->
+  <!-- fxteams: Coventry / Crystal Palace -->
+  <!-- score: 3-2 -->
+  <!-- DB: Coventry / Crystal Palace date_updated=no_change -->
+
+2026-11-21  match_id=13488  fid="4899364"
+   ps_id="1639746853"
+   mt_date="2026-11-21">
+  <!-- fxdate: 21.11 / FT -->
+  <!-- fxteams: Tottenham / Ipswich -->
+  <!-- score: 2-0 -->
+  <!-- DB: Tottenham / Ipswich date_updated=no_change -->
+
+2026-11-21  match_id=13486  fid="4899362"
+   ps_id="1639746855"
+   mt_date="2026-11-21">
+  <!-- fxdate: 21.11 / FT -->
+  <!-- fxteams: Man City / Fulham -->
+  <!-- score: 1-1 -->
+  <!-- DB: Man City / Fulham date_updated=no_change -->
+
+2026-11-22  match_id=13485  fid="4899361"
+   ps_id="1638976350"
+   mt_date="2026-11-22">
+  <!-- fxdate: 22.11 / FT -->
+  <!-- fxteams: Liverpool / Man United -->
+  <!-- score: 4-0 -->
+  <!-- DB: Liverpool / Man United date_updated=yes -->
+
+2026-11-22  match_id=13484  fid="4899360"
+   ps_id="1639740189"
+   mt_date="2026-11-22">
+  <!-- fxdate: 22.11 / FT -->
+  <!-- fxteams: Hull City / Brighton -->
+  <!-- score: 2-0 -->
+  <!-- DB: Hull City / Brighton date_updated=yes -->

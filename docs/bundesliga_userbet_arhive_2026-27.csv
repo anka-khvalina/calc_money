@@ -1,0 +1,91 @@
+mt_date,match_id,fid,ps_id,home,away,score,status,fxdate,href,db_home,db_away,date_updated
+2026-08-28,13759,4916114,1632359462,FC Bayern,Stuttgart,5-1,FT,28.08,/tm_fixture/bundesliga-fc_bayern-stuttgart/4916114/,Bayern Munich,Stuttgart,no_change
+2026-08-29,13765,4916115,1632362588,Dortmund,Hamburg,2-0,FT,29.08,/tm_fixture/bundesliga-dortmund-hamburg/4916115/,Dortmund,Hamburg,no_change
+2026-08-29,13764,4916116,1632358430,Leipzig,Mönchengladbach,3-0,FT,29.08,/tm_fixture/bundesliga-leipzig-monchengladbach/4916116/,RB Leipzig,M'gladbach,no_change
+2026-08-29,13763,4916119,1632359460,Mainz,SC Paderborn,0-0,FT,29.08,/tm_fixture/bundesliga-mainz-sc_paderborn/4916119/,Mainz,Paderborn,no_change
+2026-08-29,13762,4916120,1632358431,Union Berlin,Frankfurt,3-3,FT,29.08,/tm_fixture/bundesliga-union_berlin-frankfurt/4916120/,Union Berlin,Ein Frankfurt,no_change
+2026-08-29,13761,4916121,1632359461,1.FC Köln,Hoffenheim,3-2,FT,29.08,/tm_fixture/bundesliga-1.fc_koln-hoffenheim/4916121/,FC Koln,Hoffenheim,no_change
+2026-08-29,13760,4916122,1632362587,SV Elversberg,Leverkusen,3-2,FT,29.08,/tm_fixture/bundesliga-sv_elversberg-leverkusen/4916122/,Elversberg,Leverkusen,no_change
+2026-08-30,13767,4916118,1632359459,Augsburg,FC Schalke 04,3-0,FT,30.08,/tm_fixture/bundesliga-augsburg-fc_schalke_04/4916118/,Augsburg,Schalke 04,no_change
+2026-08-30,13766,4916117,1632358432,Freiburg,Werder Bremen,4-1,FT,30.08,/tm_fixture/bundesliga-freiburg-werder_bremen/4916117/,Freiburg,Werder Bremen,no_change
+2026-09-04,13768,4916132,1634644449,Stuttgart,1.FC Köln,4-1,FT,04.09,/tm_fixture/bundesliga-stuttgart-1.fc_koln/4916132/,Stuttgart,FC Koln,no_change
+2026-09-05,13774,4916139,1634644450,FC Schalke 04,FC Bayern,0-0,FT,05.09,/tm_fixture/bundesliga-fc_schalke_04-fc_bayern/4916139/,Schalke 04,Bayern Munich,no_change
+2026-09-05,13773,4916133,1634644451,Hoffenheim,Dortmund,2-3,FT,05.09,/tm_fixture/bundesliga-hoffenheim-dortmund/4916133/,Hoffenheim,Dortmund,no_change
+2026-09-05,13772,4916134,1634648946,Leverkusen,Union Berlin,4-0,FT,05.09,/tm_fixture/bundesliga-leverkusen-union_berlin/4916134/,Leverkusen,Union Berlin,no_change
+2026-09-05,13771,4916136,1634649274,Mönchengladbach,SV Elversberg,3-4,FT,05.09,/tm_fixture/bundesliga-monchengladbach-sv_elversberg/4916136/,M'gladbach,Elversberg,no_change
+2026-09-05,13770,4916138,1634648947,Werder Bremen,Leipzig,3-1,FT,05.09,/tm_fixture/bundesliga-werder_bremen-leipzig/4916138/,Werder Bremen,RB Leipzig,no_change
+2026-09-05,13769,4916140,1634649275,SC Paderborn,Freiburg,0-1,FT,05.09,/tm_fixture/bundesliga-sc_paderborn-freiburg/4916140/,Paderborn,Freiburg,no_change
+2026-09-06,13776,4916135,1634659843,Frankfurt,Augsburg,1-4,FT,06.09,/tm_fixture/bundesliga-frankfurt-augsburg/4916135/,Ein Frankfurt,Augsburg,no_change
+2026-09-06,13775,4916137,1634655575,Hamburg,Mainz,0-5,FT,06.09,/tm_fixture/bundesliga-hamburg-mainz/4916137/,Hamburg,Mainz,no_change
+2026-09-11,13777,4916147,1635197877,Union Berlin,FC Schalke 04,1-3,FT,11.09,/tm_fixture/bundesliga-union_berlin-fc_schalke_04/4916147/,Union Berlin,Schalke 04,no_change
+2026-09-12,13783,4916148,1635193855,1.FC Köln,Werder Bremen,1-1,FT,12.09,/tm_fixture/bundesliga-1.fc_koln-werder_bremen/4916148/,FC Koln,Werder Bremen,no_change
+2026-09-12,13782,4916141,1635196901,Dortmund,SC Paderborn,3-0,FT,12.09,/tm_fixture/bundesliga-dortmund-sc_paderborn/4916141/,Dortmund,Paderborn,no_change
+2026-09-12,13781,4916143,1635196900,Hoffenheim,Stuttgart,2-1,FT,12.09,/tm_fixture/bundesliga-hoffenheim-stuttgart/4916143/,Hoffenheim,Stuttgart,no_change
+2026-09-12,13780,4916144,1635196902,Freiburg,Mönchengladbach,5-0,FT,12.09,/tm_fixture/bundesliga-freiburg-monchengladbach/4916144/,Freiburg,M'gladbach,no_change
+2026-09-12,13779,4916145,1635193856,Augsburg,Leverkusen,2-2,FT,12.09,/tm_fixture/bundesliga-augsburg-leverkusen/4916145/,Augsburg,Leverkusen,no_change
+2026-09-12,13778,4916146,1635197878,Mainz,Frankfurt,1-3,FT,12.09,/tm_fixture/bundesliga-mainz-frankfurt/4916146/,Mainz,Ein Frankfurt,no_change
+2026-09-13,13785,4916149,1635197922,SV Elversberg,FC Bayern,1-2,FT,13.09,/tm_fixture/bundesliga-sv_elversberg-fc_bayern/4916149/,Elversberg,Bayern Munich,no_change
+2026-09-13,13784,4916142,1635197880,Leipzig,Hamburg,5-0,FT,13.09,/tm_fixture/bundesliga-leipzig-hamburg/4916142/,RB Leipzig,Hamburg,no_change
+2026-09-18,13786,4916150,1635957948,FC Bayern,Union Berlin,7-0,FT,18.09,/tm_fixture/bundesliga-fc_bayern-union_berlin/4916150/,Bayern Munich,Union Berlin,no_change
+2026-09-19,13791,4916151,1635980439,Stuttgart,Dortmund,0-1,FT,19.09,/tm_fixture/bundesliga-stuttgart-dortmund/4916151/,Stuttgart,Dortmund,no_change
+2026-09-19,13790,4916153,1635980521,Frankfurt,Freiburg,2-2,FT,19.09,/tm_fixture/bundesliga-frankfurt-freiburg/4916153/,Ein Frankfurt,Freiburg,no_change
+2026-09-19,13789,4916154,1635980520,Mönchengladbach,Mainz,3-4,FT,19.09,/tm_fixture/bundesliga-monchengladbach-mainz/4916154/,M'gladbach,Mainz,no_change
+2026-09-19,13788,4916155,1635984810,Hamburg,1.FC Köln,2-1,FT,19.09,/tm_fixture/bundesliga-hamburg-1.fc_koln/4916155/,Hamburg,FC Koln,no_change
+2026-09-19,13787,4916156,1635957949,Werder Bremen,Augsburg,3-2,FT,19.09,/tm_fixture/bundesliga-werder_bremen-augsburg/4916156/,Werder Bremen,Augsburg,no_change
+2026-09-20,13794,4916158,1635992337,SC Paderborn,Hoffenheim,3-1,FT,20.09,/tm_fixture/bundesliga-sc_paderborn-hoffenheim/4916158/,Paderborn,Hoffenheim,no_change
+2026-09-20,13793,4916157,1635992336,FC Schalke 04,SV Elversberg,0-0,FT,20.09,/tm_fixture/bundesliga-fc_schalke_04-sv_elversberg/4916157/,Schalke 04,Elversberg,no_change
+2026-09-20,13792,4916152,1635985181,Leverkusen,Leipzig,2-0,FT,20.09,/tm_fixture/bundesliga-leverkusen-leipzig/4916152/,Leverkusen,RB Leipzig,no_change
+2026-10-09,13803,4916159,1636598006,Dortmund,Werder Bremen,2-2,FT,09.10,/tm_fixture/bundesliga-dortmund-werder_bremen/4916159/,Dortmund,Werder Bremen,yes
+2026-10-10,13802,4916160,1636592222,Leipzig,Frankfurt,6-0,FT,10.10,/tm_fixture/bundesliga-leipzig-frankfurt/4916160/,RB Leipzig,Ein Frankfurt,no_change
+2026-10-10,13801,4916161,1636590116,Hoffenheim,Hamburg,2-3,FT,10.10,/tm_fixture/bundesliga-hoffenheim-hamburg/4916161/,Hoffenheim,Hamburg,no_change
+2026-10-10,13799,4916163,1636592218,Augsburg,FC Bayern,2-2,FT,10.10,/tm_fixture/bundesliga-augsburg-fc_bayern/4916163/,Augsburg,Bayern Munich,no_change
+2026-10-10,13798,4916164,1636598004,Mainz,Leverkusen,3-4,FT,10.10,/tm_fixture/bundesliga-mainz-leverkusen/4916164/,Mainz,Leverkusen,no_change
+2026-10-10,13797,4916165,1636598008,Union Berlin,SV Elversberg,1-0,FT,10.10,/tm_fixture/bundesliga-union_berlin-sv_elversberg/4916165/,Union Berlin,Elversberg,no_change
+2026-10-10,13795,4916167,1636592221,SC Paderborn,Stuttgart,0-2,FT,10.10,/tm_fixture/bundesliga-sc_paderborn-stuttgart/4916167/,Paderborn,Stuttgart,no_change
+2026-10-11,13800,4916162,1636590120,Freiburg,FC Schalke 04,2-1,FT,11.10,/tm_fixture/bundesliga-freiburg-fc_schalke_04/4916162/,Freiburg,Schalke 04,yes
+2026-10-11,13796,4916166,1636598005,1.FC Köln,Mönchengladbach,2-1,FT,11.10,/tm_fixture/bundesliga-1.fc_koln-monchengladbach/4916166/,FC Koln,M'gladbach,yes
+2026-10-16,13810,4916170,1637151320,Frankfurt,1.FC Köln,1-0,FT,16.10,/tm_fixture/bundesliga-frankfurt-1.fc_koln/4916170/,Ein Frankfurt,FC Koln,yes
+2026-10-17,13812,4916168,1637151322,FC Bayern,Leipzig,6-1,FT,17.10,/tm_fixture/bundesliga-fc_bayern-leipzig/4916168/,Bayern Munich,RB Leipzig,no_change
+2026-10-17,13809,4916171,1637151318,Union Berlin,Dortmund,0-0,FT,17.10,/tm_fixture/bundesliga-union_berlin-dortmund/4916171/,Union Berlin,Dortmund,no_change
+2026-10-17,13807,4916173,1637151323,Hamburg,Stuttgart,1-0,FT,17.10,/tm_fixture/bundesliga-hamburg-stuttgart/4916173/,Hamburg,Stuttgart,no_change
+2026-10-17,13806,4916174,1637151319,Werder Bremen,SC Paderborn,2-2,FT,17.10,/tm_fixture/bundesliga-werder_bremen-sc_paderborn/4916174/,Werder Bremen,Paderborn,no_change
+2026-10-17,13805,4916175,1637148527,FC Schalke 04,Mainz,0-1,FT,17.10,/tm_fixture/bundesliga-fc_schalke_04-mainz/4916175/,Schalke 04,Mainz,no_change
+2026-10-17,13804,4916176,1637146539,SV Elversberg,Augsburg,4-3,FT,17.10,/tm_fixture/bundesliga-sv_elversberg-augsburg/4916176/,Elversberg,Augsburg,no_change
+2026-10-18,13808,4916172,1637148834,Mönchengladbach,Hoffenheim,1-2,FT,18.10,/tm_fixture/bundesliga-monchengladbach-hoffenheim/4916172/,M'gladbach,Hoffenheim,yes
+2026-10-18,13811,4916169,1637151321,Leverkusen,Freiburg,2-1,FT,18.10,/tm_fixture/bundesliga-leverkusen-freiburg/4916169/,Leverkusen,Freiburg,yes
+2026-10-23,13819,4916179,1638200343,Stuttgart,Mönchengladbach,2-3,FT,23.10,/tm_fixture/bundesliga-stuttgart-monchengladbach/4916179/,Stuttgart,M'gladbach,yes
+2026-10-24,13821,4916177,1638200346,Dortmund,Frankfurt,1-0,FT,24.10,/tm_fixture/bundesliga-dortmund-frankfurt/4916177/,Dortmund,Ein Frankfurt,no_change
+2026-10-24,13820,4916178,1638204456,Leipzig,SV Elversberg,4-0,FT,24.10,/tm_fixture/bundesliga-leipzig-sv_elversberg/4916178/,RB Leipzig,Elversberg,no_change
+2026-10-24,13816,4916182,1638204680,Augsburg,Union Berlin,1-1,FT,24.10,/tm_fixture/bundesliga-augsburg-union_berlin/4916182/,Augsburg,Union Berlin,no_change
+2026-10-24,13815,4916183,1638204455,Mainz,Werder Bremen,2-3,FT,24.10,/tm_fixture/bundesliga-mainz-werder_bremen/4916183/,Mainz,Werder Bremen,no_change
+2026-10-24,13814,4916184,1638200344,1.FC Köln,FC Schalke 04,0-0,FT,24.10,/tm_fixture/bundesliga-1.fc_koln-fc_schalke_04/4916184/,FC Koln,Schalke 04,no_change
+2026-10-24,13813,4916185,1638200345,SC Paderborn,Hamburg,1-0,FT,24.10,/tm_fixture/bundesliga-sc_paderborn-hamburg/4916185/,Paderborn,Hamburg,no_change
+2026-10-25,13817,4916181,1638200347,Freiburg,FC Bayern,1-3,FT,25.10,/tm_fixture/bundesliga-freiburg-fc_bayern/4916181/,Freiburg,Bayern Munich,yes
+2026-10-25,13818,4916180,1638204457,Hoffenheim,Leverkusen,3-0,FT,25.10,/tm_fixture/bundesliga-hoffenheim-leverkusen/4916180/,Hoffenheim,Leverkusen,yes
+2026-10-30,13822,4916194,1638595718,SV Elversberg,Mainz,4-1,FT,30.10,/tm_fixture/bundesliga-sv_elversberg-mainz/4916194/,Elversberg,Mainz,yes
+2026-10-31,13830,4916186,1638721256,FC Bayern,Dortmund,2-2,FT,31.10,/tm_fixture/bundesliga-fc_bayern-dortmund/4916186/,Bayern Munich,Dortmund,no_change
+2026-10-31,13829,4916187,1638717616,Leverkusen,Stuttgart,2-4,FT,31.10,/tm_fixture/bundesliga-leverkusen-stuttgart/4916187/,Leverkusen,Stuttgart,no_change
+2026-10-31,13827,4916189,1638726695,Augsburg,Freiburg,1-2,FT,31.10,/tm_fixture/bundesliga-augsburg-freiburg/4916189/,Augsburg,Freiburg,no_change
+2026-10-31,13825,4916191,1638721257,Mönchengladbach,SC Paderborn,0-0,FT,31.10,/tm_fixture/bundesliga-monchengladbach-sc_paderborn/4916191/,M'gladbach,Paderborn,no_change
+2026-10-31,13824,4916192,1638726694,Werder Bremen,Hoffenheim,2-0,FT,31.10,/tm_fixture/bundesliga-werder_bremen-hoffenheim/4916192/,Werder Bremen,Hoffenheim,no_change
+2026-10-31,13823,4916193,1638726693,FC Schalke 04,Leipzig,0-2,FT,31.10,/tm_fixture/bundesliga-fc_schalke_04-leipzig/4916193/,Schalke 04,RB Leipzig,no_change
+2026-11-01,13828,4916188,1638746443,Frankfurt,Hamburg,3-1,FT,01.11,/tm_fixture/bundesliga-frankfurt-hamburg/4916188/,Ein Frankfurt,Hamburg,yes
+2026-11-01,13826,4916190,1638717617,Union Berlin,1.FC Köln,1-1,FT,01.11,/tm_fixture/bundesliga-union_berlin-1.fc_koln/4916190/,Union Berlin,FC Koln,yes
+2026-11-06,13833,4916201,1639104527,Hamburg,Mönchengladbach,3-1,FT,06.11,/tm_fixture/bundesliga-hamburg-monchengladbach/4916201/,Hamburg,M'gladbach,yes
+2026-11-07,13837,4916197,1639275637,Stuttgart,Werder Bremen,1-0,FT,07.11,/tm_fixture/bundesliga-stuttgart-werder_bremen/4916197/,Stuttgart,Werder Bremen,no_change
+2026-11-07,13839,4916195,1639275316,Dortmund,SV Elversberg,2-1,FT,07.11,/tm_fixture/bundesliga-dortmund-sv_elversberg/4916195/,Dortmund,Elversberg,no_change
+2026-11-07,13838,4916196,1639183497,Leipzig,Augsburg,5-2,FT,07.11,/tm_fixture/bundesliga-leipzig-augsburg/4916196/,RB Leipzig,Augsburg,no_change
+2026-11-07,13834,4916200,1639183498,Mainz,FC Bayern,1-2,FT,07.11,/tm_fixture/bundesliga-mainz-fc_bayern/4916200/,Mainz,Bayern Munich,no_change
+2026-11-07,13831,4916203,1639273768,SC Paderborn,Frankfurt,2-2,FT,07.11,/tm_fixture/bundesliga-sc_paderborn-frankfurt/4916203/,Paderborn,Ein Frankfurt,no_change
+2026-11-08,13836,4916198,1639275298,Hoffenheim,FC Schalke 04,2-1,FT,08.11,/tm_fixture/bundesliga-hoffenheim-fc_schalke_04/4916198/,Hoffenheim,Schalke 04,yes
+2026-11-08,13835,4916199,1639275303,Freiburg,Union Berlin,2-0,FT,08.11,/tm_fixture/bundesliga-freiburg-union_berlin/4916199/,Freiburg,Union Berlin,yes
+2026-11-08,13832,4916202,1639275302,1.FC Köln,Leverkusen,1-2,FT,08.11,/tm_fixture/bundesliga-1.fc_koln-leverkusen/4916202/,FC Koln,Leverkusen,yes
+2026-11-20,13848,4916204,1639776936,FC Bayern,1.FC Köln,1-1,FT,20.11,/tm_fixture/bundesliga-fc_bayern-1.fc_koln/4916204/,Bayern Munich,FC Koln,yes
+2026-11-21,13841,4916211,1639776946,FC Schalke 04,Stuttgart,0-0,FT,21.11,/tm_fixture/bundesliga-fc_schalke_04-stuttgart/4916211/,Schalke 04,Stuttgart,no_change
+2026-11-21,13847,4916205,1639776935,Leverkusen,SC Paderborn,4-0,FT,21.11,/tm_fixture/bundesliga-leverkusen-sc_paderborn/4916205/,Leverkusen,Paderborn,no_change
+2026-11-21,13846,4916206,1639776945,Frankfurt,Hoffenheim,1-0,FT,21.11,/tm_fixture/bundesliga-frankfurt-hoffenheim/4916206/,Ein Frankfurt,Hoffenheim,no_change
+2026-11-21,13844,4916208,1639776948,Union Berlin,Leipzig,1-5,FT,21.11,/tm_fixture/bundesliga-union_berlin-leipzig/4916208/,Union Berlin,RB Leipzig,no_change
+2026-11-21,13843,4916209,1639773971,Mönchengladbach,Dortmund,0-1,FT,21.11,/tm_fixture/bundesliga-monchengladbach-dortmund/4916209/,M'gladbach,Dortmund,no_change
+2026-11-21,13840,4916212,1639776941,SV Elversberg,Freiburg,0-1,FT,21.11,/tm_fixture/bundesliga-sv_elversberg-freiburg/4916212/,Elversberg,Freiburg,no_change
+2026-11-22,13842,4916210,1639772907,Werder Bremen,Hamburg,4-0,FT,22.11,/tm_fixture/bundesliga-werder_bremen-hamburg/4916210/,Werder Bremen,Hamburg,yes
+2026-11-22,13845,4916207,1639776944,Augsburg,Mainz,3-1,FT,22.11,/tm_fixture/bundesliga-augsburg-mainz/4916207/,Augsburg,Mainz,yes
