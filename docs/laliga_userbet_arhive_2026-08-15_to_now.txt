@@ -1,0 +1,891 @@
+# LaLiga (cpid=1) userbet arhive 2026-08-15 .. 2026-11-23
+# total: 127
+
+2026-08-15  fid="4909448"
+   ps_id="1632358406"
+   mt_date="2026-08-15">
+  <!-- fxdate: 15.08 / FT -->
+  <!-- fxteams: Sevilla FC / Rayo Vallecano -->
+  <!-- score: 2-1 -->
+
+2026-08-15  fid="4909440"
+   ps_id="1632359429"
+   mt_date="2026-08-15">
+  <!-- fxdate: 15.08 / FT -->
+  <!-- fxteams: Alavés / Getafe -->
+  <!-- score: 3-0 -->
+
+2026-08-16  fid="4909444"
+   ps_id="1632359425"
+   mt_date="2026-08-16">
+  <!-- fxdate: 16.08 / FT -->
+  <!-- fxteams: Espanyol / Levante -->
+  <!-- score: 3-0 -->
+
+2026-08-16  fid="4909446"
+   ps_id="1632359426"
+   mt_date="2026-08-16">
+  <!-- fxdate: 16.08 / FT -->
+  <!-- fxteams: Racing / Villarreal -->
+  <!-- score: 2-2 -->
+
+2026-08-17  fid="4909443"
+   ps_id="1632358407"
+   mt_date="2026-08-17">
+  <!-- fxdate: 17.08 / FT -->
+  <!-- fxteams: Dep. A Coruña / Elche CF -->
+  <!-- score: 1-1 -->
+
+2026-08-19  fid="4909441"
+   ps_id="1632359428"
+   mt_date="2026-08-19">
+  <!-- fxdate: 19.08 / FT -->
+  <!-- fxteams: Atlético / Málaga CF -->
+  <!-- score: 2-0 -->
+
+2026-08-20  fid="4909476"
+   ps_id="1632985448"
+   mt_date="2026-08-20">
+  <!-- fxdate: 20.08 / FT -->
+  <!-- fxteams: Rayo Vallecano / Alavés -->
+  <!-- score: 1-1 -->
+
+2026-08-21  fid="4909470"
+   ps_id="1633550441"
+   mt_date="2026-08-21">
+  <!-- fxdate: 21.08 / FT -->
+  <!-- fxteams: Real Betis / Real Sociedad -->
+  <!-- score: 1-0 -->
+
+2026-08-22  fid="4909472"
+   ps_id="1633668744"
+   mt_date="2026-08-22">
+  <!-- fxdate: 22.08 / FT -->
+  <!-- fxteams: Espanyol / Real Madrid -->
+  <!-- score: 1-2 -->
+
+2026-08-22  fid="4909477"
+   ps_id="1633663881"
+   mt_date="2026-08-22">
+  <!-- fxdate: 22.08 / FT -->
+  <!-- fxteams: Valencia / Celta -->
+  <!-- score: 0-0 -->
+
+2026-08-22  fid="4909468"
+   ps_id="1633642520"
+   mt_date="2026-08-22">
+  <!-- fxdate: 22.08 / FT -->
+  <!-- fxteams: Athletic Club / Sevilla FC -->
+  <!-- score: 1-3 -->
+
+2026-08-23  fid="4909471"
+   ps_id="1633707536"
+   mt_date="2026-08-23">
+  <!-- fxdate: 23.08 / FT -->
+  <!-- fxteams: Elche CF / Barcelona -->
+  <!-- score: 0-5 -->
+
+2026-08-23  fid="4909473"
+   ps_id="1632983562"
+   mt_date="2026-08-23">
+  <!-- fxdate: 23.08 / FT -->
+  <!-- fxteams: Getafe / Racing -->
+  <!-- score: 1-0 -->
+
+2026-08-23  fid="4909469"
+   ps_id="1633709350"
+   mt_date="2026-08-23">
+  <!-- fxdate: 23.08 / FT -->
+  <!-- fxteams: Atlético / Villarreal -->
+  <!-- score: 2-2 -->
+
+2026-08-24  fid="4909474"
+   ps_id="1633731080"
+   mt_date="2026-08-24">
+  <!-- fxdate: 24.08 / FT -->
+  <!-- fxteams: Málaga CF / Dep. A Coruña -->
+  <!-- score: 1-1 -->
+
+2026-08-24  fid="4909475"
+   ps_id="1633731178"
+   mt_date="2026-08-24">
+  <!-- fxdate: 24.08 / FT -->
+  <!-- fxteams: CA Osasuna / Levante -->
+  <!-- score: 0-0 -->
+
+2026-08-25  fid="4909449"
+   ps_id="1632362568"
+   mt_date="2026-08-25">
+  <!-- fxdate: 25.08 / FT -->
+  <!-- fxteams: Valencia / Real Betis -->
+  <!-- score: 0-1 -->
+
+2026-08-26  fid="4909447"
+   ps_id="1632358405"
+   mt_date="2026-08-26">
+  <!-- fxdate: 26.08 / FT -->
+  <!-- fxteams: Real Madrid / Real Sociedad -->
+  <!-- score: 4-1 -->
+
+2026-08-27  fid="4909445"
+   ps_id="1632362569"
+   mt_date="2026-08-27">
+  <!-- fxdate: 27.08 / FT -->
+  <!-- fxteams: Barcelona / Athletic Club -->
+  <!-- score: 2-0 -->
+
+2026-08-27  fid="4909442"
+   ps_id="1632359427"
+   mt_date="2026-08-27">
+  <!-- fxdate: 27.08 / FT -->
+  <!-- fxteams: Celta / CA Osasuna -->
+  <!-- score: 1-2 -->
+
+2026-08-28  fid="4909478"
+   ps_id="1634444746"
+   mt_date="2026-08-28">
+  <!-- fxdate: 28.08 / FT -->
+  <!-- fxteams: Alavés / Villarreal -->
+  <!-- score: 1-0 -->
+
+2026-08-28  fid="4909484"
+   ps_id="1634444745"
+   mt_date="2026-08-28">
+  <!-- fxdate: 28.08 / FT -->
+  <!-- fxteams: Racing / Elche CF -->
+  <!-- score: 3-2 -->
+
+2026-08-29  fid="4909487"
+   ps_id="1634444747"
+   mt_date="2026-08-29">
+  <!-- fxdate: 29.08 / FT -->
+  <!-- fxteams: Sevilla FC / Atlético -->
+  <!-- score: 1-3 -->
+
+2026-08-29  fid="4909486"
+   ps_id="1634425793"
+   mt_date="2026-08-29">
+  <!-- fxdate: 29.08 / FT -->
+  <!-- fxteams: Real Sociedad / Espanyol -->
+  <!-- score: 2-1 -->
+
+2026-08-29  fid="4909482"
+   ps_id="1634425792"
+   mt_date="2026-08-29">
+  <!-- fxdate: 29.08 / FT -->
+  <!-- fxteams: Levante / Real Betis -->
+  <!-- score: 5-2 -->
+
+2026-08-30  fid="4909479"
+   ps_id="1634440428"
+   mt_date="2026-08-30">
+  <!-- fxdate: 30.08 / FT -->
+  <!-- fxteams: Celta / Athletic Club -->
+  <!-- score: 0-2 -->
+
+2026-08-30  fid="4909480"
+   ps_id="1634425795"
+   mt_date="2026-08-30">
+  <!-- fxdate: 30.08 / FT -->
+  <!-- fxteams: Dep. A Coruña / Valencia -->
+  <!-- score: 3-1 -->
+
+2026-08-30  fid="4909485"
+   ps_id="1634425794"
+   mt_date="2026-08-30">
+  <!-- fxdate: 30.08 / FT -->
+  <!-- fxteams: Real Madrid / Málaga CF -->
+  <!-- score: 4-0 -->
+
+2026-08-31  fid="4909481"
+   ps_id="1634444748"
+   mt_date="2026-08-31">
+  <!-- fxdate: 31.08 / FT -->
+  <!-- fxteams: Barcelona / Rayo Vallecano -->
+  <!-- score: 5-2 -->
+
+2026-08-31  fid="4909483"
+   ps_id="1634440429"
+   mt_date="2026-08-31">
+  <!-- fxdate: 31.08 / FT -->
+  <!-- fxteams: CA Osasuna / Getafe -->
+  <!-- score: 1-0 -->
+
+2026-09-03  fid="4909566"
+   ps_id="1634440430"
+   mt_date="2026-09-03">
+  <!-- fxdate: 03.09 / FT -->
+  <!-- fxteams: Real Sociedad / Celta -->
+  <!-- score: 0-0 -->
+
+2026-09-04  fid="4909498"
+   ps_id="1634471644"
+   mt_date="2026-09-04">
+  <!-- fxdate: 04.09 / FT -->
+  <!-- fxteams: Real Betis / Real Madrid -->
+  <!-- score: 1-0 -->
+
+2026-09-05  fid="4909505"
+   ps_id="1634606481"
+   mt_date="2026-09-05">
+  <!-- fxdate: 05.09 / FT -->
+  <!-- fxteams: Villarreal / Dep. A Coruña -->
+  <!-- score: 2-3 -->
+
+2026-09-05  fid="4909503"
+   ps_id="1634603252"
+   mt_date="2026-09-05">
+  <!-- fxdate: 05.09 / FT -->
+  <!-- fxteams: Rayo Vallecano / Racing -->
+  <!-- score: 3-2 -->
+
+2026-09-05  fid="4909497"
+   ps_id="1634585066"
+   mt_date="2026-09-05">
+  <!-- fxdate: 05.09 / FT -->
+  <!-- fxteams: Athletic Club / Atlético -->
+  <!-- score: 3-0 -->
+
+2026-09-06  fid="4909500"
+   ps_id="1634659787"
+   mt_date="2026-09-06">
+  <!-- fxdate: 06.09 / FT -->
+  <!-- fxteams: Espanyol / Sevilla FC -->
+  <!-- score: 1-1 -->
+
+2026-09-06  fid="4909496"
+   ps_id="1634665835"
+   mt_date="2026-09-06">
+  <!-- fxdate: 06.09 / FT -->
+  <!-- fxteams: Alavés / CA Osasuna -->
+  <!-- score: 5-2 -->
+
+2026-09-06  fid="4909502"
+   ps_id="1634659755"
+   mt_date="2026-09-06">
+  <!-- fxdate: 06.09 / FT -->
+  <!-- fxteams: Málaga CF / Levante -->
+  <!-- score: 0-0 -->
+
+2026-09-06  fid="4909504"
+   ps_id="1634659718"
+   mt_date="2026-09-06">
+  <!-- fxdate: 06.09 / FT -->
+  <!-- fxteams: Valencia / Barcelona -->
+  <!-- score: 0-5 -->
+
+2026-09-07  fid="4909499"
+   ps_id="1634713377"
+   mt_date="2026-09-07">
+  <!-- fxdate: 07.09 / FT -->
+  <!-- fxteams: Elche CF / Real Sociedad -->
+  <!-- score: 2-3 -->
+
+2026-09-07  fid="4909501"
+   ps_id="1634713358"
+   mt_date="2026-09-07">
+  <!-- fxdate: 07.09 / FT -->
+  <!-- fxteams: Getafe / Celta -->
+  <!-- score: 1-1 -->
+
+2026-09-11  fid="4909532"
+   ps_id="1635205014"
+   mt_date="2026-09-11">
+  <!-- fxdate: 11.09 / FT -->
+  <!-- fxteams: Sevilla FC / Valencia -->
+  <!-- score: 1-0 -->
+
+2026-09-12  fid="4909530"
+   ps_id="1635205107"
+   mt_date="2026-09-12">
+  <!-- fxdate: 12.09 / FT -->
+  <!-- fxteams: Real Madrid / Rayo Vallecano -->
+  <!-- score: 4-1 -->
+
+2026-09-12  fid="4909524"
+   ps_id="1635205097"
+   mt_date="2026-09-12">
+  <!-- fxdate: 12.09 / FT -->
+  <!-- fxteams: Athletic Club / Elche CF -->
+  <!-- score: 1-1 -->
+
+2026-09-12  fid="4909528"
+   ps_id="1635204982"
+   mt_date="2026-09-12">
+  <!-- fxdate: 12.09 / FT -->
+  <!-- fxteams: CA Osasuna / Espanyol -->
+  <!-- score: 0-2 -->
+
+2026-09-12  fid="4909529"
+   ps_id="1635205015"
+   mt_date="2026-09-12">
+  <!-- fxdate: 12.09 / FT -->
+  <!-- fxteams: Racing / Alavés -->
+  <!-- score: 2-1 -->
+
+2026-09-13  fid="4909531"
+   ps_id="1635208802"
+   mt_date="2026-09-13">
+  <!-- fxdate: 13.09 / FT -->
+  <!-- fxteams: Real Sociedad / Atlético -->
+  <!-- score: 0-3 -->
+
+2026-09-13  fid="4909526"
+   ps_id="1635208789"
+   mt_date="2026-09-13">
+  <!-- fxdate: 13.09 / FT -->
+  <!-- fxteams: Getafe / Dep. A Coruña -->
+  <!-- score: 1-1 -->
+
+2026-09-13  fid="4909527"
+   ps_id="1635205013"
+   mt_date="2026-09-13">
+  <!-- fxdate: 13.09 / FT -->
+  <!-- fxteams: Levante / Barcelona -->
+  <!-- score: 2-4 -->
+
+2026-09-13  fid="4909525"
+   ps_id="1635208790"
+   mt_date="2026-09-13">
+  <!-- fxdate: 13.09 / FT -->
+  <!-- fxteams: Celta / Málaga CF -->
+  <!-- score: 1-1 -->
+
+2026-09-14  fid="4909533"
+   ps_id="1635205192"
+   mt_date="2026-09-14">
+  <!-- fxdate: 14.09 / FT -->
+  <!-- fxteams: Villarreal / Real Betis -->
+  <!-- score: 1-2 -->
+
+2026-09-15  fid="4909564"
+   ps_id="1635334118"
+   mt_date="2026-09-15">
+  <!-- fxdate: 15.09 / FT -->
+  <!-- fxteams: Elche CF / Real Madrid -->
+  <!-- score: 2-3 -->
+
+2026-09-15  fid="4909560"
+   ps_id="1635334080"
+   mt_date="2026-09-15">
+  <!-- fxdate: 15.09 / FT -->
+  <!-- fxteams: Alavés / Valencia -->
+  <!-- score: 0-1 -->
+
+2026-09-15  fid="4909625"
+   ps_id="1635334563"
+   mt_date="2026-09-15">
+  <!-- fxdate: 15.09 / FT -->
+  <!-- fxteams: Rayo Vallecano / Espanyol -->
+  <!-- score: 2-1 -->
+
+2026-09-16  fid="4909565"
+   ps_id="1635452333"
+   mt_date="2026-09-16">
+  <!-- fxdate: 16.09 / FT -->
+  <!-- fxteams: Barcelona / Racing -->
+  <!-- score: 7-2 -->
+
+2026-09-16  fid="4909561"
+   ps_id="1635414328"
+   mt_date="2026-09-16">
+  <!-- fxdate: 16.09 / FT -->
+  <!-- fxteams: Atlético / CA Osasuna -->
+  <!-- score: 4-0 -->
+
+2026-09-16  fid="4909563"
+   ps_id="1635414329"
+   mt_date="2026-09-16">
+  <!-- fxdate: 16.09 / FT -->
+  <!-- fxteams: Dep. A Coruña / Sevilla FC -->
+  <!-- score: 0-1 -->
+
+2026-09-17  fid="4909624"
+   ps_id="1635494124"
+   mt_date="2026-09-17">
+  <!-- fxdate: 17.09 / FT -->
+  <!-- fxteams: Málaga CF / Villarreal -->
+  <!-- score: 1-3 -->
+
+2026-09-17  fid="4909562"
+   ps_id="1635494084"
+   mt_date="2026-09-17">
+  <!-- fxdate: 17.09 / FT -->
+  <!-- fxteams: Real Betis / Getafe -->
+  <!-- score: 1-0 -->
+
+2026-09-18  fid="4909612"
+   ps_id="1635809669"
+   mt_date="2026-09-18">
+  <!-- fxdate: 18.09 / FT -->
+  <!-- fxteams: Espanyol / Elche CF -->
+  <!-- score: 1-3 -->
+
+2026-09-19  fid="4909615"
+   ps_id="1635919085"
+   mt_date="2026-09-19">
+  <!-- fxdate: 19.09 / FT -->
+  <!-- fxteams: Sevilla FC / Barcelona -->
+  <!-- score: 1-3 -->
+
+2026-09-19  fid="4909610"
+   ps_id="1635918931"
+   mt_date="2026-09-19">
+  <!-- fxdate: 19.09 / FT -->
+  <!-- fxteams: Celta / Racing -->
+  <!-- score: 5-0 -->
+
+2026-09-19  fid="4909608"
+   ps_id="1635909026"
+   mt_date="2026-09-19">
+  <!-- fxdate: 19.09 / FT -->
+  <!-- fxteams: Athletic Club / Alavés -->
+  <!-- score: 0-0 -->
+
+2026-09-19  fid="4909614"
+   ps_id="1635870527"
+   mt_date="2026-09-19">
+  <!-- fxdate: 19.09 / FT -->
+  <!-- fxteams: CA Osasuna / Rayo Vallecano -->
+  <!-- score: 1-1 -->
+
+2026-09-20  fid="4909616"
+   ps_id="1635992346"
+   mt_date="2026-09-20">
+  <!-- fxdate: 20.09 / FT -->
+  <!-- fxteams: Valencia / Real Sociedad -->
+  <!-- score: 2-3 -->
+
+2026-09-20  fid="4909611"
+   ps_id="1635995377"
+   mt_date="2026-09-20">
+  <!-- fxdate: 20.09 / FT -->
+  <!-- fxteams: Dep. A Coruña / Real Betis -->
+  <!-- score: 1-1 -->
+
+2026-09-20  fid="4909617"
+   ps_id="1635992345"
+   mt_date="2026-09-20">
+  <!-- fxdate: 20.09 / FT -->
+  <!-- fxteams: Villarreal / Levante -->
+  <!-- score: 3-1 -->
+
+2026-09-20  fid="4909609"
+   ps_id="1635992344"
+   mt_date="2026-09-20">
+  <!-- fxdate: 20.09 / FT -->
+  <!-- fxteams: Atlético / Real Madrid -->
+  <!-- score: 2-1 -->
+
+2026-09-20  fid="4909613"
+   ps_id="1635980529"
+   mt_date="2026-09-20">
+  <!-- fxdate: 20.09 / FT -->
+  <!-- fxteams: Getafe / Málaga CF -->
+  <!-- score: 1-0 -->
+
+2026-10-09  fid="4909723"
+   ps_id="1636739062"
+   mt_date="2026-10-09">
+  <!-- fxdate: 09.10 / FT -->
+  <!-- fxteams: Málaga CF / Espanyol -->
+  <!-- score: 1-1 -->
+
+2026-10-10  fid="4909726"
+   ps_id="1636760042"
+   mt_date="2026-10-10">
+  <!-- fxdate: 10.10 / FT -->
+  <!-- fxteams: Real Madrid / Villarreal -->
+  <!-- score: 1-0 -->
+
+2026-10-10  fid="4909721"
+   ps_id="1636738966"
+   mt_date="2026-10-10">
+  <!-- fxdate: 10.10 / FT -->
+  <!-- fxteams: Barcelona / Getafe -->
+  <!-- score: 3-0 -->
+
+2026-10-10  fid="4909718"
+   ps_id="1636739064"
+   mt_date="2026-10-10">
+  <!-- fxdate: 10.10 / FT -->
+  <!-- fxteams: Alavés / Atlético -->
+  <!-- score: 1-2 -->
+
+2026-10-11  fid="4909724"
+   ps_id="1636769009"
+   mt_date="2026-10-11">
+  <!-- fxdate: 11.10 / FT -->
+  <!-- fxteams: Racing / Valencia -->
+  <!-- score: 2-2 -->
+
+2026-10-11  fid="4909719"
+   ps_id="1636739065"
+   mt_date="2026-10-11">
+  <!-- fxdate: 11.10 / FT -->
+  <!-- fxteams: Real Betis / CA Osasuna -->
+  <!-- score: 5-2 -->
+
+2026-10-11  fid="4909727"
+   ps_id="1636760043"
+   mt_date="2026-10-11">
+  <!-- fxdate: 11.10 / FT -->
+  <!-- fxteams: Real Sociedad / Dep. A Coruña -->
+  <!-- score: 3-2 -->
+
+2026-10-11  fid="4909720"
+   ps_id="1636734375"
+   mt_date="2026-10-11">
+  <!-- fxdate: 11.10 / FT -->
+  <!-- fxteams: Elche CF / Celta -->
+  <!-- score: 0-0 -->
+
+2026-10-12  fid="4909722"
+   ps_id="1636769010"
+   mt_date="2026-10-12">
+  <!-- fxdate: 12.10 / FT -->
+  <!-- fxteams: Levante / Sevilla FC -->
+  <!-- score: 3-3 -->
+
+2026-10-16  fid="4909730"
+   ps_id="1637159039"
+   mt_date="2026-10-16">
+  <!-- fxdate: 16.10 / FT -->
+  <!-- fxteams: Dep. A Coruña / Levante -->
+  <!-- score: 1-1 -->
+
+2026-10-17  fid="4909736"
+   ps_id="1637159042"
+   mt_date="2026-10-17">
+  <!-- fxdate: 17.10 / FT -->
+  <!-- fxteams: Valencia / Athletic Club -->
+  <!-- score: 0-0 -->
+
+2026-10-17  fid="4909728"
+   ps_id="1637158333"
+   mt_date="2026-10-17">
+  <!-- fxdate: 17.10 / FT -->
+  <!-- fxteams: Real Betis / Barcelona -->
+  <!-- score: 2-5 -->
+
+2026-10-17  fid="4909737"
+   ps_id="1637159040"
+   mt_date="2026-10-17">
+  <!-- fxdate: 17.10 / FT -->
+  <!-- fxteams: Villarreal / Elche CF -->
+  <!-- score: 0-0 -->
+
+2026-10-17  fid="4909731"
+   ps_id="1637158332"
+   mt_date="2026-10-17">
+  <!-- fxdate: 17.10 / FT -->
+  <!-- fxteams: Espanyol / Atlético -->
+  <!-- score: 0-1 -->
+
+2026-10-18  fid="4909735"
+   ps_id="1637157181"
+   mt_date="2026-10-18">
+  <!-- fxdate: 18.10 / FT -->
+  <!-- fxteams: Real Madrid / Sevilla FC -->
+  <!-- score: 4-1 -->
+
+2026-10-18  fid="4909733"
+   ps_id="1637159045"
+   mt_date="2026-10-18">
+  <!-- fxdate: 18.10 / FT -->
+  <!-- fxteams: Málaga CF / Real Sociedad -->
+  <!-- score: 2-5 -->
+
+2026-10-18  fid="4909729"
+   ps_id="1637157180"
+   mt_date="2026-10-18">
+  <!-- fxdate: 18.10 / FT -->
+  <!-- fxteams: Celta / Alavés -->
+  <!-- score: 2-1 -->
+
+2026-10-18  fid="4909734"
+   ps_id="1637159044"
+   mt_date="2026-10-18">
+  <!-- fxdate: 18.10 / FT -->
+  <!-- fxteams: CA Osasuna / Racing -->
+  <!-- score: 2-0 -->
+
+2026-10-19  fid="4909732"
+   ps_id="1637158334"
+   mt_date="2026-10-19">
+  <!-- fxdate: 19.10 / FT -->
+  <!-- fxteams: Getafe / Rayo Vallecano -->
+  <!-- score: 1-1 -->
+
+2026-10-23  fid="4918415"
+   ps_id="1638087073"
+   mt_date="2026-10-23">
+  <!-- fxdate: 23.10 / FT -->
+  <!-- fxteams: Alavés / Málaga CF -->
+  <!-- score: 1-1 -->
+
+2026-10-24  fid="4918417"
+   ps_id="1638180866"
+   mt_date="2026-10-24">
+  <!-- fxdate: 24.10 / FT -->
+  <!-- fxteams: Atlético / Dep. A Coruña -->
+  <!-- score: 1-0 -->
+
+2026-10-24  fid="4918424"
+   ps_id="1638176984"
+   mt_date="2026-10-24">
+  <!-- fxdate: 24.10 / FT -->
+  <!-- fxteams: Valencia / Villarreal -->
+  <!-- score: 1-2 -->
+
+2026-10-24  fid="4918420"
+   ps_id="1638164833"
+   mt_date="2026-10-24">
+  <!-- fxdate: 24.10 / FT -->
+  <!-- fxteams: Racing / Espanyol -->
+  <!-- score: 2-1 -->
+
+2026-10-24  fid="4918421"
+   ps_id="1638142183"
+   mt_date="2026-10-24">
+  <!-- fxdate: 24.10 / FT -->
+  <!-- fxteams: Rayo Vallecano / Elche CF -->
+  <!-- score: 0-3 -->
+
+2026-10-25  fid="4918419"
+   ps_id="1638210556"
+   mt_date="2026-10-25">
+  <!-- fxdate: 25.10 / FT -->
+  <!-- fxteams: Barcelona / Real Madrid -->
+  <!-- score: 1-2 -->
+
+2026-10-25  fid="4918422"
+   ps_id="1638210555"
+   mt_date="2026-10-25">
+  <!-- fxdate: 25.10 / FT -->
+  <!-- fxteams: Real Sociedad / Levante -->
+  <!-- score: 2-1 -->
+
+2026-10-25  fid="4918418"
+   ps_id="1638204461"
+   mt_date="2026-10-25">
+  <!-- fxdate: 25.10 / FT -->
+  <!-- fxteams: Celta / Real Betis -->
+  <!-- score: 0-0 -->
+
+2026-10-25  fid="4918416"
+   ps_id="1638210554"
+   mt_date="2026-10-25">
+  <!-- fxdate: 25.10 / FT -->
+  <!-- fxteams: Athletic Club / Getafe -->
+  <!-- score: 4-0 -->
+
+2026-10-26  fid="4918423"
+   ps_id="1638204682"
+   mt_date="2026-10-26">
+  <!-- fxdate: 26.10 / FT -->
+  <!-- fxteams: Sevilla FC / CA Osasuna -->
+  <!-- score: 2-0 -->
+
+2026-10-30  fid="4918434"
+   ps_id="1638595628"
+   mt_date="2026-10-30">
+  <!-- fxdate: 30.10 / FT -->
+  <!-- fxteams: Villarreal / Espanyol -->
+  <!-- score: 0-1 -->
+
+2026-10-31  fid="4918429"
+   ps_id="1638698300"
+   mt_date="2026-10-31">
+  <!-- fxdate: 31.10 / FT -->
+  <!-- fxteams: Barcelona / Alavés -->
+  <!-- score: 6-1 -->
+
+2026-10-31  fid="4918426"
+   ps_id="1638693703"
+   mt_date="2026-10-31">
+  <!-- fxdate: 31.10 / FT -->
+  <!-- fxteams: Real Betis / Málaga CF -->
+  <!-- score: 2-1 -->
+
+2026-10-31  fid="4918433"
+   ps_id="1638676269"
+   mt_date="2026-10-31">
+  <!-- fxdate: 31.10 / FT -->
+  <!-- fxteams: Rayo Vallecano / Celta -->
+  <!-- score: 3-0 -->
+
+2026-10-31  fid="4918431"
+   ps_id="1638653668"
+   mt_date="2026-10-31">
+  <!-- fxdate: 31.10 / FT -->
+  <!-- fxteams: Levante / Atlético -->
+  <!-- score: 0-2 -->
+
+2026-11-01  fid="4918425"
+   ps_id="1638746445"
+   mt_date="2026-11-01">
+  <!-- fxdate: 01.11 / FT -->
+  <!-- fxteams: Athletic Club / Real Sociedad -->
+  <!-- score: 2-1 -->
+
+2026-11-01  fid="4918428"
+   ps_id="1638745635"
+   mt_date="2026-11-01">
+  <!-- fxdate: 01.11 / FT -->
+  <!-- fxteams: Elche CF / Valencia -->
+  <!-- score: 0-1 -->
+
+2026-11-01  fid="4918432"
+   ps_id="1638738319"
+   mt_date="2026-11-01">
+  <!-- fxdate: 01.11 / FT -->
+  <!-- fxteams: Racing / Real Madrid -->
+  <!-- score: 0-3 -->
+
+2026-11-01  fid="4918430"
+   ps_id="1638738252"
+   mt_date="2026-11-01">
+  <!-- fxdate: 01.11 / FT -->
+  <!-- fxteams: Getafe / Sevilla FC -->
+  <!-- score: 3-1 -->
+
+2026-11-02  fid="4918427"
+   ps_id="1638746446"
+   mt_date="2026-11-02">
+  <!-- fxdate: 02.11 / FT -->
+  <!-- fxteams: Dep. A Coruña / CA Osasuna -->
+  <!-- score: 2-1 -->
+
+2026-11-06  fid="4918442"
+   ps_id="1639121172"
+   mt_date="2026-11-06">
+  <!-- fxdate: 06.11 / FT -->
+  <!-- fxteams: Sevilla FC / Alavés -->
+  <!-- score: 0-0 -->
+
+2026-11-07  fid="4918443"
+   ps_id="1639227168"
+   mt_date="2026-11-07">
+  <!-- fxdate: 07.11 / FT -->
+  <!-- fxteams: Valencia / Real Madrid -->
+  <!-- score: 0-3 -->
+
+2026-11-07  fid="4918440"
+   ps_id="1639216441"
+   mt_date="2026-11-07">
+  <!-- fxdate: 07.11 / FT -->
+  <!-- fxteams: CA Osasuna / Athletic Club -->
+  <!-- score: 1-1 -->
+
+2026-11-07  fid="4918438"
+   ps_id="1639210924"
+   mt_date="2026-11-07">
+  <!-- fxdate: 07.11 / FT -->
+  <!-- fxteams: Espanyol / Dep. A Coruña -->
+  <!-- score: 0-0 -->
+
+2026-11-07  fid="4918439"
+   ps_id="1639183559"
+   mt_date="2026-11-07">
+  <!-- fxdate: 07.11 / FT -->
+  <!-- fxteams: Málaga CF / Racing -->
+  <!-- score: 1-2 -->
+
+2026-11-08  fid="4918435"
+   ps_id="1639275628"
+   mt_date="2026-11-08">
+  <!-- fxdate: 08.11 / FT -->
+  <!-- fxteams: Atlético / Barcelona -->
+  <!-- score: 1-2 -->
+
+2026-11-08  fid="4918436"
+   ps_id="1639273737"
+   mt_date="2026-11-08">
+  <!-- fxdate: 08.11 / FT -->
+  <!-- fxteams: Celta / Levante -->
+  <!-- score: 0-0 -->
+
+2026-11-08  fid="4918444"
+   ps_id="1639275270"
+   mt_date="2026-11-08">
+  <!-- fxdate: 08.11 / FT -->
+  <!-- fxteams: Villarreal / Getafe -->
+  <!-- score: 2-0 -->
+
+2026-11-08  fid="4918441"
+   ps_id="1639270423"
+   mt_date="2026-11-08">
+  <!-- fxdate: 08.11 / FT -->
+  <!-- fxteams: Real Sociedad / Rayo Vallecano -->
+  <!-- score: 1-0 -->
+
+2026-11-08  fid="4918437"
+   ps_id="1639256627"
+   mt_date="2026-11-08">
+  <!-- fxdate: 08.11 / FT -->
+  <!-- fxteams: Elche CF / Real Betis -->
+  <!-- score: 0-2 -->
+
+2026-11-20  fid="4918446"
+   ps_id="1639848676"
+   mt_date="2026-11-20">
+  <!-- fxdate: 20.11 / FT -->
+  <!-- fxteams: Athletic Club / Espanyol -->
+  <!-- score: 0-1 -->
+
+2026-11-21  fid="4918453"
+   ps_id="1639848675"
+   mt_date="2026-11-21">
+  <!-- fxdate: 21.11 / FT -->
+  <!-- fxteams: Real Madrid / Celta -->
+  <!-- score: 2-1 -->
+
+2026-11-21  fid="4918454"
+   ps_id="1639848576"
+   mt_date="2026-11-21">
+  <!-- fxdate: 21.11 / FT -->
+  <!-- fxteams: Sevilla FC / Real Betis -->
+  <!-- score: 1-1 -->
+
+2026-11-21  fid="4918452"
+   ps_id="1639848677"
+   mt_date="2026-11-21">
+  <!-- fxdate: 21.11 / FT -->
+  <!-- fxteams: Rayo Vallecano / Valencia -->
+  <!-- score: 0-1 -->
+
+2026-11-21  fid="4918445"
+   ps_id="1639848577"
+   mt_date="2026-11-21">
+  <!-- fxdate: 21.11 / FT -->
+  <!-- fxteams: Alavés / Dep. A Coruña -->
+  <!-- score: 3-1 -->
+
+2026-11-22  fid="4918448"
+   ps_id="1639848486"
+   mt_date="2026-11-22">
+  <!-- fxdate: 22.11 / FT -->
+  <!-- fxteams: Getafe / Atlético -->
+  <!-- score: 0-3 -->
+
+2026-11-22  fid="4918450"
+   ps_id="1639848487"
+   mt_date="2026-11-22">
+  <!-- fxdate: 22.11 / FT -->
+  <!-- fxteams: CA Osasuna / Málaga CF -->
+  <!-- score: 1-0 -->
+
+2026-11-22  fid="4918451"
+   ps_id="1639848578"
+   mt_date="2026-11-22">
+  <!-- fxdate: 22.11 / FT -->
+  <!-- fxteams: Racing / Real Sociedad -->
+  <!-- score: 3-2 -->
+
+2026-11-22  fid="4918447"
+   ps_id="1639848579"
+   mt_date="2026-11-22">
+  <!-- fxdate: 22.11 / FT -->
+  <!-- fxteams: Barcelona / Villarreal -->
+  <!-- score: 3-2 -->
