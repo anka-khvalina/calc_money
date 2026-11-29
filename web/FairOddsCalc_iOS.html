@@ -562,6 +562,8 @@
     }
     .trends-rec.trends-bias-up{ color:#15803d; }
     .trends-rec.trends-bias-down{ color:#b91c1c; }
+    .trends-rec-wrap{ display:inline-flex; flex-direction:column; align-items:flex-start; gap:1px; margin-left:4px; vertical-align:middle; }
+    .trends-rec-lbl{ font-size:9px; font-weight:600; color:#94a3b8; margin-right:2px; }
     .trends-verdict{ font-size:12px; color:#475569; line-height:1.3; max-width:140px; white-space:normal; }
     .trends-stale{ margin:8px 0; padding:8px 10px; border-radius:8px; border:1px solid #fde68a; background:#fffbeb; color:#92400e; font-size:13px; }
     .trends-matches{ margin-top:10px; font-size:12px; }
@@ -10548,12 +10550,6 @@ bash scripts/update_and_serve.sh --start</div>
         if (btn){ btn.disabled = false; btn.removeAttribute('aria-busy'); }
       }
     }
-    function trendsPickModelForRanges(data){
-      if (!data) return null;
-      if (data.bayesian && data.bayesian.ok) return data.bayesian;
-      if (data.ridge && data.ridge.ok) return data.ridge;
-      return null;
-    }
     function trendsOutcomeBiasMap(model){
       const map = { HOME: null, DRAW: null, AWAY: null };
       if (!model || !model.ok) return map;
@@ -10564,11 +10560,8 @@ bash scripts/update_and_serve.sh --start</div>
       return map;
     }
     /** De-bias line probability toward market using ê = p_our − p_mkt → p* = p − ê. */
-    function trendsRecOddsRange(p, outcome, useM, mg){
-      if (!(p > 0) || !isFinite(p)) return null;
-      if (!trendsLastResult || !trendsLastContextKey || trendsLastContextKey !== trendsContextKey()) return null;
-      const model = trendsPickModelForRanges(trendsLastResult);
-      if (!model) return null;
+    function trendsRecOddsRangeFromModel(p, outcome, useM, mg, model, { softEps = true } = {}){
+      if (!(p > 0) || !isFinite(p) || !model || !model.ok) return null;
       const o = trendsOutcomeBiasMap(model)[outcome];
       if (!o || o.bias == null || !isFinite(Number(o.bias))) return null;
       const e = Number(o.bias);
@@ -10576,9 +10569,8 @@ bash scripts/update_and_serve.sh --start</div>
       if (o.interval && o.interval.low != null && o.interval.high != null){
         eLo = Number(o.interval.low);
         eHi = Number(o.interval.high);
-      } else {
-        // Ridge: soft band ±ε around point
-        const eps = (trendsLastResult.config && trendsLastResult.config.epsilon != null)
+      } else if (softEps){
+        const eps = (trendsLastResult && trendsLastResult.config && trendsLastResult.config.epsilon != null)
           ? Number(trendsLastResult.config.epsilon) : 0.02;
         eLo = e - eps;
         eHi = e + eps;
@@ -10592,19 +10584,40 @@ bash scripts/update_and_serve.sh --start</div>
       let lo = toOdds(eHi);
       let hi = toOdds(eLo);
       if (lo > hi){ const t = lo; lo = hi; hi = t; }
-      const mid = toOdds(e);
-      return { lo, hi, mid, e };
+      return { lo, hi, mid: toOdds(e), e };
     }
-    function trendsRecHtml(baseOdds, range){
-      if (!range || !(baseOdds > 1)) return '';
+    function trendsRecOddsBoth(p, outcome, useM, mg){
+      if (!trendsLastResult || !trendsLastContextKey || trendsLastContextKey !== trendsContextKey()){
+        return { ridge: null, bayes: null };
+      }
+      return {
+        ridge: trendsRecOddsRangeFromModel(p, outcome, useM, mg, trendsLastResult.ridge, { softEps: true }),
+        bayes: trendsRecOddsRangeFromModel(p, outcome, useM, mg, trendsLastResult.bayesian, { softEps: false }),
+      };
+    }
+    function trendsFmtRange(range){
+      if (!range) return null;
       const a = range.lo.toFixed(2);
       const b = range.hi.toFixed(2);
-      const txt = (Math.abs(range.lo - range.hi) < 0.005) ? `(${a})` : `(${a}–${b})`;
-      // higher recommended odds vs line → we were overconfident on that outcome (завышали шансы)
-      let cls = 'trends-rec';
-      if (range.mid > baseOdds * 1.005) cls += ' trends-bias-up';
-      else if (range.mid < baseOdds * 0.995) cls += ' trends-bias-down';
-      return ` <span class="${cls}" title="Рекомендуемый диапазон кэфа с учётом тенденции (сдвиг вероятности к рынку)">${txt}</span>`;
+      return (Math.abs(range.lo - range.hi) < 0.005) ? `(${a})` : `(${a}–${b})`;
+    }
+    function trendsRecHtml(baseOdds, both){
+      if (!(baseOdds > 1) || !both) return '';
+      const parts = [];
+      if (both.ridge){
+        let cls = 'trends-rec';
+        if (both.ridge.mid > baseOdds * 1.005) cls += ' trends-bias-up';
+        else if (both.ridge.mid < baseOdds * 0.995) cls += ' trends-bias-down';
+        parts.push(`<span class="${cls}" title="Ridge: рекомендуемый диапазон кэфа (сдвиг к рынку)"><span class="trends-rec-lbl">R</span>${trendsFmtRange(both.ridge)}</span>`);
+      }
+      if (both.bayes){
+        let cls = 'trends-rec';
+        if (both.bayes.mid > baseOdds * 1.005) cls += ' trends-bias-up';
+        else if (both.bayes.mid < baseOdds * 0.995) cls += ' trends-bias-down';
+        parts.push(`<span class="${cls}" title="Байес: рекомендуемый диапазон кэфа (апостериорный интервал)"><span class="trends-rec-lbl">B</span>${trendsFmtRange(both.bayes)}</span>`);
+      }
+      if (!parts.length) return '';
+      return ` <span class="trends-rec-wrap">${parts.join('')}</span>`;
     }
     function trendsPatchLineOddsRanges(){
       if (!lastLine1x2Snap) return;
@@ -10615,9 +10628,9 @@ bash scripts/update_and_serve.sh --start</div>
       const cells = row.querySelectorAll('td.odds');
       if (cells.length < 3) return;
       const snap = lastLine1x2Snap;
-      const r1 = trendsRecOddsRange(snap.p1, 'HOME', snap.useM, snap.mg);
-      const rx = trendsRecOddsRange(snap.px, 'DRAW', snap.useM, snap.mg);
-      const r2 = trendsRecOddsRange(snap.p2, 'AWAY', snap.useM, snap.mg);
+      const r1 = trendsRecOddsBoth(snap.p1, 'HOME', snap.useM, snap.mg);
+      const rx = trendsRecOddsBoth(snap.px, 'DRAW', snap.useM, snap.mg);
+      const r2 = trendsRecOddsBoth(snap.p2, 'AWAY', snap.useM, snap.mg);
       cells[0].innerHTML = `${snap.kk1.toFixed(2)}${trendsRecHtml(snap.kk1, r1)}`;
       cells[1].innerHTML = `${snap.kkx.toFixed(2)}${trendsRecHtml(snap.kkx, rx)}`;
       cells[2].innerHTML = `${snap.kk2.toFixed(2)}${trendsRecHtml(snap.kk2, r2)}`;
@@ -13272,9 +13285,10 @@ bash scripts/update_and_serve.sh --start</div>
         kk1, kkx, kk2, useM: !!useM, mg: mg || 0,
         home, away, tag,
       };
-      const r1 = trendsRecOddsRange(mk.p1, 'HOME', useM, mg);
-      const rx = trendsRecOddsRange(mk.px, 'DRAW', useM, mg);
-      const r2 = trendsRecOddsRange(mk.p2, 'AWAY', useM, mg);
+      const r1 = trendsRecOddsBoth(mk.p1, 'HOME', useM, mg);
+      const rx = trendsRecOddsBoth(mk.px, 'DRAW', useM, mg);
+      const r2 = trendsRecOddsBoth(mk.p2, 'AWAY', useM, mg);
+      const hasRec = [r1, rx, r2].some(x => x && (x.ridge || x.bayes));
       return {
         html: `<div class="goal-predict-block">
           <h5>1X2 — Legacy · ${tag}</h5>
@@ -13289,7 +13303,7 @@ bash scripts/update_and_serve.sh --start</div>
               <tr><td class="lbl">Вероятность</td><td class="prob">${(mk.p1*100).toFixed(1)}%</td><td class="prob">${(mk.px*100).toFixed(1)}%</td><td class="prob">${(mk.p2*100).toFixed(1)}%</td></tr>
             </tbody>
           </table>
-          ${(r1 || rx || r2) ? '<div class="hint" style="margin-top:4px">В скобках — рекомендуемый диапазон кэфа с учётом тенденций (сдвиг к рынку). Не меняет расчёт линии.</div>' : ''}
+          ${hasRec ? '<div class="hint" style="margin-top:4px"><b>R</b> — диапазон Ridge (±ε), <b>B</b> — байесовский интервал. Сдвиг вероятности к рынку; расчёт линии не меняется.</div>' : ''}
         </div>`,
         kk1, kkx, kk2,
       };
