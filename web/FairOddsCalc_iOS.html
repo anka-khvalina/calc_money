@@ -10560,8 +10560,9 @@ bash scripts/update_and_serve.sh --start</div>
       return map;
     }
     /**
-     * De-bias line probability toward market: p_M = p_O − ê, K = 1/p_M.
-     * For Bayes prefer intervalPred (μ+остаток); fall back to mean interval.
+     * p_M = p_O − ê, K = 1/p_M.
+     * eLo/eHi — доли; без clamp (выход за (0,1] → диапазон недоступен).
+     * preferPred: только intervalPred, без молчаливого fallback на mean.
      */
     function trendsRecOddsRangeFromModel(p, outcome, useM, mg, model, { softEps = true, preferPred = false } = {}){
       if (!(p > 0) || !isFinite(p) || !model || !model.ok) return null;
@@ -10569,28 +10570,42 @@ bash scripts/update_and_serve.sh --start</div>
       if (!o || o.bias == null || !isFinite(Number(o.bias))) return null;
       const e = Number(o.bias);
       let eLo = e, eHi = e;
-      const band = (preferPred && o.intervalPred) ? o.intervalPred
-        : (o.interval || null);
-      if (band && band.low != null && band.high != null){
+      let kind = 'eps';
+      if (preferPred){
+        const band = o.intervalPred;
+        if (!band || band.low == null || band.high == null) return null;
         eLo = Number(band.low);
         eHi = Number(band.high);
+        kind = 'predictive';
+      } else if (o.interval && o.interval.low != null && o.interval.high != null && !softEps){
+        eLo = Number(o.interval.low);
+        eHi = Number(o.interval.high);
+        kind = 'mean';
       } else if (softEps){
         const eps = (trendsLastResult && trendsLastResult.config && trendsLastResult.config.epsilon != null)
           ? Number(trendsLastResult.config.epsilon) : 0.02;
         eLo = e - eps;
         eHi = e + eps;
+        kind = 'eps';
+      } else {
+        return null;
       }
-      const toOdds = (bias) => {
-        let q = p - bias;
-        q = Math.min(0.97, Math.max(0.03, q));
-        if (useM && mg > 0) return 1 / (q * (1 + mg));
-        return 1 / q;
-      };
-      // K_min = 1/(p−ê_max), K_max = 1/(p−ê_min)  (порядок границ кэфа обратный)
-      let lo = toOdds(eHi);
-      let hi = toOdds(eLo);
-      if (lo > hi){ const t = lo; lo = hi; hi = t; }
-      return { lo, hi, mid: toOdds(e), e, kind: (preferPred && o.intervalPred) ? 'predictive' : (o.interval ? 'mean' : 'eps') };
+      if (![p, eLo, eHi].every(Number.isFinite) || p <= 0 || p > 1 || eLo > eHi) return null;
+      const pLo = p - eHi;
+      const pHi = p - eLo;
+      if (!(pLo > 0) || !(pHi > 0) || pLo > 1 || pHi > 1) return null;
+      // K_min соответствует eLo; K_max — eHi (больше ê → больше K)
+      let K_min = 1 / pHi;
+      let K_max = 1 / pLo;
+      let K_mid = 1 / (p - e);
+      if (!(K_mid > 0) || !Number.isFinite(K_mid)) return null;
+      if (useM && mg > 0){
+        // маржа: K_m = 1/(p*(1+mg)) = K/(1+mg) при той же p*
+        const f = 1 / (1 + mg);
+        K_min *= f; K_max *= f; K_mid *= f;
+      }
+      if (K_min > K_max){ const t = K_min; K_min = K_max; K_max = t; }
+      return { lo: K_min, hi: K_max, mid: K_mid, e, kind };
     }
     function trendsRecOddsBoth(p, outcome, useM, mg){
       if (!trendsLastResult || !trendsLastContextKey || trendsLastContextKey !== trendsContextKey()){
@@ -10614,7 +10629,9 @@ bash scripts/update_and_serve.sh --start</div>
         let cls = 'trends-rec';
         if (both.ridge.mid > baseOdds * 1.005) cls += ' trends-bias-up';
         else if (both.ridge.mid < baseOdds * 0.995) cls += ' trends-bias-down';
-        parts.push(`<span class="${cls}" title="Ridge: рекомендуемый диапазон кэфа (сдвиг к рынку)"><span class="trends-rec-lbl">R</span>${trendsFmtRange(both.ridge)}</span>`);
+        parts.push(`<span class="${cls}" title="Ridge: p_M=p_O−ê±ε, K=1/p_M"><span class="trends-rec-lbl">R</span>${trendsFmtRange(both.ridge)}</span>`);
+      } else if (trendsLastResult && trendsLastResult.ridge && trendsLastResult.ridge.ok){
+        parts.push(`<span class="trends-rec" title="Ridge: вероятность вне (0,1]"><span class="trends-rec-lbl">R</span>(н/д)</span>`);
       }
       if (both.bayes){
         let cls = 'trends-rec';
@@ -10622,6 +10639,8 @@ bash scripts/update_and_serve.sh --start</div>
         else if (both.bayes.mid < baseOdds * 0.995) cls += ' trends-bias-down';
         const bKind = both.bayes.kind === 'predictive' ? 'прогнозный μ+ε' : 'апостериор среднего μ';
         parts.push(`<span class="${cls}" title="Байес (${bKind}): p_M=p_O−ê, K=1/p_M"><span class="trends-rec-lbl">B</span>${trendsFmtRange(both.bayes)}</span>`);
+      } else if (trendsLastResult && trendsLastResult.bayesian && trendsLastResult.bayesian.ok){
+        parts.push(`<span class="trends-rec" title="Байес: диапазон недоступен (нет intervalPred или p вне (0,1])"><span class="trends-rec-lbl">B</span>(н/д)</span>`);
       }
       if (!parts.length) return '';
       return ` <span class="trends-rec-wrap">${parts.join('')}</span>`;

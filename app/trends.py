@@ -540,10 +540,15 @@ def fit_bayes_gaussian(ds: Dataset) -> FitBundle:
         raise TrendsError("INSUFFICIENT_DATA", "Недостаточно пригодных пар для обучения.", 422)
 
     def _post(z: np.ndarray, y: np.ndarray, prior_var: np.ndarray, fit_intercept: bool):
+        """Gaussian posterior of coef + residual σ.
+
+        cov = (Z'Z/σ² + diag(1/prior_var))⁻¹
+        σ²  = ||y − Zβ||² / (n−1)  (итеративно с β)
+        """
         n, p = z.shape
         if fit_intercept:
             z_aug = np.column_stack([np.ones(n), z])
-            prior = np.concatenate([[1e6], prior_var])  # flat-ish intercept
+            prior = np.concatenate([[1e6], prior_var])  # flat-ish intercept variance
         else:
             z_aug = z
             prior = prior_var
@@ -557,7 +562,12 @@ def fit_bayes_gaussian(ds: Dataset) -> FitBundle:
             coef = cov @ (z_aug.T @ y / sigma2)
             resid = y - z_aug @ coef
             sigma2 = float((resid @ resid + 1e-6) / max(1, n - 1))
-        return coef, cov, math.sqrt(sigma2)
+        sigma = math.sqrt(sigma2)
+        if not math.isfinite(sigma) or sigma < 0:
+            raise TrendsError("MODEL_ERROR", "Некорректное остаточное σ байесовской модели.", 500)
+        if not np.all(np.isfinite(cov)):
+            raise TrendsError("MODEL_ERROR", "Некорректная апостериорная cov байесовской модели.", 500)
+        return coef, cov, sigma
 
     # prior vars: first 2 cols global β, rest team contrasts
     p_s = zs.shape[1]
@@ -570,6 +580,10 @@ def fit_bayes_gaussian(ds: Dataset) -> FitBundle:
     prior_d[:2] = PRIOR_VAR_BETA
     coef_d_aug, cov_d, sig_d = _post(zd, d, prior_d, fit_intercept=True)
 
+    sigmas = np.array([sig_s, sig_d], dtype=float)
+    if not np.all(np.isfinite(sigmas)) or np.any(sigmas < 0):
+        raise TrendsError("MODEL_ERROR", "Invalid residual standard deviations", 500)
+
     return FitBundle(
         team_ids=list(ds.team_ids),
         coef_s=coef_s_aug,
@@ -578,8 +592,8 @@ def fit_bayes_gaussian(ds: Dataset) -> FitBundle:
         coef_d=coef_d_aug[1:],
         intercept_d=float(coef_d_aug[0]),
         lambda_d=float(1.0 / PRIOR_VAR_TEAM),
-        sigma_s=sig_s,
-        sigma_d=sig_d,
+        sigma_s=float(sig_s),
+        sigma_d=float(sig_d),
         cov_s=cov_s,
         cov_d=cov_d,
         n_train=len(kept),
@@ -619,9 +633,14 @@ def _bayes_samples(
     s = cs @ zs
     d = cd[:, 0] + cd[:, 1:] @ zd
     if predictive:
-        # остаточный разброс матча (не SE среднего)
-        s = s + rng.normal(0.0, max(fit.sigma_s, 1e-6), size=n_samples)
-        d = d + rng.normal(0.0, max(fit.sigma_d, 1e-6), size=n_samples)
+        # остаточный разброс матча (не SE среднего); σ без искусственного пола
+        sigmas = np.array([fit.sigma_s, fit.sigma_d], dtype=float)
+        if not np.all(np.isfinite(sigmas)) or np.any(sigmas < 0):
+            raise TrendsError("MODEL_ERROR", "Invalid residual standard deviations", 500)
+        if sigmas[0] > 0:
+            s = s + rng.normal(0.0, float(sigmas[0]), size=n_samples)
+        if sigmas[1] > 0:
+            d = d + rng.normal(0.0, float(sigmas[1]), size=n_samples)
     e1 = 0.5 * (s - d)
     ex = d
     e2 = 0.5 * (-s - d)
