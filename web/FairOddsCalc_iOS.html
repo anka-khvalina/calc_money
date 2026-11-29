@@ -524,6 +524,27 @@
     .h2h-table .h2h-sep{ color:#94a3b8; padding:2px 5px; }
     .h2h-table .h2h-tot{ color:#475569; font-weight:600; }
     .h2h-warn{ margin:3px 0; font-size:12px; color:#b91c1c; line-height:1.35; }
+    .trends-panel{
+      margin:12px 0 14px; padding:12px 14px; border:1px solid var(--line);
+      border-radius:10px; background:#f8fafc;
+    }
+    .trends-panel h4{ margin:0 0 6px; font-size:16px; color:#10204a; }
+    .trends-status{ margin:8px 0; font-size:13px; color:#334155; }
+    .trends-status.err{ color:#991b1b; }
+    .trends-tabs{ display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 8px; }
+    .trends-tab{
+      border:1px solid var(--line); background:#fff; border-radius:8px;
+      padding:6px 10px; font-size:13px; font-weight:600; cursor:pointer;
+    }
+    .trends-tab.active{ background:var(--accent); color:#fff; border-color:var(--accent); }
+    .trends-table{ width:100%; border-collapse:collapse; font-size:13px; margin-top:6px; }
+    .trends-table th, .trends-table td{
+      border-bottom:1px solid #e2e8f0; padding:6px 8px; text-align:left; vertical-align:top;
+    }
+    .trends-table td.num, .trends-table th.num{ text-align:right; font-variant-numeric:tabular-nums; }
+    .trends-stale{ margin:8px 0; padding:8px 10px; border-radius:8px; border:1px solid #fde68a; background:#fffbeb; color:#92400e; font-size:13px; }
+    .trends-matches{ margin-top:10px; font-size:12px; }
+    .trends-matches summary{ cursor:pointer; font-weight:600; color:#334155; }
     .goal-predict-block h5{
       margin:0 0 6px; font-size:12px; font-weight:600; color:#334155;
       letter-spacing:.02em;
@@ -1315,8 +1336,15 @@ Osasuna,Leganes,2.40,3.25,3.10</textarea>
       </details>
       <div class="row">
         <button type="button" id="goalPredict" class="btn primary"><span aria-hidden="true">📈</span> Рассчитать линию</button>
+        <button type="button" id="goalTrends" class="btn"><span aria-hidden="true">📉</span> Рассчитать тенденции</button>
       </div>
       <div id="idealSavePanel" class="ideal-save-panel" style="display:none" aria-live="polite"></div>
+      <div id="trendsPanel" class="trends-panel" aria-live="polite">
+        <p class="hint" style="margin:0">Отдельный анализ расхождения наших сохранённых прогнозов с рынком за текущий сезон. Не запускает и не меняет расчёт линии.</p>
+        <p class="hint" id="trendsHint">Выберите лигу и команды, затем нажмите «Рассчитать тенденции».</p>
+        <div id="trendsStatus" class="trends-status" style="display:none"></div>
+        <div id="trendsBody" style="display:none"></div>
+      </div>
       <div id="goalOut" class="goal-predict-out goal-predict-out--empty">
         <p class="goal-predict-placeholder">Нажмите «Рассчитать линию» — результат появится здесь.</p>
       </div>
@@ -10198,6 +10226,240 @@ bash scripts/update_and_serve.sh --start</div>
     document.getElementById('goalPredAway')?.addEventListener('change', () => { goalOnPredAwayChange(); });
 
     window.goalInitTab = goalInitTab;
+    // ========== TRENDS (1X2 vs market, current season) ==========
+    let trendsLastResult = null;
+    let trendsLastContextKey = null;
+    let trendsActiveTab = 'ridge';
+    let trendsRequestToken = 0;
+
+    function trendsContextKey(){
+      const picked = goalPredSelectedTeams();
+      if (!picked) return '';
+      const derby = !!document.getElementById('goalDerby')?.checked;
+      const neutral = !!document.getElementById('goalNeutral')?.checked;
+      const seasonIds = (goalLoadedMeta && goalLoadedMeta.seasonIds) || [];
+      return [picked.leagueId, picked.homeId, picked.awayId, seasonIds.join(','), derby ? 1 : 0, neutral ? 1 : 0].join('|');
+    }
+    function trendsMarkStaleIfNeeded(){
+      const body = document.getElementById('trendsBody');
+      if (!body || !trendsLastResult) return;
+      const key = trendsContextKey();
+      if (key && trendsLastContextKey && key !== trendsLastContextKey){
+        let stale = document.getElementById('trendsStale');
+        if (!stale){
+          stale = document.createElement('div');
+          stale.id = 'trendsStale';
+          stale.className = 'trends-stale';
+          body.insertBefore(stale, body.firstChild);
+        }
+        stale.textContent = 'Результат неактуален: изменились команды, лига или условия. Нажмите «Рассчитать тенденции» снова.';
+      }
+    }
+    function trendsSetStatus(msg, isErr){
+      const el = document.getElementById('trendsStatus');
+      if (!el) return;
+      if (!msg){ el.style.display = 'none'; el.textContent = ''; return; }
+      el.style.display = '';
+      el.className = 'trends-status' + (isErr ? ' err' : '');
+      el.textContent = msg;
+    }
+    function trendsBiasCell(o){
+      const pp = o.biasPp != null ? o.biasPp : (o.bias != null ? +(o.bias * 100).toFixed(2) : null);
+      if (pp == null || !isFinite(pp)) return '—';
+      const sign = pp > 0 ? '+' : '';
+      let s = `${sign}${pp} п.п.`;
+      if (o.interval){
+        s += ` [${o.interval.lowPp} … ${o.interval.highPp}]`;
+      }
+      return s;
+    }
+    function trendsRenderModel(model, title){
+      if (!model) return `<p class="hint">Нет результата ${escapeHtml(title)}.</p>`;
+      if (!model.ok){
+        return `<p class="hint" style="color:#991b1b">${escapeHtml(model.error || 'Ошибка модели')}</p>`
+          + `<button type="button" class="btn" id="trendsRetry">Повторить</button>`;
+      }
+      const rows = (model.outcomes || []).map(o => {
+        const sample = o.sample || {};
+        const sampleTxt = `пар: дом ${sample.homePairs ?? '—'} / гость ${sample.awayPairs ?? '—'}; обучение лиги ${sample.leagueTrain ?? '—'}`;
+        return `<tr>
+          <td>${escapeHtml(o.label || o.outcome || '')}</td>
+          <td>${escapeHtml(o.context || '')}</td>
+          <td class="num">${escapeHtml(trendsBiasCell(o))}</td>
+          <td>${escapeHtml(o.verdictText || o.verdict || '')}</td>
+          <td>${escapeHtml(sampleTxt)}</td>
+        </tr>`;
+      }).join('');
+      const lim = (model.limitations || []).map(x => `<li>${escapeHtml(x)}</li>`).join('');
+      const warn = (model.warnings || []).map(x => `<li>${escapeHtml(x)}</li>`).join('');
+      return `<div class="small" style="margin:4px 0 8px">Модель: <code>${escapeHtml(model.model || title)}</code>`
+        + (model.nTrain != null ? ` · n=${escapeHtml(String(model.nTrain))}` : '')
+        + (model.note ? ` · ${escapeHtml(model.note)}` : '')
+        + `</div>`
+        + `<table class="trends-table"><thead><tr>
+            <th>Исход</th><th>Контекст</th><th class="num">Смещение</th><th>Вывод</th><th>Выборка</th>
+          </tr></thead><tbody>${rows || '<tr><td colspan="5">Нет строк</td></tr>'}</tbody></table>`
+        + (lim ? `<ul class="hint">${lim}</ul>` : '')
+        + (warn ? `<ul class="hint">${warn}</ul>` : '');
+    }
+    function trendsRenderResult(data){
+      const body = document.getElementById('trendsBody');
+      const hint = document.getElementById('trendsHint');
+      if (!body) return;
+      if (hint) hint.style.display = 'none';
+      body.style.display = '';
+      const sample = data.sample || {};
+      const head = `<h4>Тенденции · ${escapeHtml(data.leagueName || '')} · ${escapeHtml(data.seasonLabel || '')}</h4>`
+        + `<p class="hint" style="margin:0 0 8px">${escapeHtml(data.disclaimer || '')}</p>`
+        + `<div class="small">Выборка лиги: ${escapeHtml(String(sample.leagueTrainRows ?? '—'))} пригодных пар`
+        + ` · сыграно ${escapeHtml(data.homeTeam || '')}: ${escapeHtml(String(sample.homePlayed ?? '—'))}`
+        + ` (пар ${escapeHtml(String(sample.homePairs ?? '—'))})`
+        + ` · ${escapeHtml(data.awayTeam || '')}: ${escapeHtml(String(sample.awayPlayed ?? '—'))}`
+        + ` (пар ${escapeHtml(String(sample.awayPairs ?? '—'))})`
+        + ` · исключено: ${escapeHtml(String(sample.excluded ?? '—'))}</div>`;
+      const tabs = `<div class="trends-tabs">
+        <button type="button" class="trends-tab${trendsActiveTab==='ridge'?' active':''}" data-trends-tab="ridge">Ridge</button>
+        <button type="button" class="trends-tab${trendsActiveTab==='bayesian'?' active':''}" data-trends-tab="bayesian">Байесовская модель</button>
+      </div>`;
+      const pane = trendsActiveTab === 'bayesian'
+        ? trendsRenderModel(data.bayesian, 'Байесовская')
+        : trendsRenderModel(data.ridge, 'Ridge');
+      const matches = (data.matches || []);
+      const matchRows = matches.slice(0, 80).map(m => `<tr>
+        <td>${escapeHtml(m.date || '')}</td>
+        <td>${escapeHtml((m.homeTeam||'') + ' — ' + (m.awayTeam||''))}</td>
+        <td>${escapeHtml(m.role || '')}</td>
+        <td class="num">${escapeHtml([m.ourOdds?.home, m.ourOdds?.draw, m.ourOdds?.away].map(x => x!=null?Number(x).toFixed(2):'—').join(' / '))}</td>
+        <td class="num">${escapeHtml([m.marketOdds?.home, m.marketOdds?.draw, m.marketOdds?.away].map(x => x!=null?Number(x).toFixed(2):'—').join(' / '))}</td>
+        <td class="num">${escapeHtml([m.biasPp?.home, m.biasPp?.draw, m.biasPp?.away].map(x => x!=null?((x>0?'+':'')+x):'—').join(' / '))}</td>
+      </tr>`).join('');
+      const details = `<details class="trends-matches"><summary>Показать матчи (${matches.length})</summary>
+        <div class="table-wrap" style="margin-top:8px"><table class="trends-table">
+          <thead><tr><th>Дата</th><th>Матч</th><th>Роль</th><th class="num">Наши</th><th class="num">Рынок</th><th class="num">bias п.п.</th></tr></thead>
+          <tbody>${matchRows || '<tr><td colspan="6">Нет строк</td></tr>'}</tbody>
+        </table></div></details>`;
+      body.innerHTML = head + tabs + `<div id="trendsPane">${pane}</div>` + details;
+      body.querySelectorAll('[data-trends-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          trendsActiveTab = btn.getAttribute('data-trends-tab') || 'ridge';
+          trendsRenderResult(trendsLastResult);
+        });
+      });
+      document.getElementById('trendsRetry')?.addEventListener('click', () => {
+        document.getElementById('goalTrends')?.click();
+      });
+    }
+    async function trendsResolveCutoff(picked){
+      // Prefer upcoming calendar match date; else today.
+      try {
+        await loadApiConfig();
+        if (API_BASE){
+          const seasonIds = (goalLoadedMeta && goalLoadedMeta.seasonIds) || [];
+          let seasonId = seasonIds.length ? seasonIds.slice().sort((a,b)=>Number(b)-Number(a))[0] : null;
+          const resolved = await fetchWithTimeout(`${API_BASE}/api/ideal-predictions/resolve-match`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              leagueId: String(picked.leagueId),
+              homeTeamId: Number(picked.homeId),
+              awayTeamId: Number(picked.awayId),
+              seasonId: seasonId != null ? Number(seasonId) : undefined,
+            }),
+            cache: 'no-store',
+          }, SB_FETCH_TIMEOUT_MS);
+          if (resolved.ok){
+            const data = await resolved.json();
+            return {
+              matchDate: String(data.matchDate || gmTodayIso()).slice(0, 10),
+              matchId: data.matchId != null ? Number(data.matchId) : null,
+              seasonLabel: data.season || null,
+            };
+          }
+        }
+      } catch (_e) {}
+      return { matchDate: gmTodayIso(), matchId: null, seasonLabel: null };
+    }
+    async function trendsRun(){
+      const btn = document.getElementById('goalTrends');
+      const picked = goalPredSelectedTeams();
+      if (!picked){
+        trendsSetStatus('Выберите лигу и две разные команды.', true);
+        return;
+      }
+      const seasonIds = (goalLoadedMeta && goalLoadedMeta.seasonIds) || [];
+      const seasonLabels = (goalLoadedMeta && goalLoadedMeta.seasonLabels) || [];
+      if (!seasonIds.length){
+        trendsSetStatus('Сначала загрузите сезоны/матчи на «Линии» (нужен seasonId текущего сезона).', true);
+        return;
+      }
+      let seasonLabel = seasonLabels.length ? seasonLabels.slice().sort().reverse()[0] : null;
+      let seasonId = null;
+      if (seasonLabels.length && seasonLabel){
+        const ix = seasonLabels.indexOf(seasonLabel);
+        seasonId = ix >= 0 && seasonIds[ix] != null ? seasonIds[ix] : seasonIds[seasonIds.length - 1];
+      } else {
+        seasonId = seasonIds.slice().sort((a,b)=>Number(b)-Number(a))[0];
+      }
+      const token = ++trendsRequestToken;
+      const ctxKey = trendsContextKey();
+      if (btn){ btn.disabled = true; btn.setAttribute('aria-busy', 'true'); }
+      trendsSetStatus('Считаем тенденции (Ridge + байесовская)…');
+      try {
+        await loadApiConfig();
+        if (!API_BASE) throw new Error('API не настроен (нужен scripts/serve_lan.py или history API)');
+        const cut = await trendsResolveCutoff(picked);
+        const homeSel = document.getElementById('goalPredHome');
+        const awaySel = document.getElementById('goalPredAway');
+        const homeName = homeSel?.selectedOptions?.[0]?.textContent || String(picked.homeId);
+        const awayName = awaySel?.selectedOptions?.[0]?.textContent || String(picked.awayId);
+        const res = await fetchWithTimeout(`${API_BASE}/api/trends/1x2`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            leagueId: String(picked.leagueId),
+            seasonId: Number(seasonId),
+            seasonLabel: cut.seasonLabel || seasonLabel,
+            homeTeamId: Number(picked.homeId),
+            awayTeamId: Number(picked.awayId),
+            homeTeam: homeName,
+            awayTeam: awayName,
+            matchDate: cut.matchDate,
+            matchId: cut.matchId,
+            derby: !!document.getElementById('goalDerby')?.checked,
+            neutral: !!document.getElementById('goalNeutral')?.checked,
+          }),
+          cache: 'no-store',
+        }, 120000);
+        let data = null;
+        try { data = await res.json(); } catch (_e) { data = null; }
+        if (token !== trendsRequestToken) return; // stale response
+        if (!res.ok){
+          const detail = data && data.detail;
+          const msg = (detail && typeof detail === 'object' && detail.message) ? detail.message
+            : (typeof detail === 'string' ? detail : (`HTTP ${res.status}`));
+          throw new Error(msg);
+        }
+        // Ignore if context changed during request
+        if (trendsContextKey() !== ctxKey){
+          trendsSetStatus('Контекст изменился во время расчёта — результат не показан. Запустите снова.', true);
+          return;
+        }
+        trendsLastResult = data;
+        trendsLastContextKey = ctxKey;
+        trendsSetStatus(`Готово за ${data.durationMs || '?'} мс`);
+        trendsRenderResult(data);
+      } catch (e){
+        if (token !== trendsRequestToken) return;
+        trendsSetStatus(e.message || String(e), true);
+      } finally {
+        if (btn){ btn.disabled = false; btn.removeAttribute('aria-busy'); }
+      }
+    }
+    bindClick('goalTrends', () => { trendsRun().catch(e => console.error(e)); });
+    ['goalPredLeague','goalPredHome','goalPredAway','goalDerby','goalNeutral'].forEach(id => {
+      document.getElementById(id)?.addEventListener('change', () => trendsMarkStaleIfNeeded());
+    });
+
     bindClick('goalPredict', async ()=>{
       if(!gmModelLegacy && !gmModelAuto){ alert('Сначала обучите модель.'); return; }
       const picked = goalPredSelectedTeams();
