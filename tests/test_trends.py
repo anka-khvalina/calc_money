@@ -147,6 +147,13 @@ def test_bayes_returns_intervals():
     )
     assert ev["outcomes"]
     assert "interval" in ev["outcomes"][0]
+    assert "intervalPred" in ev["outcomes"][0]
+    # predictive interval should be at least as wide as mean posterior CI
+    for o in ev["outcomes"]:
+        mean_w = o["interval"]["high"] - o["interval"]["low"]
+        pred_w = o["intervalPred"]["high"] - o["intervalPred"]["low"]
+        assert pred_w + 1e-9 >= mean_w
+    assert "diagnostics" in ev
 
 
 def test_api_trends_endpoint_mocked():

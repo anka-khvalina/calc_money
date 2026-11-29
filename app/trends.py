@@ -593,10 +593,24 @@ def _predict_mean(fit: FitBundle, zs: np.ndarray, zd: np.ndarray) -> Tuple[float
 
 
 def _bayes_samples(
-    fit: FitBundle, zs: np.ndarray, zd: np.ndarray, n_samples: int = 2000
+    fit: FitBundle,
+    zs: np.ndarray,
+    zd: np.ndarray,
+    n_samples: int = 2000,
+    *,
+    predictive: bool = False,
+    rng: Optional[np.random.Generator] = None,
 ) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Posterior samples of e1, ex, e2 for mean trend (no residual)."""
-    rng = np.random.default_rng(42)
+    """Posterior samples of e1, ex, e2.
+
+    predictive=False — апостериор **среднего** смещения μ (без остатка матча).
+    predictive=True  — прогнозный интервал: μ + ε, ε~N(0, σ²) по s и d отдельно.
+
+    В каждой выборке e1+eX+e2=0. s и d сейчас независимы (две раздельные
+    регрессии MVP); корреляция остатков Σ пока не оценивается.
+    """
+    if rng is None:
+        rng = np.random.default_rng(42)
     assert fit.cov_s is not None and fit.cov_d is not None
     # s: coef_s is full; d: intercept + coef
     cs = rng.multivariate_normal(fit.coef_s, fit.cov_s, size=n_samples)
@@ -604,6 +618,10 @@ def _bayes_samples(
     cd = rng.multivariate_normal(cd_full_mean, fit.cov_d, size=n_samples)
     s = cs @ zs
     d = cd[:, 0] + cd[:, 1:] @ zd
+    if predictive:
+        # остаточный разброс матча (не SE среднего)
+        s = s + rng.normal(0.0, max(fit.sigma_s, 1e-6), size=n_samples)
+        d = d + rng.normal(0.0, max(fit.sigma_d, 1e-6), size=n_samples)
     e1 = 0.5 * (s - d)
     ex = d
     e2 = 0.5 * (-s - d)
@@ -688,6 +706,16 @@ def season_team_played_counts(matches: Sequence[Mapping[str, Any]], team_id: int
     return n
 
 
+def _interval_dict(lo: float, hi: float) -> Dict[str, float]:
+    return {
+        "low": lo,
+        "high": hi,
+        "lowPp": round(lo * 100, 2),
+        "highPp": round(hi * 100, 2),
+        "widthPp": round((hi - lo) * 100, 2),
+    }
+
+
 def outcome_payload(
     *,
     outcome: str,
@@ -696,6 +724,7 @@ def outcome_payload(
     verdict: str,
     ridge: bool,
     interval: Optional[Tuple[float, float]] = None,
+    interval_pred: Optional[Tuple[float, float]] = None,
     probs: Optional[Tuple[float, float, float]] = None,
     sample: Mapping[str, int],
     notes: Optional[List[str]] = None,
@@ -710,7 +739,13 @@ def outcome_payload(
         "sample": dict(sample),
     }
     if interval is not None:
-        out["interval"] = {"low": interval[0], "high": interval[1], "lowPp": round(interval[0] * 100, 2), "highPp": round(interval[1] * 100, 2)}
+        # апостериор среднего смещения μ
+        out["interval"] = _interval_dict(interval[0], interval[1])
+        out["intervalKind"] = "mean"
+    if interval_pred is not None:
+        # прогнозный интервал μ+ε (для рекомендованных кэфов матча)
+        out["intervalPred"] = _interval_dict(interval_pred[0], interval_pred[1])
+        out["intervalPredKind"] = "predictive"
     if probs is not None:
         out["pAbove"] = probs[0]
         out["pBelow"] = probs[1]
@@ -778,8 +813,12 @@ def evaluate_match_context(
     }
 
     outcomes = []
+    notes_diag: List[str] = []
     if bayesian and fit.cov_s is not None and fit.cov_d is not None:
-        e1s, exs, e2s = _bayes_samples(fit, zs, zd)
+        rng = np.random.default_rng(42)
+        e1s, exs, e2s = _bayes_samples(fit, zs, zd, predictive=False, rng=rng)
+        e1p, exp, e2p = _bayes_samples(fit, zs, zd, predictive=True, rng=rng)
+        pred_by = {"HOME": e1p, "DRAW": exp, "AWAY": e2p}
         for key, samples, label in (
             ("HOME", e1s, f"Победа {home_name}"),
             ("DRAW", exs, "Ничья"),
@@ -787,6 +826,8 @@ def evaluate_match_context(
         ):
             mean = float(np.mean(samples))
             lo, hi = float(np.quantile(samples, 0.025)), float(np.quantile(samples, 0.975))
+            ps = pred_by[key]
+            plo, phi = float(np.quantile(ps, 0.025)), float(np.quantile(ps, 0.975))
             p_plus = float(np.mean(samples > eps))
             p_minus = float(np.mean(samples < -eps))
             p0 = float(np.mean(np.abs(samples) <= eps))
@@ -799,12 +840,19 @@ def evaluate_match_context(
                     verdict=verd,
                     ridge=False,
                     interval=(lo, hi),
+                    interval_pred=(plo, phi),
                     probs=(p_plus, p_minus, p0),
                     sample=sample_pair,
                     notes=notes or None,
                 )
             )
             outcomes[-1]["label"] = label
+        # диагностика для проверки узких интервалов
+        notes_diag = [
+            f"σ_s={fit.sigma_s:.4f}, σ_d={fit.sigma_d:.4f} (остатки s/d)",
+            "interval = апостериор среднего μ; intervalPred = μ+остаток (для кэфов)",
+            "e_X=d, e1=(s-d)/2, e2=(-s-d)/2 — узкий CI ничьей возможен, если неопределённость в s",
+        ]
     else:
         s_hat, d_hat = _predict_mean(fit, zs, zd)
         e1, ex, e2 = restore_e(s_hat, d_hat)
@@ -835,11 +883,17 @@ def evaluate_match_context(
     if unknown_derby:
         limitations.append(f"У {unknown_derby} матчей признак дерби неизвестен — в контрасте дерби не использовались как отдельные")
 
-    return {
+    out: Dict[str, Any] = {
         "outcomes": outcomes,
         "limitations": limitations,
         "context": {"derby": derby, "neutral": neutral, "text": context},
     }
+    if notes_diag:
+        out["diagnostics"] = notes_diag
+        if bayesian:
+            out["sigmaS"] = fit.sigma_s
+            out["sigmaD"] = fit.sigma_d
+    return out
 
 
 def match_detail_rows(ds: Dataset, team_id: Optional[int] = None) -> List[Dict[str, Any]]:

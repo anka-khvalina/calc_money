@@ -10559,16 +10559,21 @@ bash scripts/update_and_serve.sh --start</div>
       });
       return map;
     }
-    /** De-bias line probability toward market using ê = p_our − p_mkt → p* = p − ê. */
-    function trendsRecOddsRangeFromModel(p, outcome, useM, mg, model, { softEps = true } = {}){
+    /**
+     * De-bias line probability toward market: p_M = p_O − ê, K = 1/p_M.
+     * For Bayes prefer intervalPred (μ+остаток); fall back to mean interval.
+     */
+    function trendsRecOddsRangeFromModel(p, outcome, useM, mg, model, { softEps = true, preferPred = false } = {}){
       if (!(p > 0) || !isFinite(p) || !model || !model.ok) return null;
       const o = trendsOutcomeBiasMap(model)[outcome];
       if (!o || o.bias == null || !isFinite(Number(o.bias))) return null;
       const e = Number(o.bias);
       let eLo = e, eHi = e;
-      if (o.interval && o.interval.low != null && o.interval.high != null){
-        eLo = Number(o.interval.low);
-        eHi = Number(o.interval.high);
+      const band = (preferPred && o.intervalPred) ? o.intervalPred
+        : (o.interval || null);
+      if (band && band.low != null && band.high != null){
+        eLo = Number(band.low);
+        eHi = Number(band.high);
       } else if (softEps){
         const eps = (trendsLastResult && trendsLastResult.config && trendsLastResult.config.epsilon != null)
           ? Number(trendsLastResult.config.epsilon) : 0.02;
@@ -10581,18 +10586,19 @@ bash scripts/update_and_serve.sh --start</div>
         if (useM && mg > 0) return 1 / (q * (1 + mg));
         return 1 / q;
       };
+      // K_min = 1/(p−ê_max), K_max = 1/(p−ê_min)  (порядок границ кэфа обратный)
       let lo = toOdds(eHi);
       let hi = toOdds(eLo);
       if (lo > hi){ const t = lo; lo = hi; hi = t; }
-      return { lo, hi, mid: toOdds(e), e };
+      return { lo, hi, mid: toOdds(e), e, kind: (preferPred && o.intervalPred) ? 'predictive' : (o.interval ? 'mean' : 'eps') };
     }
     function trendsRecOddsBoth(p, outcome, useM, mg){
       if (!trendsLastResult || !trendsLastContextKey || trendsLastContextKey !== trendsContextKey()){
         return { ridge: null, bayes: null };
       }
       return {
-        ridge: trendsRecOddsRangeFromModel(p, outcome, useM, mg, trendsLastResult.ridge, { softEps: true }),
-        bayes: trendsRecOddsRangeFromModel(p, outcome, useM, mg, trendsLastResult.bayesian, { softEps: false }),
+        ridge: trendsRecOddsRangeFromModel(p, outcome, useM, mg, trendsLastResult.ridge, { softEps: true, preferPred: false }),
+        bayes: trendsRecOddsRangeFromModel(p, outcome, useM, mg, trendsLastResult.bayesian, { softEps: false, preferPred: true }),
       };
     }
     function trendsFmtRange(range){
@@ -10614,7 +10620,8 @@ bash scripts/update_and_serve.sh --start</div>
         let cls = 'trends-rec';
         if (both.bayes.mid > baseOdds * 1.005) cls += ' trends-bias-up';
         else if (both.bayes.mid < baseOdds * 0.995) cls += ' trends-bias-down';
-        parts.push(`<span class="${cls}" title="Байес: рекомендуемый диапазон кэфа (апостериорный интервал)"><span class="trends-rec-lbl">B</span>${trendsFmtRange(both.bayes)}</span>`);
+        const bKind = both.bayes.kind === 'predictive' ? 'прогнозный μ+ε' : 'апостериор среднего μ';
+        parts.push(`<span class="${cls}" title="Байес (${bKind}): p_M=p_O−ê, K=1/p_M"><span class="trends-rec-lbl">B</span>${trendsFmtRange(both.bayes)}</span>`);
       }
       if (!parts.length) return '';
       return ` <span class="trends-rec-wrap">${parts.join('')}</span>`;
@@ -13303,7 +13310,7 @@ bash scripts/update_and_serve.sh --start</div>
               <tr><td class="lbl">Вероятность</td><td class="prob">${(mk.p1*100).toFixed(1)}%</td><td class="prob">${(mk.px*100).toFixed(1)}%</td><td class="prob">${(mk.p2*100).toFixed(1)}%</td></tr>
             </tbody>
           </table>
-          ${hasRec ? '<div class="hint" style="margin-top:4px"><b>R</b> — диапазон Ridge (±ε), <b>B</b> — байесовский интервал. Сдвиг вероятности к рынку; расчёт линии не меняется.</div>' : ''}
+          ${hasRec ? '<div class="hint" style="margin-top:4px"><b>R</b> — Ridge ±ε к точечному ê; <b>B</b> — байес прогнозный (μ+остаток). Формула: p_M=p_O−ê, K=1/p_M. Линию не меняет.</div>' : ''}
         </div>`,
         kk1, kkx, kk2,
       };
