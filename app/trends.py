@@ -694,6 +694,17 @@ def team_pair_counts(ds: Dataset, team_id: int) -> Dict[str, int]:
     return {"pairs": played, "home": home, "away": away, "derby": derby_n}
 
 
+def _clean_team_name(name: str) -> str:
+    """«43 — Dortmund» → «Dortmund» (id из селекта не тащим в подпись выборки)."""
+    s = str(name or "").strip()
+    for sep in (" — ", " – ", " - ", "—", "–"):
+        if sep in s:
+            left, right = s.split(sep, 1)
+            if left.strip().isdigit() and right.strip():
+                return right.strip()
+    return s
+
+
 def _ru_matches(n: int) -> str:
     n = int(n)
     mod10, mod100 = n % 10, n % 100
@@ -768,14 +779,16 @@ def observed_mean_bias(
         draw_by_id[r.match_id] = r
     draw_rows = list(draw_by_id.values())
 
-    home_lab = f"{home_name} дома, {_ru_matches(len(home_rows))}"
-    away_lab = f"{away_name} в гостях, {_ru_matches(len(away_rows))}"
+    hn = _clean_team_name(home_name)
+    an = _clean_team_name(away_name)
+    home_lab = f"{hn} дома, {_ru_matches(len(home_rows))}"
+    away_lab = f"{an} в гостях, {_ru_matches(len(away_rows))}"
     if len(draw_rows) == len(home_rows) and not away_rows:
         draw_lab = home_lab
     elif len(draw_rows) == len(away_rows) and not home_rows:
         draw_lab = away_lab
     else:
-        draw_lab = f"{home_name} дома / {away_name} в гостях, {_ru_matches(len(draw_rows))}"
+        draw_lab = f"{hn} дома / {an} в гостях, {_ru_matches(len(draw_rows))}"
 
     # Лиговое среднее — отдельная подпись, не смешивать с командным в UI
     league_rows = [r for r in ds.rows if _row_matches_flags(r, derby=derby, neutral=neutral)]

@@ -538,6 +538,22 @@
     .trends-panel{
       padding:12px 14px; border:1px solid var(--line);
       border-radius:10px; background:#f8fafc;
+      min-width:0; overflow-x:auto;
+    }
+    .trends-panel .goal-predict-table{
+      width:100%; table-layout:fixed;
+    }
+    .trends-panel .goal-predict-table th,
+    .trends-panel .goal-predict-table td{
+      white-space:normal; vertical-align:top; overflow-wrap:anywhere;
+    }
+    .trends-panel .goal-predict-table th.lbl,
+    .trends-panel .goal-predict-table td.lbl{ width:22%; }
+    .trends-metric{ display:flex; flex-direction:column; align-items:center; gap:2px; }
+    .trends-metric-val{ font-weight:700; font-size:15px; line-height:1.2; }
+    .trends-obs-cap{
+      display:block; margin-top:2px; font-size:11px; font-weight:500;
+      line-height:1.25; color:#64748b; text-align:center;
     }
     .trends-panel h4{ margin:0 0 6px; font-size:16px; color:#10204a; }
     .trends-status{ margin:8px 0; font-size:13px; color:#334155; }
@@ -10314,28 +10330,29 @@ bash scripts/update_and_serve.sh --start</div>
       if (pp == null || !isFinite(pp) || Math.abs(pp) < 1e-9) return 'trends-bias-flat';
       return pp > 0 ? 'trends-bias-up' : 'trends-bias-down';
     }
+    function trendsCleanSampleLabel(label){
+      return String(label || '').replace(/(^|[\s/])\d+\s*[—\-–]\s*/g, '$1').replace(/\s{2,}/g, ' ').trim();
+    }
     function trendsBiasHtml(o, { withInterval = true } = {}){
       const pp = trendsBiasPp(o);
       if (pp == null) return '<span class="trends-bias-flat">—</span>';
       const sign = pp > 0 ? '+' : '';
-      let s = `${sign}${Number(pp).toFixed(2)} п.п.`;
-      if (withInterval && o && o.interval){
-        s += `<div class="small" style="font-weight:500;margin-top:2px">[${o.interval.lowPp} … ${o.interval.highPp}]</div>`;
+      let band = '';
+      if (withInterval && o && o.interval && o.interval.lowPp != null && o.interval.highPp != null){
+        band = `<span class="trends-obs-cap">[${o.interval.lowPp} … ${o.interval.highPp}]</span>`;
       }
-      return `<span class="${trendsBiasClass(pp)}">${s}</span>`;
+      return `<div class="trends-metric"><span class="trends-metric-val ${trendsBiasClass(pp)}">${sign}${Number(pp).toFixed(2)} п.п.</span>${band}</div>`;
     }
-    /** Наблюдаемое среднее: одно число + подпись выборки, без диапазона. */
+    /** Наблюдаемое среднее: одно число сверху, подпись выборки снизу, без диапазона. */
     function trendsObservedCell(cell){
+      const raw = cell && cell.label ? trendsCleanSampleLabel(cell.label) : '';
+      const lab = raw ? `<span class="trends-obs-cap">${escapeHtml(raw)}</span>` : '';
       if (!cell || cell.biasPp == null || !isFinite(Number(cell.biasPp))){
-        const lab = cell && cell.label ? `<div class="small" style="font-weight:500;margin-top:2px;color:#64748b">${escapeHtml(cell.label)}</div>` : '';
-        return `<span class="trends-bias-flat">—</span>${lab}`;
+        return `<div class="trends-metric"><span class="trends-metric-val trends-bias-flat">—</span>${lab}</div>`;
       }
       const pp = Number(cell.biasPp);
       const sign = pp > 0 ? '+' : '';
-      const lab = cell.label
-        ? `<div class="small" style="font-weight:500;margin-top:2px;color:#64748b">${escapeHtml(cell.label)}</div>`
-        : '';
-      return `<span class="${trendsBiasClass(pp)}">${sign}${pp.toFixed(2)} п.п.</span>${lab}`;
+      return `<div class="trends-metric"><span class="trends-metric-val ${trendsBiasClass(pp)}">${sign}${pp.toFixed(2)} п.п.</span>${lab}</div>`;
     }
     function trendsOutcomeMap(model){
       const map = { HOME: null, DRAW: null, AWAY: null };
