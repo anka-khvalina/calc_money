@@ -694,119 +694,6 @@ def team_pair_counts(ds: Dataset, team_id: int) -> Dict[str, int]:
     return {"pairs": played, "home": home, "away": away, "derby": derby_n}
 
 
-def _clean_team_name(name: str) -> str:
-    """«43 — Dortmund» → «Dortmund» (id из селекта не тащим в подпись выборки)."""
-    s = str(name or "").strip()
-    for sep in (" — ", " – ", " - ", "—", "–"):
-        if sep in s:
-            left, right = s.split(sep, 1)
-            if left.strip().isdigit() and right.strip():
-                return right.strip()
-    return s
-
-
-def _ru_matches(n: int) -> str:
-    n = int(n)
-    mod10, mod100 = n % 10, n % 100
-    if mod10 == 1 and mod100 != 11:
-        word = "матч"
-    elif 2 <= mod10 <= 4 and not (12 <= mod100 <= 14):
-        word = "матча"
-    else:
-        word = "матчей"
-    return f"{n} {word}"
-
-
-def _row_matches_flags(r: TrainRow, *, derby: bool, neutral: bool) -> bool:
-    """Подвыборка под контекст UI: дерби только если флаг включён; нейтраль — аналогично."""
-    if derby:
-        if r.derby != 1:
-            return False
-    if neutral:
-        if r.neutral != 1:
-            return False
-    else:
-        if r.neutral == 1:
-            return False
-    return True
-
-
-def observed_mean_bias(
-    ds: Dataset,
-    *,
-    home_id: int,
-    away_id: int,
-    home_name: str,
-    away_name: str,
-    derby: bool,
-    neutral: bool,
-) -> Dict[str, Any]:
-    """Прямое среднее ē = mean(p^O − p^M) без регуляризации.
-
-    Для победы хозяев текущего матча — e1 по их домашним матчам.
-    Для победы гостей — e2 по их гостевым матчам.
-    Ничья — e_X по домашней подвыборке хозяев (каждый матч один раз).
-    """
-
-    def _cell(vals: List[float], label: str) -> Dict[str, Any]:
-        n = len(vals)
-        if n == 0:
-            return {"bias": None, "biasPp": None, "n": 0, "label": label}
-        m = float(np.mean(vals))
-        return {
-            "bias": m,
-            "biasPp": round(m * 100, 2),
-            "n": n,
-            "label": label,
-        }
-
-    home_rows = [
-        r
-        for r in ds.rows
-        if r.home_team_id == home_id and _row_matches_flags(r, derby=derby, neutral=neutral)
-    ]
-    away_rows = [
-        r
-        for r in ds.rows
-        if r.away_team_id == away_id and _row_matches_flags(r, derby=derby, neutral=neutral)
-    ]
-
-    # Ничья: объединение ролевых матчей, каждый match_id один раз
-    draw_by_id: Dict[int, TrainRow] = {}
-    for r in home_rows:
-        draw_by_id[r.match_id] = r
-    for r in away_rows:
-        draw_by_id[r.match_id] = r
-    draw_rows = list(draw_by_id.values())
-
-    hn = _clean_team_name(home_name)
-    an = _clean_team_name(away_name)
-    home_lab = f"{hn} дома, {_ru_matches(len(home_rows))}"
-    away_lab = f"{an} в гостях, {_ru_matches(len(away_rows))}"
-    if len(draw_rows) == len(home_rows) and not away_rows:
-        draw_lab = home_lab
-    elif len(draw_rows) == len(away_rows) and not home_rows:
-        draw_lab = away_lab
-    else:
-        draw_lab = f"{hn} дома / {an} в гостях, {_ru_matches(len(draw_rows))}"
-
-    # Лиговое среднее — отдельная подпись, не смешивать с командным в UI
-    league_rows = [r for r in ds.rows if _row_matches_flags(r, derby=derby, neutral=neutral)]
-    league_lab = f"Лига, {_ru_matches(len(league_rows))}"
-
-    return {
-        "home": _cell([r.e[0] for r in home_rows], home_lab),
-        "draw": _cell([r.e[1] for r in draw_rows], draw_lab),
-        "away": _cell([r.e[2] for r in away_rows], away_lab),
-        "league": {
-            "home": _cell([r.e[0] for r in league_rows], league_lab),
-            "draw": _cell([r.e[1] for r in league_rows], league_lab),
-            "away": _cell([r.e[2] for r in league_rows], league_lab),
-        },
-        "note": "Прямое среднее (pO−pM) без регуляризации; на вкладках Ridge и Bayesian одинаково",
-    }
-
-
 def season_team_played_counts(matches: Sequence[Mapping[str, Any]], team_id: int, cutoff: str, exclude_id: Optional[int]) -> int:
     n = 0
     cut = _date_str(cutoff)
@@ -1234,21 +1121,6 @@ def compute_trends(req: Mapping[str, Any]) -> Dict[str, Any]:
                 "warnings": warnings,
             }
 
-    # Прямое среднее ē — одно и то же на обеих вкладках (без регуляризации)
-    observed = observed_mean_bias(
-        ds,
-        home_id=home_id,
-        away_id=away_id,
-        home_name=home_name,
-        away_name=away_name,
-        derby=derby,
-        neutral=neutral,
-    )
-    if isinstance(ridge_result, dict) and ridge_result.get("ok"):
-        ridge_result = {**ridge_result, "observedMean": observed}
-    if isinstance(bayes_result, dict) and bayes_result.get("ok"):
-        bayes_result = {**bayes_result, "observedMean": observed}
-
     duration_ms = int((time.time() - t0) * 1000)
     log.info(
         "trends done op=%s rows=%d excluded=%d ridge_ok=%s bayes_ok=%s ms=%d",
@@ -1282,7 +1154,6 @@ def compute_trends(req: Mapping[str, Any]) -> Dict[str, Any]:
             "awayPairs": away_pairs,
         },
         "excluded": ds.excluded[:200],
-        "observedMean": observed,
         "ridge": ridge_result,
         "bayesian": bayes_result,
         "matches": details,

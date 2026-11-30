@@ -10330,9 +10330,6 @@ bash scripts/update_and_serve.sh --start</div>
       if (pp == null || !isFinite(pp) || Math.abs(pp) < 1e-9) return 'trends-bias-flat';
       return pp > 0 ? 'trends-bias-up' : 'trends-bias-down';
     }
-    function trendsCleanSampleLabel(label){
-      return String(label || '').replace(/(^|[\s/])\d+\s*[—\-–]\s*/g, '$1').replace(/\s{2,}/g, ' ').trim();
-    }
     function trendsBiasHtml(o, { withInterval = true } = {}){
       const pp = trendsBiasPp(o);
       if (pp == null) return '<span class="trends-bias-flat">—</span>';
@@ -10342,17 +10339,6 @@ bash scripts/update_and_serve.sh --start</div>
         band = `<span class="trends-obs-cap">[${o.interval.lowPp} … ${o.interval.highPp}]</span>`;
       }
       return `<div class="trends-metric"><span class="trends-metric-val ${trendsBiasClass(pp)}">${sign}${Number(pp).toFixed(2)} п.п.</span>${band}</div>`;
-    }
-    /** Наблюдаемое среднее: одно число сверху, подпись выборки снизу, без диапазона. */
-    function trendsObservedCell(cell){
-      const raw = cell && cell.label ? trendsCleanSampleLabel(cell.label) : '';
-      const lab = raw ? `<span class="trends-obs-cap">${escapeHtml(raw)}</span>` : '';
-      if (!cell || cell.biasPp == null || !isFinite(Number(cell.biasPp))){
-        return `<div class="trends-metric"><span class="trends-metric-val trends-bias-flat">—</span>${lab}</div>`;
-      }
-      const pp = Number(cell.biasPp);
-      const sign = pp > 0 ? '+' : '';
-      return `<div class="trends-metric"><span class="trends-metric-val ${trendsBiasClass(pp)}">${sign}${pp.toFixed(2)} п.п.</span>${lab}</div>`;
     }
     function trendsOutcomeMap(model){
       const map = { HOME: null, DRAW: null, AWAY: null };
@@ -10375,7 +10361,6 @@ bash scripts/update_and_serve.sh --start</div>
       const sample = (by.HOME && by.HOME.sample) || {};
       const lim = (model.limitations || []).map(x => `<li>${escapeHtml(x)}</li>`).join('');
       const warn = (model.warnings || []).map(x => `<li>${escapeHtml(x)}</li>`).join('');
-      const obs = (model && model.observedMean) || (data && data.observedMean) || null;
       const shortVerdict = (o) => {
         if (!o) return '—';
         const v = o.verdict || '';
@@ -10400,12 +10385,6 @@ bash scripts/update_and_serve.sh --start</div>
             </tr></thead>
             <tbody>
               <tr>
-                <td class="lbl">Наблюдаемое среднее</td>
-                <td class="odds">${obs ? trendsObservedCell(obs.home) : '—'}</td>
-                <td class="odds">${obs ? trendsObservedCell(obs.draw) : '—'}</td>
-                <td class="odds">${obs ? trendsObservedCell(obs.away) : '—'}</td>
-              </tr>
-              <tr>
                 <td class="lbl">Оценка выбранной модели</td>
                 <td class="odds">${trendsBiasHtml(by.HOME)}</td>
                 <td class="odds">${trendsBiasHtml(by.DRAW)}</td>
@@ -10422,7 +10401,6 @@ bash scripts/update_and_serve.sh --start</div>
           <div class="small" style="margin-top:6px;color:#64748b">
             <span class="trends-bias-up">зелёный</span> — шансы выше рынка (завышаем) ·
             <span class="trends-bias-down">красный</span> — ниже рынка (занижаем)
-            · наблюдаемое среднее — прямое ē по выборке (без сглаживания), одинаково на Ridge и Bayesian
           </div>
         </div>`
         + (lim ? `<ul class="hint">${lim}</ul>` : '')
