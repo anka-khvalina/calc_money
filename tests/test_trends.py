@@ -1,6 +1,7 @@
 """Unit tests for trends 1X2 analytics (no live Supabase)."""
 from __future__ import annotations
 
+import math
 import sys
 from pathlib import Path
 from unittest.mock import patch
@@ -154,6 +155,111 @@ def test_bayes_returns_intervals():
         pred_w = o["intervalPred"]["high"] - o["intervalPred"]["low"]
         assert pred_w + 1e-9 >= mean_w
     assert "diagnostics" in ev
+    assert fit.cov_s is not None and fit.cov_d is not None
+    assert np.all(np.isfinite(fit.cov_s)) and np.all(np.isfinite(fit.cov_d))
+    assert fit.sigma_s >= 0 and fit.sigma_d >= 0
+    assert math.isfinite(fit.sigma_s) and math.isfinite(fit.sigma_d)
+
+
+def test_observed_mean_bias_raw_and_venue():
+    ds = _synth_dataset()
+    obs = tr.observed_mean_bias(
+        ds,
+        home_id=1,
+        away_id=3,
+        home_name="T1",
+        away_name="T3",
+        derby=False,
+        neutral=False,
+    )
+    # synth: e1=+0.04 home, e2=-0.04 away, eX=0
+    assert obs["home"]["n"] >= 1
+    assert abs(obs["home"]["bias"] - 0.04) < 1e-9
+    assert abs(obs["home"]["biasPp"] - 4.0) < 1e-9
+    assert "T1 дома" in obs["home"]["label"]
+    assert obs["away"]["n"] >= 1
+    assert abs(obs["away"]["bias"] - (-0.04)) < 1e-9
+    assert abs(obs["draw"]["bias"] or 0.0) < 1e-9
+    # league separate, not mixed into team cells
+    assert "Лига" in obs["league"]["home"]["label"]
+    assert "Лига" not in obs["home"]["label"]
+    # draw matches unique
+    home_ids = {r.match_id for r in ds.rows if r.home_team_id == 1 and r.neutral != 1}
+    away_ids = {r.match_id for r in ds.rows if r.away_team_id == 3 and r.neutral != 1}
+    assert obs["draw"]["n"] == len(home_ids | away_ids)
+
+
+def test_observed_mean_same_on_both_tabs_via_api():
+    matches = []
+    ideals = {}
+    mid = 100
+    for i in range(6):
+        h = 1 + (i % 3)
+        a = 1 + ((i + 1) % 3)
+        if h == a:
+            a = 1 + ((a) % 3)
+        m = {
+            "match_id": mid,
+            "match_date": f"2026-09-{i+1:02d}",
+            "league_id": LEAGUE,
+            "league_name": "LaLiga",
+            "season_id": 22,
+            "season_label": "2026-27",
+            "home_team_id": h,
+            "away_team_id": a if a != h else (h % 3) + 1,
+            "home_team": f"H{h}",
+            "away_team": f"A{a}",
+            "home_odds": 2.1,
+            "draw_odds": 3.4,
+            "away_odds": 3.5,
+            "is_neutral": False,
+            "derby_weight": 0,
+        }
+        matches.append(m)
+        ideals[mid] = {
+            "match_id": mid,
+            "prediction_data": {
+                "markets": [
+                    {
+                        "market": "1X2",
+                        "outcomes": [
+                            {"outcome": "HOME", "odds": 1.9, "probability": 0.48},
+                            {"outcome": "DRAW", "odds": 3.5, "probability": 0.28},
+                            {"outcome": "AWAY", "odds": 4.0, "probability": 0.24},
+                        ],
+                    }
+                ]
+            },
+        }
+        mid += 1
+
+    with patch.object(tr, "fetch_season_matches", return_value=list(matches)), patch.object(
+        tr, "fetch_ideals_by_match_ids", side_effect=lambda ids: {i: ideals[i] for i in ids if i in ideals}
+    ):
+        client = TestClient(history_api.app)
+        r = client.post(
+            "/api/trends/1x2",
+            json={
+                "leagueId": LEAGUE,
+                "seasonId": 22,
+                "seasonLabel": "2026-27",
+                "homeTeamId": 1,
+                "awayTeamId": 2,
+                "homeTeam": "H1",
+                "awayTeam": "A2",
+                "matchDate": "2026-10-01",
+                "derby": False,
+                "neutral": False,
+            },
+        )
+        assert r.status_code == 200, r.text
+        data = r.json()
+        assert "observedMean" in data
+        om = data["observedMean"]
+        assert om["home"]["biasPp"] is not None or om["home"]["n"] == 0
+        if data["ridge"].get("ok") and data["bayesian"].get("ok"):
+            assert data["ridge"]["observedMean"] == data["bayesian"]["observedMean"]
+            assert data["ridge"]["observedMean"] == om
 
 
 def test_api_trends_endpoint_mocked():

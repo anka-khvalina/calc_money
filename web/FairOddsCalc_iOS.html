@@ -10324,6 +10324,19 @@ bash scripts/update_and_serve.sh --start</div>
       }
       return `<span class="${trendsBiasClass(pp)}">${s}</span>`;
     }
+    /** Наблюдаемое среднее: одно число + подпись выборки, без диапазона. */
+    function trendsObservedCell(cell){
+      if (!cell || cell.biasPp == null || !isFinite(Number(cell.biasPp))){
+        const lab = cell && cell.label ? `<div class="small" style="font-weight:500;margin-top:2px;color:#64748b">${escapeHtml(cell.label)}</div>` : '';
+        return `<span class="trends-bias-flat">—</span>${lab}`;
+      }
+      const pp = Number(cell.biasPp);
+      const sign = pp > 0 ? '+' : '';
+      const lab = cell.label
+        ? `<div class="small" style="font-weight:500;margin-top:2px;color:#64748b">${escapeHtml(cell.label)}</div>`
+        : '';
+      return `<span class="${trendsBiasClass(pp)}">${sign}${pp.toFixed(2)} п.п.</span>${lab}`;
+    }
     function trendsOutcomeMap(model){
       const map = { HOME: null, DRAW: null, AWAY: null };
       (model.outcomes || []).forEach(o => {
@@ -10345,6 +10358,7 @@ bash scripts/update_and_serve.sh --start</div>
       const sample = (by.HOME && by.HOME.sample) || {};
       const lim = (model.limitations || []).map(x => `<li>${escapeHtml(x)}</li>`).join('');
       const warn = (model.warnings || []).map(x => `<li>${escapeHtml(x)}</li>`).join('');
+      const obs = (model && model.observedMean) || (data && data.observedMean) || null;
       const shortVerdict = (o) => {
         if (!o) return '—';
         const v = o.verdict || '';
@@ -10362,14 +10376,20 @@ bash scripts/update_and_serve.sh --start</div>
         + `</div>
           <table class="goal-predict-table goal-predict-table--1x2">
             <thead><tr>
-              <th class="lbl"></th>
+              <th class="lbl">Показатель</th>
               <th>П1 (${escapeHtml(home)})</th>
               <th>X</th>
               <th>П2 (${escapeHtml(away)})</th>
             </tr></thead>
             <tbody>
               <tr>
-                <td class="lbl">Смещение</td>
+                <td class="lbl">Наблюдаемое среднее</td>
+                <td class="odds">${obs ? trendsObservedCell(obs.home) : '—'}</td>
+                <td class="odds">${obs ? trendsObservedCell(obs.draw) : '—'}</td>
+                <td class="odds">${obs ? trendsObservedCell(obs.away) : '—'}</td>
+              </tr>
+              <tr>
+                <td class="lbl">Оценка выбранной модели</td>
                 <td class="odds">${trendsBiasHtml(by.HOME)}</td>
                 <td class="odds">${trendsBiasHtml(by.DRAW)}</td>
                 <td class="odds">${trendsBiasHtml(by.AWAY)}</td>
@@ -10385,6 +10405,7 @@ bash scripts/update_and_serve.sh --start</div>
           <div class="small" style="margin-top:6px;color:#64748b">
             <span class="trends-bias-up">зелёный</span> — шансы выше рынка (завышаем) ·
             <span class="trends-bias-down">красный</span> — ниже рынка (занижаем)
+            · наблюдаемое среднее — прямое ē по выборке (без сглаживания), одинаково на Ridge и Bayesian
           </div>
         </div>`
         + (lim ? `<ul class="hint">${lim}</ul>` : '')
