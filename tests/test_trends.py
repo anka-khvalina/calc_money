@@ -130,6 +130,31 @@ def test_ridge_recovers_home_bias_sign():
     assert abs(ex) < 0.05
 
 
+def test_ridge_shows_eps_band():
+    ds = _synth_dataset()
+    fit = tr.fit_ridge(ds)
+    eps = 0.02
+    ev = tr.evaluate_match_context(
+        fit,
+        ds,
+        home_id=1,
+        away_id=3,
+        home_name="T1",
+        away_name="T3",
+        derby=False,
+        neutral=False,
+        eps=eps,
+        q=0.95,
+        bayesian=False,
+    )
+    assert ev["outcomes"]
+    for o in ev["outcomes"]:
+        assert o["intervalKind"] == "eps"
+        assert abs((o["interval"]["high"] - o["interval"]["low"]) - 2 * eps) < 1e-9
+        assert abs(o["interval"]["low"] - (o["bias"] - eps)) < 1e-9
+        assert abs(o["interval"]["high"] - (o["bias"] + eps)) < 1e-9
+
+
 def test_bayes_returns_intervals():
     ds = _synth_dataset()
     fit = tr.fit_bayes_gaussian(ds)

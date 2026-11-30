@@ -1001,11 +1001,13 @@ def evaluate_match_context(
                     e=e,
                     verdict=verd,
                     ridge=True,
+                    interval=(e - eps, e + eps),
                     sample=sample_pair,
                     notes=notes or None,
                 )
             )
             outcomes[-1]["label"] = label
+            outcomes[-1]["intervalKind"] = "eps"
 
     # derby sufficiency
     limitations = []
