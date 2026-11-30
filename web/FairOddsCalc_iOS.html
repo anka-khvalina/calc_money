@@ -578,16 +578,8 @@
     }
     .trends-rec.trends-bias-up{ color:#15803d; }
     .trends-rec.trends-bias-down{ color:#b91c1c; }
-    .trends-rec-wrap{ display:inline-flex; flex-direction:column; align-items:flex-start; gap:1px; margin-left:4px; vertical-align:middle; }
-    .goal-predict-out .goal-predict-table--1x2 td.odds{ white-space:normal; vertical-align:top; }
-    .trends-shift{
-      display:flex; flex-direction:column; align-items:flex-start; gap:1px;
-      font-size:12px; font-weight:600; line-height:1.3; text-align:left;
-    }
-    .trends-shift-target{ font-size:15px; font-weight:700; font-variant-numeric:tabular-nums; }
-    .trends-shift-act{ font-size:12px; font-weight:600; }
-    .trends-shift-range{ font-size:11px; font-weight:500; color:#64748b; }
-    .trends-rec-lbl{ font-size:9px; font-weight:600; color:#94a3b8; margin-right:2px; }
+    .trends-rec-wrap{ display:inline; margin-left:4px; font-size:12px; font-weight:600; white-space:nowrap; }
+    .trends-rec-lbl{ font-size:11px; font-weight:700; margin-right:2px; }
     .trends-verdict{ font-size:12px; color:#475569; line-height:1.3; max-width:140px; white-space:normal; }
     .trends-stale{ margin:8px 0; padding:8px 10px; border-radius:8px; border:1px solid #fde68a; background:#fffbeb; color:#92400e; font-size:13px; }
     .trends-matches{ margin-top:10px; font-size:12px; }
@@ -10640,61 +10632,28 @@ bash scripts/update_and_serve.sh --start</div>
         bayes: trendsRecOddsRangeFromModel(p, outcome, useM, mg, trendsLastResult.bayesian, { softEps: false, preferPred: true }),
       };
     }
-    function trendsFmtRange(range){
-      if (!range) return null;
-      const a = range.lo.toFixed(2);
-      const b = range.hi.toFixed(2);
-      return (Math.abs(range.lo - range.hi) < 0.005) ? `(${a})` : `(${a}–${b})`;
+    function trendsPointDirClass(baseOdds, mid){
+      if (!(baseOdds > 1) || !(mid > 1)) return '';
+      if (mid > baseOdds * 1.005) return 'trends-bias-up';
+      if (mid < baseOdds * 0.995) return 'trends-bias-down';
+      return '';
     }
-    function trendsRidgeShift(baseOdds, ridge){
-      if (!(baseOdds > 1) || !ridge || !(ridge.mid > 1)) return null;
-      const cur = Number(baseOdds);
-      const tgt = Number(ridge.mid);
-      const delta = tgt - cur;
-      let cls = 'trends-bias-flat';
-      let mark = '⚪';
-      let act = 'без сдвига';
-      if (tgt > cur * 1.005){
-        cls = 'trends-bias-up';
-        mark = '🟢';
-        act = `поднять на ${Math.abs(delta).toFixed(2)}`;
-      } else if (tgt < cur * 0.995){
-        cls = 'trends-bias-down';
-        mark = '🔴';
-        act = `опустить на ${Math.abs(delta).toFixed(2)}`;
+    /** Точка модели: K=1/(p−ê), та же маржа, что у базового кэфа. Не края диапазона. */
+    function trendsPointBit(label, range, baseOdds, title){
+      if (range && range.mid > 1 && isFinite(range.mid)){
+        const cls = trendsPointDirClass(baseOdds, range.mid);
+        return `<span class="trends-rec ${cls}" title="${title}"><span class="trends-rec-lbl">${label}</span>${range.mid.toFixed(2)}</span>`;
       }
-      const band = trendsFmtRange(ridge);
-      const rangeTxt = band ? band.replace(/[()]/g, '') : 'н/д';
-      return { cls, mark, act, cur: cur.toFixed(2), tgt: tgt.toFixed(2), rangeTxt };
+      return `<span class="trends-rec" title="${title}"><span class="trends-rec-lbl">${label}</span>н/д</span>`;
     }
-    /** Ячейка кэфа: текущий → точечный Ridge, сдвиг, диапазон R. B остаётся второй строкой. */
+    /** 2.08 (R 2.15 · B 2.20) — базовый кэф и точечные рекомендации. */
     function trendsLineOddsHtml(baseOdds, both){
       const base = (baseOdds > 1) ? Number(baseOdds).toFixed(2) : '—';
-      const shift = both && trendsRidgeShift(baseOdds, both.ridge);
-      const bLine = (() => {
-        if (!both) return '';
-        if (both.bayes){
-          const bKind = both.bayes.kind === 'predictive' ? 'прогнозный μ+ε' : 'апостериор среднего μ';
-          const band = trendsFmtRange(both.bayes);
-          const txt = band ? band.replace(/[()]/g, '') : 'н/д';
-          return `<span class="trends-shift-range" title="Байес (${bKind}): p_M=p_O−ê, K=1/p_M">B ${txt}</span>`;
-        }
-        if (trendsLastResult && trendsLastResult.bayesian && trendsLastResult.bayesian.ok){
-          return `<span class="trends-shift-range" title="Байес: нет intervalPred или p вне (0,1]">B н/д</span>`;
-        }
-        return '';
-      })();
-      if (!shift){
-        const rNd = (trendsLastResult && trendsLastResult.ridge && trendsLastResult.ridge.ok)
-          ? `<span class="trends-shift-range" title="Ridge: вероятность вне (0,1]">R н/д</span>` : '';
-        return `<div class="trends-shift"><span class="trends-shift-target">${base}</span>${rNd}${bLine}</div>`;
-      }
-      return `<div class="trends-shift ${shift.cls}" title="Ridge: точка K=1/(p−ê), диапазон ê±ε. Маржа та же, что у кэфа слева.">
-        <span class="trends-shift-target">${shift.mark} ${shift.cur} → ${shift.tgt}</span>
-        <span class="trends-shift-act">${shift.act}</span>
-        <span class="trends-shift-range">диапазон R ${shift.rangeTxt}</span>
-        ${bLine}
-      </div>`;
+      const have = trendsLastResult && (trendsLastResult.ridge || trendsLastResult.bayesian);
+      if (!have) return base;
+      const r = trendsPointBit('R', both && both.ridge, baseOdds, 'Ridge: точка K=1/(p−ê), та же маржа. Зелёный — поднять кэф, красный — опустить.');
+      const b = trendsPointBit('B', both && both.bayes, baseOdds, 'Байес: точка по ê (не края intervalPred), та же маржа.');
+      return `${base} <span class="trends-rec-wrap">(${r} · ${b})</span>`;
     }
     function trendsPatchLineOddsRanges(){
       if (!lastLine1x2Snap) return;
@@ -13380,7 +13339,7 @@ bash scripts/update_and_serve.sh --start</div>
               <tr><td class="lbl">Вероятность</td><td class="prob">${(mk.p1*100).toFixed(1)}%</td><td class="prob">${(mk.px*100).toFixed(1)}%</td><td class="prob">${(mk.p2*100).toFixed(1)}%</td></tr>
             </tbody>
           </table>
-          ${hasRec ? '<div class="hint" style="margin-top:4px">🟢 поднять кэф · 🔴 опустить. Стрелка — точечный Ridge, «диапазон R» — ±ε вокруг него. <b>B</b> — байес (μ+остаток). Маржа как у основного кэфа. Линию не меняет.</div>' : ''}
+          ${hasRec ? '<div class="hint" style="margin-top:4px">В скобках — точечный кэф R и B (куда двигать). Зелёный — поднять, красный — опустить. Маржа как у числа слева. Линию не меняет.</div>' : ''}
         </div>`,
         kk1, kkx, kk2,
       };
