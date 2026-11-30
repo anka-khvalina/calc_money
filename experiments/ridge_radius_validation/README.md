@@ -1,6 +1,11 @@
 # Ridge radius validation
 
-Offline holdout check of Ridge odds-bracket radius (`EPS_DEFAULT = ±2 pp`) vs data-driven radii fitted on visible residuals (80% hit target).
+Offline holdout check of Ridge odds-bracket radius (`EPS_DEFAULT = ±2 pp`) vs:
+- UI candidate **X ±2 / П1±5.5 / П2±5.5**
+- data-driven league×outcome (+ p-level) at 80% visible residual quantile
+- team-aware (falls back to the **same** L×O chain including p-level)
+
+Chronological 3-way split: **fit → compare holdout → fresh holdout**. No product/UI defaults are changed.
 
 ## Run
 
@@ -16,7 +21,7 @@ Read-only Supabase access via `config/supabase.json` / env. Does not write to `v
 
 | File | Content |
 |------|---------|
-| `fixed_sample.json` | Per-league match list frozen **before** scoring (visible / holdout ids) |
-| `metrics.json` | Radius tables + holdout hit rates / mean widths |
+| `fixed_sample.json` | Per-league match list frozen **before** scoring (fit / compare / fresh ids) |
+| `metrics.json` | Radius tables + compare/fresh hit rates, pairwise UI vs L×O, team parity check |
 
-Product report (recommendation): Project store `docs/ridge-radius-validation.md`.
+Product report: Project store `docs/ridge-radius-validation.md`.

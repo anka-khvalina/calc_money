@@ -14,7 +14,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import sys
 from collections import defaultdict
 from dataclasses import dataclass
@@ -36,6 +35,8 @@ OUTCOME_RU = {"HOME": "П1", "DRAW": "X", "AWAY": "П2"}
 
 HIT_TARGET = 0.80
 FIXED_EPS = tr.EPS_DEFAULT  # 0.02 = ±2 pp
+# Concrete UI candidate (not a product default change — experiment only)
+UI_CANDIDATE_EPS = {"DRAW": 0.02, "HOME": 0.055, "AWAY": 0.055}  # X ±2; П1/П2 ±5.5
 MAX_SAMPLE = 30
 MIN_TEAM_VISIBLE_MATCHES = 4  # team-aware radius; else league/global
 MIN_BUCKET_N = 5  # min residuals to trust a data-driven radius bucket
@@ -233,20 +234,45 @@ def select_sample(eligible: Sequence[EligibleMatch], max_n: int = MAX_SAMPLE) ->
     return picked[:max_n]
 
 
-def split_visible_holdout(sample: Sequence[EligibleMatch]) -> Tuple[List[EligibleMatch], List[EligibleMatch]]:
-    """Earlier = visible (radius fit), later = holdout. Aim ~20/10 when n≈30."""
+def split_fit_compare_fresh(
+    sample: Sequence[EligibleMatch],
+) -> Tuple[List[EligibleMatch], List[EligibleMatch], List[EligibleMatch]]:
+    """Chronological 3-way: fit (radius) → compare holdout → fresh holdout.
+
+    Fresh matches are never used in radius fitting. Compare and fresh are both
+    excluded from Ridge history (as if not yet played). When n≥30 prefer 20/5/5;
+    otherwise ≈50% / 25% / 25% with at least one match in each eval split when n≥3.
+    """
     n = len(sample)
-    if n < 3:
-        return list(sample), []
-    # target holdout ≈ 1/3, at least 1, at most 10; visible the rest (cap visible intent 20 when large)
-    hold_n = min(10, max(1, n // 3))
-    vis_n = n - hold_n
-    # if we have plenty, prefer classic 20/10
+    if n == 0:
+        return [], [], []
+    if n == 1:
+        return list(sample), [], []
+    if n == 2:
+        return [sample[0]], [sample[1]], []
     if n >= 30:
-        vis_n, hold_n = 20, 10
-    visible = list(sample[:vis_n])
-    holdout = list(sample[vis_n:])
-    return visible, holdout
+        fit_n, compare_n, fresh_n = 20, 5, 5
+    else:
+        fresh_n = max(1, n // 4)
+        compare_n = max(1, n // 4)
+        fit_n = n - compare_n - fresh_n
+        if fit_n < max(2, n // 2 - 2):
+            # keep a usable fit block
+            fit_n = max(2, n - compare_n - fresh_n)
+    # repair rounding
+    while fit_n + compare_n + fresh_n > n:
+        if fresh_n >= compare_n and fresh_n > 1:
+            fresh_n -= 1
+        elif compare_n > 1:
+            compare_n -= 1
+        else:
+            fit_n -= 1
+    while fit_n + compare_n + fresh_n < n:
+        fit_n += 1
+    fit = list(sample[:fit_n])
+    compare = list(sample[fit_n : fit_n + compare_n])
+    fresh = list(sample[fit_n + compare_n :])
+    return fit, compare, fresh
 
 
 def _rows_to_dataset(
@@ -458,6 +484,25 @@ def fit_radius_tables(visible_obs: Sequence[ResidualObs]) -> Dict[str, Any]:
     }
 
 
+def resolve_league_outcome_eps(o: ResidualObs, tables: Mapping[str, Any]) -> Tuple[float, str]:
+    """Shared L×O (+ p-level) chain — used by data_league_outcome and team-aware fallback."""
+    key_pl = f"{o.league_id}|{o.outcome}|{o.p_level}"
+    pl_map = tables.get("leagueOutcomePLevel") or {}
+    if key_pl in pl_map and pl_map[key_pl] is not None:
+        return float(pl_map[key_pl]), f"league+outcome+p_level:{o.p_level}"
+    key = f"{o.league_id}|{o.outcome}"
+    lo = tables.get("leagueOutcome") or {}
+    if key in lo and lo[key] is not None:
+        return float(lo[key]), "league+outcome"
+    lg = tables.get("league") or {}
+    if o.league_id in lg and lg[o.league_id] is not None:
+        return float(lg[o.league_id]), "league"
+    g = tables.get("global")
+    if g is not None:
+        return float(g), "global"
+    return FIXED_EPS, "fallback_fixed"
+
+
 def resolve_eps(
     o: ResidualObs,
     *,
@@ -468,52 +513,68 @@ def resolve_eps(
     if variant == "fixed_2pp":
         return FIXED_EPS, "fixed_±2pp"
 
-    # data-driven league/outcome (+ optional p-level)
-    if variant == "data_league_outcome":
-        key_pl = f"{o.league_id}|{o.outcome}|{o.p_level}"
-        pl_map = tables.get("leagueOutcomePLevel") or {}
-        if key_pl in pl_map and pl_map[key_pl] is not None:
-            return float(pl_map[key_pl]), f"league+outcome+p_level:{o.p_level}"
-        key = f"{o.league_id}|{o.outcome}"
-        lo = tables.get("leagueOutcome") or {}
-        if key in lo and lo[key] is not None:
-            return float(lo[key]), "league+outcome"
-        lg = tables.get("league") or {}
-        if o.league_id in lg and lg[o.league_id] is not None:
-            return float(lg[o.league_id]), "league"
-        g = tables.get("global")
-        if g is not None:
-            return float(g), "global"
-        return FIXED_EPS, "fallback_fixed"
+    if variant == "fixed_outcome_ui":
+        # X ±2 pp; П1/П2 ±5.5 pp (UI candidate experiment)
+        eps = float(UI_CANDIDATE_EPS[o.outcome])
+        return eps, f"ui_candidate:{OUTCOME_RU[o.outcome]}±{eps*100:.1f}pp"
 
-    # team-aware with fallbacks
+    if variant == "data_league_outcome":
+        return resolve_league_outcome_eps(o, tables)
+
+    # team-aware: team radius if available, else identical L×O (+ p-level) chain
     if variant == "data_team_aware":
         team_map = tables.get("teamOutcome") or {}
-        team_n = tables.get("teamVisibleMatches") or {}
-        # use max of home/away team radii if both available (conservative = wider)
         candidates = []
         for tid in (o.home_team_id, o.away_team_id):
             k = f"{o.league_id}|{tid}|{o.outcome}"
             if k in team_map and team_map[k] is not None:
                 candidates.append((float(team_map[k]), f"team:{tid}"))
         if candidates:
-            # wider of the two (safer for hit-rate target)
             eps, tag = max(candidates, key=lambda x: x[0])
             return eps, tag
-        # fall back to league/outcome then global
-        key = f"{o.league_id}|{o.outcome}"
-        lo = tables.get("leagueOutcome") or {}
-        if key in lo and lo[key] is not None:
-            return float(lo[key]), "fallback_league+outcome"
-        lg = tables.get("league") or {}
-        if o.league_id in lg and lg[o.league_id] is not None:
-            return float(lg[o.league_id]), "fallback_league"
-        g = tables.get("global")
-        if g is not None:
-            return float(g), "fallback_global"
-        return FIXED_EPS, "fallback_fixed"
+        eps, tag = resolve_league_outcome_eps(o, tables)
+        return eps, f"fallback_{tag}"
 
     raise ValueError(f"unknown variant {variant}")
+
+
+def pairwise_compare(
+    details_a: Sequence[Mapping[str, Any]],
+    details_b: Sequence[Mapping[str, Any]],
+    *,
+    name_a: str,
+    name_b: str,
+) -> Dict[str, Any]:
+    """Same-match comparison of two variants (aligned by matchId+outcome)."""
+    key = lambda d: (d["matchId"], d["outcome"])
+    map_a = {key(d): d for d in details_a}
+    map_b = {key(d): d for d in details_b}
+    common = sorted(set(map_a) & set(map_b))
+    both_hit = a_only = b_only = neither = 0
+    width_delta = []
+    for k in common:
+        da, db = map_a[k], map_b[k]
+        ha, hb = bool(da["hit"]), bool(db["hit"])
+        if ha and hb:
+            both_hit += 1
+        elif ha and not hb:
+            a_only += 1
+        elif hb and not ha:
+            b_only += 1
+        else:
+            neither += 1
+        width_delta.append(float(da["widthPp"]) - float(db["widthPp"]))
+    n = len(common)
+    return {
+        "nCommon": n,
+        "bothHit": both_hit,
+        f"only_{name_a}": a_only,
+        f"only_{name_b}": b_only,
+        "neither": neither,
+        f"hitRate_{name_a}": None if n == 0 else (both_hit + a_only) / n,
+        f"hitRate_{name_b}": None if n == 0 else (both_hit + b_only) / n,
+        "meanWidthDeltaPp_a_minus_b": None if not width_delta else float(np.mean(width_delta)),
+    }
 
 
 def _summ(xs: Sequence[float]) -> Dict[str, Any]:
@@ -644,6 +705,10 @@ def visible_diagnostics(visible_obs: Sequence[ResidualObs]) -> Dict[str, Any]:
     return out
 
 
+def _summarize_results(results: Dict[str, Dict[str, Any]]) -> Dict[str, Any]:
+    return {k: {kk: vv for kk, vv in res.items() if kk != "details"} for k, res in results.items()}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument(
@@ -658,22 +723,35 @@ def main() -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     print("Ridge radius validation (read-only DB)", flush=True)
-    print(f"fixed ε={FIXED_EPS} (±{FIXED_EPS*100:.0f} pp), hit target={HIT_TARGET:.0%}", flush=True)
+    print(
+        f"fixed ε={FIXED_EPS} (±{FIXED_EPS*100:.0f} pp); "
+        f"UI candidate X±{UI_CANDIDATE_EPS['DRAW']*100:.0f} / "
+        f"П1±{UI_CANDIDATE_EPS['HOME']*100:.1f} / П2±{UI_CANDIDATE_EPS['AWAY']*100:.1f}; "
+        f"hit target={HIT_TARGET:.0%}",
+        flush=True,
+    )
 
     sample_doc: Dict[str, Any] = {
         "createdAt": _utc_now(),
         "rules": {
             "maxPerLeague": args.max_sample,
             "preferMix": {"favoriteMaxP": FAV_THRESH, "closeGap": CLOSE_THRESH},
-            "split": "earlier≈2/3 visible (radius fit), later≈1/3 holdout (eval); classic 20/10 when n≥30",
+            "split": (
+                "chronological 3-way: earlier=fit (radius only), "
+                "middle=compare holdout, latest=fresh holdout; "
+                "20/5/5 when n≥30 else ≈50/25/25"
+            ),
             "holdoutExcludedFromAllTraining": True,
+            "uiCandidateEps": {k: UI_CANDIDATE_EPS[k] for k in ("HOME", "DRAW", "AWAY")},
             "probabilities": "1X2 without margin (ideal probability; market proportional 1/K)",
+            "teamAwareFallback": "identical to data_league_outcome including p-level",
         },
         "leagues": {},
     }
 
-    all_visible_obs: List[ResidualObs] = []
-    all_holdout_obs: List[ResidualObs] = []
+    all_fit_obs: List[ResidualObs] = []
+    all_compare_obs: List[ResidualObs] = []
+    all_fresh_obs: List[ResidualObs] = []
     league_summaries = []
 
     for lid, lname in LEAGUES:
@@ -685,21 +763,27 @@ def main() -> int:
             flush=True,
         )
         sample = select_sample(eligible, max_n=args.max_sample)
-        visible, holdout = split_visible_holdout(sample)
-        holdout_ids = {r.match_id for r in holdout}
+        fit, compare, fresh = split_fit_compare_fresh(sample)
+        eval_ids = {r.match_id for r in compare} | {r.match_id for r in fresh}
+        split_of = {r.match_id: "fit" for r in fit}
+        split_of.update({r.match_id: "compare" for r in compare})
+        split_of.update({r.match_id: "fresh" for r in fresh})
+
         # Freeze sample list BEFORE any scoring metrics beyond selection
         sample_doc["leagues"][lname] = {
             **meta,
             "sampleSize": len(sample),
-            "visibleN": len(visible),
-            "holdoutN": len(holdout),
+            "fitN": len(fit),
+            "compareN": len(compare),
+            "freshN": len(fresh),
             "kindCounts": {
                 "favorite": sum(1 for r in sample if r.kind == "favorite"),
                 "close": sum(1 for r in sample if r.kind == "close"),
                 "other": sum(1 for r in sample if r.kind == "other"),
             },
-            "visibleIds": [r.match_id for r in visible],
-            "holdoutIds": [r.match_id for r in holdout],
+            "fitIds": [r.match_id for r in fit],
+            "compareIds": [r.match_id for r in compare],
+            "freshIds": [r.match_id for r in fresh],
             "sample": [
                 {
                     "matchId": r.match_id,
@@ -707,7 +791,7 @@ def main() -> int:
                     "home": r.home_team,
                     "away": r.away_team,
                     "kind": r.kind,
-                    "split": "visible" if r.match_id not in holdout_ids else "holdout",
+                    "split": split_of[r.match_id],
                     "pO": [round(x, 4) for x in r.p_o],
                     "pM": [round(x, 4) for x in r.p_m],
                 }
@@ -715,45 +799,55 @@ def main() -> int:
             ],
         }
         print(
-            f"sample={len(sample)} visible={len(visible)} holdout={len(holdout)} "
+            f"sample={len(sample)} fit={len(fit)} compare={len(compare)} fresh={len(fresh)} "
             f"kinds={sample_doc['leagues'][lname]['kindCounts']}",
             flush=True,
         )
 
-        v_obs = residuals_for_split(
+        fit_obs = residuals_for_split(
             all_eligible_chrono=eligible,
-            targets=visible,
-            holdout_ids=holdout_ids,
-            split="visible",
+            targets=fit,
+            holdout_ids=eval_ids,
+            split="fit",
         )
-        h_obs = residuals_for_split(
+        compare_obs = residuals_for_split(
             all_eligible_chrono=eligible,
-            targets=holdout,
-            holdout_ids=holdout_ids,
-            split="holdout",
+            targets=compare,
+            holdout_ids=eval_ids,
+            split="compare",
         )
-        print(f"residual obs: visible={len(v_obs)} holdout={len(h_obs)}", flush=True)
-        all_visible_obs.extend(v_obs)
-        all_holdout_obs.extend(h_obs)
+        fresh_obs = residuals_for_split(
+            all_eligible_chrono=eligible,
+            targets=fresh,
+            holdout_ids=eval_ids,
+            split="fresh",
+        )
+        print(
+            f"residual obs: fit={len(fit_obs)} compare={len(compare_obs)} fresh={len(fresh_obs)}",
+            flush=True,
+        )
+        all_fit_obs.extend(fit_obs)
+        all_compare_obs.extend(compare_obs)
+        all_fresh_obs.extend(fresh_obs)
         league_summaries.append(
             {
                 "league": lname,
                 "eligible": meta.get("eligibleIdeal"),
                 "sample": len(sample),
-                "visible": len(visible),
-                "holdout": len(holdout),
-                "visibleObs": len(v_obs),
-                "holdoutObs": len(h_obs),
+                "fit": len(fit),
+                "compare": len(compare),
+                "fresh": len(fresh),
+                "fitObs": len(fit_obs),
+                "compareObs": len(compare_obs),
+                "freshObs": len(fresh_obs),
             }
         )
 
-    # Freeze sample file before aggregating results (already written structurally)
     sample_path = out_dir / "fixed_sample.json"
     sample_path.write_text(json.dumps(sample_doc, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"\nFixed sample written: {sample_path}", flush=True)
 
-    tables = fit_radius_tables(all_visible_obs)
-    # also per-league tables already inside; attach readable eps pp
+    tables = fit_radius_tables(all_fit_obs)
     tables_pp = {
         "hitTarget": tables["hitTarget"],
         "globalPp": None if tables["global"] is None else round(tables["global"] * 100, 2),
@@ -761,33 +855,91 @@ def main() -> int:
         "leagueOutcomePp": {
             k: round(v * 100, 2) for k, v in (tables["leagueOutcome"] or {}).items() if v is not None
         },
+        "leagueOutcomePLevelPp": {
+            k: round(v * 100, 2)
+            for k, v in (tables.get("leagueOutcomePLevel") or {}).items()
+            if v is not None
+        },
         "teamOutcomePp": {
             k: round(v * 100, 2) for k, v in (tables["teamOutcome"] or {}).items() if v is not None
         },
         "teamVisibleMatches": tables["teamVisibleMatches"],
         "visibleAbsResidSummaryPp": {
-            **{kk: (round(vv * 100, 2) if isinstance(vv, float) else vv) for kk, vv in tables["visibleAbsResidSummary"].items()}
+            **{
+                kk: (round(vv * 100, 2) if isinstance(vv, float) else vv)
+                for kk, vv in tables["visibleAbsResidSummary"].items()
+            }
         },
     }
 
-    vis_diag = visible_diagnostics(all_visible_obs)
+    vis_diag = visible_diagnostics(all_fit_obs)
+    variants = ["fixed_2pp", "fixed_outcome_ui", "data_league_outcome", "data_team_aware"]
 
-    variants = ["fixed_2pp", "data_league_outcome", "data_team_aware"]
-    results = {}
-    for v in variants:
-        results[v] = evaluate_variant(all_holdout_obs, variant=v, tables=tables)
-        hr = results[v]["hitRate"]
-        mw = results[v]["meanWidthPp"]
-        print(
-            f"{v}: n={results[v]['n']} hitRate={None if hr is None else f'{hr:.1%}'} "
-            f"meanWidthPp={None if mw is None else f'{mw:.2f}'}",
-            flush=True,
-        )
+    def run_split(label: str, obs: List[ResidualObs]) -> Dict[str, Dict[str, Any]]:
+        print(f"\n--- {label} (n_obs={len(obs)}) ---", flush=True)
+        out: Dict[str, Dict[str, Any]] = {}
+        for v in variants:
+            out[v] = evaluate_variant(obs, variant=v, tables=tables)
+            hr = out[v]["hitRate"]
+            mw = out[v]["meanWidthPp"]
+            print(
+                f"{v}: n={out[v]['n']} hitRate={None if hr is None else f'{hr:.1%}'} "
+                f"meanWidthPp={None if mw is None else f'{mw:.2f}'} "
+                f"sources={out[v]['sourceCounts']}",
+                flush=True,
+            )
+        return out
+
+    compare_results = run_split("compare holdout", all_compare_obs)
+    fresh_results = run_split("fresh holdout", all_fresh_obs)
+
+    # Same-match: UI candidate vs L×O on compare; team-aware vs L×O sanity
+    compare_ui_vs_lo = pairwise_compare(
+        compare_results["fixed_outcome_ui"]["details"],
+        compare_results["data_league_outcome"]["details"],
+        name_a="fixed_outcome_ui",
+        name_b="data_league_outcome",
+    )
+    compare_team_vs_lo = pairwise_compare(
+        compare_results["data_team_aware"]["details"],
+        compare_results["data_league_outcome"]["details"],
+        name_a="data_team_aware",
+        name_b="data_league_outcome",
+    )
+    fresh_ui_vs_lo = pairwise_compare(
+        fresh_results["fixed_outcome_ui"]["details"],
+        fresh_results["data_league_outcome"]["details"],
+        name_a="fixed_outcome_ui",
+        name_b="data_league_outcome",
+    )
+    print("\ncompare UI vs L×O:", compare_ui_vs_lo, flush=True)
+    print("compare team vs L×O (must match if no team radii):", compare_team_vs_lo, flush=True)
+    print("fresh UI vs L×O:", fresh_ui_vs_lo, flush=True)
+
+    team_sources = compare_results["data_team_aware"]["sourceCounts"]
+    team_used_team = sum(c for s, c in team_sources.items() if s.startswith("team:"))
+    team_parity = {
+        "teamRadiiUsedOnCompare": team_used_team,
+        "metricsIdenticalToLeagueOutcome": (
+            compare_results["data_team_aware"]["hitRate"]
+            == compare_results["data_league_outcome"]["hitRate"]
+            and compare_results["data_team_aware"]["meanWidthPp"]
+            == compare_results["data_league_outcome"]["meanWidthPp"]
+            and compare_team_vs_lo.get("only_data_team_aware", 0) == 0
+            and compare_team_vs_lo.get("only_data_league_outcome", 0) == 0
+        ),
+        "note": (
+            "Prior discrepancy: team-aware fallback skipped p-level buckets that "
+            "data_league_outcome used; fallback now calls the same resolve_league_outcome_eps()."
+        ),
+    }
+    print("team parity check:", team_parity, flush=True)
 
     report = {
         "createdAt": _utc_now(),
         "config": {
             "fixedEps": FIXED_EPS,
+            "uiCandidateEps": UI_CANDIDATE_EPS,
             "hitTarget": HIT_TARGET,
             "minTeamVisibleMatches": MIN_TEAM_VISIBLE_MATCHES,
             "minBucketN": MIN_BUCKET_N,
@@ -797,10 +949,19 @@ def main() -> int:
         "radiusTables": tables,
         "radiusTablesPp": tables_pp,
         "visibleDiagnosticsAt2pp": vis_diag,
-        "holdoutResults": {
-            k: {kk: vv for kk, vv in res.items() if kk != "details"} for k, res in results.items()
+        "teamAwareParity": team_parity,
+        "compareHoldoutResults": _summarize_results(compare_results),
+        "freshHoldoutResults": _summarize_results(fresh_results),
+        "pairwise": {
+            "compare_ui_vs_league_outcome": compare_ui_vs_lo,
+            "compare_team_vs_league_outcome": compare_team_vs_lo,
+            "fresh_ui_vs_league_outcome": fresh_ui_vs_lo,
         },
-        "holdoutDetails": {k: res["details"] for k, res in results.items()},
+        "compareHoldoutDetails": {k: res["details"] for k, res in compare_results.items()},
+        "freshHoldoutDetails": {k: res["details"] for k, res in fresh_results.items()},
+        # backward-compatible aliases (compare = primary holdout)
+        "holdoutResults": _summarize_results(compare_results),
+        "holdoutDetails": {k: res["details"] for k, res in compare_results.items()},
     }
     metrics_path = out_dir / "metrics.json"
     metrics_path.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")

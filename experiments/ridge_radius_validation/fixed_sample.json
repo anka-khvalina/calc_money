@@ -1,14 +1,20 @@
 {
-  "createdAt": "2026-11-30T18:13:48Z",
+  "createdAt": "2026-11-30T18:20:49Z",
   "rules": {
     "maxPerLeague": 30,
     "preferMix": {
       "favoriteMaxP": 0.55,
       "closeGap": 0.08
     },
-    "split": "earlier≈2/3 visible (radius fit), later≈1/3 holdout (eval); classic 20/10 when n≥30",
+    "split": "chronological 3-way: earlier=fit (radius only), middle=compare holdout, latest=fresh holdout; 20/5/5 when n≥30 else ≈50/25/25",
     "holdoutExcludedFromAllTraining": true,
-    "probabilities": "1X2 without margin (ideal probability; market proportional 1/K)"
+    "uiCandidateEps": {
+      "HOME": 0.055,
+      "DRAW": 0.02,
+      "AWAY": 0.055
+    },
+    "probabilities": "1X2 without margin (ideal probability; market proportional 1/K)",
+    "teamAwareFallback": "identical to data_league_outcome including p-level"
   },
   "leagues": {
     "Bundesliga": {
@@ -20,14 +26,15 @@
       "closing1x2": 91,
       "eligibleIdeal": 18,
       "sampleSize": 18,
-      "visibleN": 12,
-      "holdoutN": 6,
+      "fitN": 10,
+      "compareN": 4,
+      "freshN": 4,
       "kindCounts": {
         "favorite": 10,
         "close": 4,
         "other": 4
       },
-      "visibleIds": [
+      "fitIds": [
         13833,
         13831,
         13834,
@@ -37,13 +44,15 @@
         13832,
         13835,
         13848,
-        13840,
-        13841,
-        13843
+        13840
       ],
-      "holdoutIds": [
+      "compareIds": [
+        13841,
+        13843,
         13844,
-        13846,
+        13846
+      ],
+      "freshIds": [
         13847,
         13842,
         13845,
@@ -56,7 +65,7 @@
           "home": "Hamburg",
           "away": "M'gladbach",
           "kind": "close",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.4018,
             0.2594,
@@ -74,7 +83,7 @@
           "home": "Paderborn",
           "away": "Ein Frankfurt",
           "kind": "close",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.3386,
             0.2428,
@@ -92,7 +101,7 @@
           "home": "Mainz",
           "away": "Bayern Munich",
           "kind": "favorite",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.1385,
             0.1577,
@@ -110,7 +119,7 @@
           "home": "Stuttgart",
           "away": "Werder Bremen",
           "kind": "favorite",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.6225,
             0.1869,
@@ -128,7 +137,7 @@
           "home": "RB Leipzig",
           "away": "Augsburg",
           "kind": "favorite",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.6332,
             0.182,
@@ -146,7 +155,7 @@
           "home": "Dortmund",
           "away": "Elversberg",
           "kind": "favorite",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.7289,
             0.154,
@@ -164,7 +173,7 @@
           "home": "FC Koln",
           "away": "Leverkusen",
           "kind": "other",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.2296,
             0.2209,
@@ -182,7 +191,7 @@
           "home": "Freiburg",
           "away": "Union Berlin",
           "kind": "favorite",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.6712,
             0.1892,
@@ -200,7 +209,7 @@
           "home": "Bayern Munich",
           "away": "FC Koln",
           "kind": "favorite",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.8452,
             0.0914,
@@ -218,7 +227,7 @@
           "home": "Elversberg",
           "away": "Freiburg",
           "kind": "other",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.3013,
             0.2514,
@@ -236,7 +245,7 @@
           "home": "Schalke 04",
           "away": "Stuttgart",
           "kind": "other",
-          "split": "visible",
+          "split": "compare",
           "pO": [
             0.2843,
             0.2444,
@@ -254,7 +263,7 @@
           "home": "M'gladbach",
           "away": "Dortmund",
           "kind": "favorite",
-          "split": "visible",
+          "split": "compare",
           "pO": [
             0.1951,
             0.2175,
@@ -272,7 +281,7 @@
           "home": "Union Berlin",
           "away": "RB Leipzig",
           "kind": "favorite",
-          "split": "holdout",
+          "split": "compare",
           "pO": [
             0.2042,
             0.2141,
@@ -290,7 +299,7 @@
           "home": "Ein Frankfurt",
           "away": "Hoffenheim",
           "kind": "close",
-          "split": "holdout",
+          "split": "compare",
           "pO": [
             0.4041,
             0.2328,
@@ -308,7 +317,7 @@
           "home": "Leverkusen",
           "away": "Paderborn",
           "kind": "favorite",
-          "split": "holdout",
+          "split": "fresh",
           "pO": [
             0.7427,
             0.1465,
@@ -326,7 +335,7 @@
           "home": "Werder Bremen",
           "away": "Hamburg",
           "kind": "favorite",
-          "split": "holdout",
+          "split": "fresh",
           "pO": [
             0.6049,
             0.2103,
@@ -344,7 +353,7 @@
           "home": "Augsburg",
           "away": "Mainz",
           "kind": "close",
-          "split": "holdout",
+          "split": "fresh",
           "pO": [
             0.3493,
             0.2475,
@@ -362,7 +371,7 @@
           "home": "Werder Bremen",
           "away": "M'gladbach",
           "kind": "other",
-          "split": "holdout",
+          "split": "fresh",
           "pO": [
             0.5376,
             0.231,
@@ -385,14 +394,15 @@
       "closing1x2": 130,
       "eligibleIdeal": 21,
       "sampleSize": 21,
-      "visibleN": 14,
-      "holdoutN": 7,
+      "fitN": 11,
+      "compareN": 5,
+      "freshN": 5,
       "kindCounts": {
         "favorite": 7,
         "close": 2,
         "other": 12
       },
-      "visibleIds": [
+      "fitIds": [
         14182,
         14178,
         14179,
@@ -403,14 +413,16 @@
         14177,
         14181,
         14184,
-        14186,
+        14186
+      ],
+      "compareIds": [
         14185,
         14192,
-        14193
-      ],
-      "holdoutIds": [
+        14193,
         14194,
-        14187,
+        14187
+      ],
+      "freshIds": [
         14188,
         14189,
         14190,
@@ -424,7 +436,7 @@
           "home": "Sevilla",
           "away": "Alaves",
           "kind": "other",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.5013,
             0.2789,
@@ -442,7 +454,7 @@
           "home": "Espanol",
           "away": "Deportivo",
           "kind": "other",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.4539,
             0.2826,
@@ -460,7 +472,7 @@
           "home": "Malaga",
           "away": "Racing",
           "kind": "close",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.4048,
             0.2635,
@@ -478,7 +490,7 @@
           "home": "Osasuna",
           "away": "Ath Bilbao",
           "kind": "other",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.2729,
             0.2933,
@@ -496,7 +508,7 @@
           "home": "Valencia",
           "away": "Real Madrid",
           "kind": "favorite",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.1128,
             0.1618,
@@ -514,7 +526,7 @@
           "home": "Ath Madrid",
           "away": "Barcelona",
           "kind": "other",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.2424,
             0.2086,
@@ -532,7 +544,7 @@
           "home": "Celta",
           "away": "Levante",
           "kind": "favorite",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.5835,
             0.2439,
@@ -550,7 +562,7 @@
           "home": "Elche",
           "away": "Betis",
           "kind": "other",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.2618,
             0.2487,
@@ -568,7 +580,7 @@
           "home": "Sociedad",
           "away": "Vallecano",
           "kind": "other",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.5425,
             0.2432,
@@ -586,7 +598,7 @@
           "home": "Villarreal",
           "away": "Getafe",
           "kind": "favorite",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.6933,
             0.195,
@@ -604,7 +616,7 @@
           "home": "Ath Bilbao",
           "away": "Espanol",
           "kind": "favorite",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.653,
             0.2086,
@@ -622,7 +634,7 @@
           "home": "Alaves",
           "away": "Deportivo",
           "kind": "other",
-          "split": "visible",
+          "split": "compare",
           "pO": [
             0.4839,
             0.2809,
@@ -640,7 +652,7 @@
           "home": "Vallecano",
           "away": "Valencia",
           "kind": "other",
-          "split": "visible",
+          "split": "compare",
           "pO": [
             0.4958,
             0.2712,
@@ -658,7 +670,7 @@
           "home": "Real Madrid",
           "away": "Celta",
           "kind": "favorite",
-          "split": "visible",
+          "split": "compare",
           "pO": [
             0.7883,
             0.1318,
@@ -676,7 +688,7 @@
           "home": "Sevilla",
           "away": "Betis",
           "kind": "close",
-          "split": "holdout",
+          "split": "compare",
           "pO": [
             0.3491,
             0.2801,
@@ -694,7 +706,7 @@
           "home": "Barcelona",
           "away": "Villarreal",
           "kind": "favorite",
-          "split": "holdout",
+          "split": "compare",
           "pO": [
             0.7423,
             0.1342,
@@ -712,7 +724,7 @@
           "home": "Getafe",
           "away": "Ath Madrid",
           "kind": "favorite",
-          "split": "holdout",
+          "split": "fresh",
           "pO": [
             0.1407,
             0.2248,
@@ -730,7 +742,7 @@
           "home": "Levante",
           "away": "Elche",
           "kind": "other",
-          "split": "holdout",
+          "split": "fresh",
           "pO": [
             0.4481,
             0.2638,
@@ -748,7 +760,7 @@
           "home": "Osasuna",
           "away": "Malaga",
           "kind": "other",
-          "split": "holdout",
+          "split": "fresh",
           "pO": [
             0.5163,
             0.2668,
@@ -766,7 +778,7 @@
           "home": "Racing",
           "away": "Sociedad",
           "kind": "other",
-          "split": "holdout",
+          "split": "fresh",
           "pO": [
             0.3123,
             0.2434,
@@ -784,7 +796,7 @@
           "home": "Levante",
           "away": "Racing",
           "kind": "other",
-          "split": "holdout",
+          "split": "fresh",
           "pO": [
             0.4655,
             0.2466,
@@ -807,14 +819,15 @@
       "closing1x2": 100,
       "eligibleIdeal": 19,
       "sampleSize": 19,
-      "visibleN": 13,
-      "holdoutN": 6,
+      "fitN": 11,
+      "compareN": 4,
+      "freshN": 4,
       "kindCounts": {
         "favorite": 6,
         "close": 3,
         "other": 10
       },
-      "visibleIds": [
+      "fitIds": [
         14534,
         14527,
         14532,
@@ -825,13 +838,15 @@
         14531,
         14533,
         14543,
-        14535,
-        14536,
-        14539
+        14535
       ],
-      "holdoutIds": [
+      "compareIds": [
+        14536,
+        14539,
         14540,
-        14542,
+        14542
+      ],
+      "freshIds": [
         14537,
         14538,
         14541,
@@ -844,7 +859,7 @@
           "home": "Toulouse",
           "away": "Strasbourg",
           "kind": "other",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.456,
             0.2554,
@@ -862,7 +877,7 @@
           "home": "Auxerre",
           "away": "Paris FC",
           "kind": "other",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.237,
             0.252,
@@ -880,7 +895,7 @@
           "home": "Paris SG",
           "away": "Troyes",
           "kind": "favorite",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.7979,
             0.1213,
@@ -898,7 +913,7 @@
           "home": "Angers",
           "away": "Nice",
           "kind": "other",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.2726,
             0.2708,
@@ -916,7 +931,7 @@
           "home": "Brest",
           "away": "Lyon",
           "kind": "other",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.2924,
             0.2644,
@@ -934,7 +949,7 @@
           "home": "Le Havre",
           "away": "Lorient",
           "kind": "close",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.3456,
             0.2959,
@@ -952,7 +967,7 @@
           "home": "Le Mans",
           "away": "Monaco",
           "kind": "favorite",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.2088,
             0.2398,
@@ -970,7 +985,7 @@
           "home": "Lens",
           "away": "Marseille",
           "kind": "other",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.4539,
             0.2526,
@@ -988,7 +1003,7 @@
           "home": "Rennes",
           "away": "Lille",
           "kind": "other",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.4638,
             0.2648,
@@ -1006,7 +1021,7 @@
           "home": "Troyes",
           "away": "Le Havre",
           "kind": "close",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.3955,
             0.2803,
@@ -1024,7 +1039,7 @@
           "home": "Lens",
           "away": "Toulouse",
           "kind": "other",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.5223,
             0.2396,
@@ -1042,7 +1057,7 @@
           "home": "Lille",
           "away": "Lyon",
           "kind": "close",
-          "split": "visible",
+          "split": "compare",
           "pO": [
             0.3958,
             0.2832,
@@ -1060,7 +1075,7 @@
           "home": "Monaco",
           "away": "Auxerre",
           "kind": "favorite",
-          "split": "visible",
+          "split": "compare",
           "pO": [
             0.685,
             0.1854,
@@ -1078,7 +1093,7 @@
           "home": "Nice",
           "away": "Paris SG",
           "kind": "favorite",
-          "split": "holdout",
+          "split": "compare",
           "pO": [
             0.1603,
             0.1873,
@@ -1096,7 +1111,7 @@
           "home": "Strasbourg",
           "away": "Brest",
           "kind": "other",
-          "split": "holdout",
+          "split": "compare",
           "pO": [
             0.4087,
             0.2704,
@@ -1114,7 +1129,7 @@
           "home": "Lorient",
           "away": "Rennes",
           "kind": "other",
-          "split": "holdout",
+          "split": "fresh",
           "pO": [
             0.2966,
             0.2806,
@@ -1132,7 +1147,7 @@
           "home": "Marseille",
           "away": "Le Mans",
           "kind": "favorite",
-          "split": "holdout",
+          "split": "fresh",
           "pO": [
             0.6487,
             0.1976,
@@ -1150,7 +1165,7 @@
           "home": "Paris FC",
           "away": "Angers",
           "kind": "favorite",
-          "split": "holdout",
+          "split": "fresh",
           "pO": [
             0.6864,
             0.188,
@@ -1168,7 +1183,7 @@
           "home": "Brest",
           "away": "Paris FC",
           "kind": "other",
-          "split": "holdout",
+          "split": "fresh",
           "pO": [
             0.2759,
             0.2772,
@@ -1191,14 +1206,15 @@
       "closing1x2": 111,
       "eligibleIdeal": 21,
       "sampleSize": 21,
-      "visibleN": 14,
-      "holdoutN": 7,
+      "fitN": 11,
+      "compareN": 5,
+      "freshN": 5,
       "kindCounts": {
         "favorite": 8,
         "close": 3,
         "other": 10
       },
-      "visibleIds": [
+      "fitIds": [
         13472,
         13469,
         13473,
@@ -1209,14 +1225,16 @@
         13474,
         13476,
         13478,
-        13479,
+        13479
+      ],
+      "compareIds": [
         13480,
         13481,
-        13482
-      ],
-      "holdoutIds": [
+        13482,
         13483,
-        13486,
+        13486
+      ],
+      "freshIds": [
         13487,
         13488,
         13484,
@@ -1230,7 +1248,7 @@
           "home": "Everton",
           "away": "Coventry",
           "kind": "favorite",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.5658,
             0.2377,
@@ -1248,7 +1266,7 @@
           "home": "Arsenal",
           "away": "Hull City",
           "kind": "favorite",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.812,
             0.1254,
@@ -1266,7 +1284,7 @@
           "home": "Fulham",
           "away": "Newcastle",
           "kind": "close",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.3866,
             0.2637,
@@ -1284,7 +1302,7 @@
           "home": "Leeds",
           "away": "Tottenham",
           "kind": "other",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.4017,
             0.279,
@@ -1302,7 +1320,7 @@
           "home": "Nott'm Forest",
           "away": "Man City",
           "kind": "favorite",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.2076,
             0.236,
@@ -1320,7 +1338,7 @@
           "home": "Brighton",
           "away": "Brentford",
           "kind": "other",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.4763,
             0.2561,
@@ -1338,7 +1356,7 @@
           "home": "Crystal Palace",
           "away": "Liverpool",
           "kind": "favorite",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.2139,
             0.2276,
@@ -1356,7 +1374,7 @@
           "home": "Ipswich",
           "away": "Bournemouth",
           "kind": "other",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.248,
             0.2552,
@@ -1374,7 +1392,7 @@
           "home": "Man United",
           "away": "Aston Villa",
           "kind": "other",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.5394,
             0.2318,
@@ -1392,7 +1410,7 @@
           "home": "Sunderland",
           "away": "Chelsea",
           "kind": "other",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.2742,
             0.2791,
@@ -1410,7 +1428,7 @@
           "home": "Bournemouth",
           "away": "Nott'm Forest",
           "kind": "other",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.4903,
             0.2637,
@@ -1428,7 +1446,7 @@
           "home": "Aston Villa",
           "away": "Sunderland",
           "kind": "other",
-          "split": "visible",
+          "split": "compare",
           "pO": [
             0.4492,
             0.2781,
@@ -1446,7 +1464,7 @@
           "home": "Brentford",
           "away": "Everton",
           "kind": "other",
-          "split": "visible",
+          "split": "compare",
           "pO": [
             0.4665,
             0.2651,
@@ -1464,7 +1482,7 @@
           "home": "Chelsea",
           "away": "Leeds",
           "kind": "other",
-          "split": "visible",
+          "split": "compare",
           "pO": [
             0.5344,
             0.2451,
@@ -1482,7 +1500,7 @@
           "home": "Coventry",
           "away": "Crystal Palace",
           "kind": "close",
-          "split": "holdout",
+          "split": "compare",
           "pO": [
             0.3903,
             0.2687,
@@ -1500,7 +1518,7 @@
           "home": "Man City",
           "away": "Fulham",
           "kind": "favorite",
-          "split": "holdout",
+          "split": "compare",
           "pO": [
             0.6788,
             0.1803,
@@ -1518,7 +1536,7 @@
           "home": "Newcastle",
           "away": "Arsenal",
           "kind": "favorite",
-          "split": "holdout",
+          "split": "fresh",
           "pO": [
             0.183,
             0.2283,
@@ -1536,7 +1554,7 @@
           "home": "Tottenham",
           "away": "Ipswich",
           "kind": "favorite",
-          "split": "holdout",
+          "split": "fresh",
           "pO": [
             0.6246,
             0.2046,
@@ -1554,7 +1572,7 @@
           "home": "Hull City",
           "away": "Brighton",
           "kind": "favorite",
-          "split": "holdout",
+          "split": "fresh",
           "pO": [
             0.1572,
             0.2126,
@@ -1572,7 +1590,7 @@
           "home": "Liverpool",
           "away": "Man United",
           "kind": "other",
-          "split": "holdout",
+          "split": "fresh",
           "pO": [
             0.5203,
             0.2292,
@@ -1590,7 +1608,7 @@
           "home": "Nott'm Forest",
           "away": "Chelsea",
           "kind": "close",
-          "split": "holdout",
+          "split": "fresh",
           "pO": [
             0.3249,
             0.2747,
@@ -1613,14 +1631,15 @@
       "closing1x2": 121,
       "eligibleIdeal": 21,
       "sampleSize": 21,
-      "visibleN": 14,
-      "holdoutN": 7,
+      "fitN": 11,
+      "compareN": 5,
+      "freshN": 5,
       "kindCounts": {
         "favorite": 7,
         "close": 2,
         "other": 12
       },
-      "visibleIds": [
+      "fitIds": [
         14860,
         14851,
         14857,
@@ -1631,14 +1650,16 @@
         14854,
         14855,
         14856,
-        14863,
+        14863
+      ],
+      "compareIds": [
         14865,
         14868,
-        14869
-      ],
-      "holdoutIds": [
+        14869,
         14861,
-        14862,
+        14862
+      ],
+      "freshIds": [
         14864,
         14866,
         14867,
@@ -1652,7 +1673,7 @@
           "home": "Venezia",
           "away": "Udinese",
           "kind": "other",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.4041,
             0.275,
@@ -1670,7 +1691,7 @@
           "home": "Cagliari",
           "away": "Frosinone",
           "kind": "close",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.3803,
             0.2565,
@@ -1688,7 +1709,7 @@
           "home": "Parma",
           "away": "Bologna",
           "kind": "other",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.2144,
             0.2735,
@@ -1706,7 +1727,7 @@
           "home": "Roma",
           "away": "Sassuolo",
           "kind": "favorite",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.6751,
             0.1802,
@@ -1724,7 +1745,7 @@
           "home": "Torino",
           "away": "Lecce",
           "kind": "other",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.5195,
             0.2617,
@@ -1742,7 +1763,7 @@
           "home": "Fiorentina",
           "away": "Juventus",
           "kind": "other",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.2834,
             0.2813,
@@ -1760,7 +1781,7 @@
           "home": "Genoa",
           "away": "Milan",
           "kind": "other",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.2237,
             0.2771,
@@ -1778,7 +1799,7 @@
           "home": "Inter",
           "away": "Como",
           "kind": "other",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.5269,
             0.2321,
@@ -1796,7 +1817,7 @@
           "home": "Monza",
           "away": "Atalanta",
           "kind": "other",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.257,
             0.2439,
@@ -1814,7 +1835,7 @@
           "home": "Napoli",
           "away": "Lazio",
           "kind": "other",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.5152,
             0.255,
@@ -1832,7 +1853,7 @@
           "home": "Como",
           "away": "Cagliari",
           "kind": "favorite",
-          "split": "visible",
+          "split": "fit",
           "pO": [
             0.7416,
             0.1602,
@@ -1850,7 +1871,7 @@
           "home": "Lazio",
           "away": "Lecce",
           "kind": "favorite",
-          "split": "visible",
+          "split": "compare",
           "pO": [
             0.6733,
             0.1965,
@@ -1868,7 +1889,7 @@
           "home": "Napoli",
           "away": "Torino",
           "kind": "favorite",
-          "split": "visible",
+          "split": "compare",
           "pO": [
             0.6264,
             0.2163,
@@ -1886,7 +1907,7 @@
           "home": "Parma",
           "away": "Roma",
           "kind": "favorite",
-          "split": "visible",
+          "split": "compare",
           "pO": [
             0.1091,
             0.1755,
@@ -1904,7 +1925,7 @@
           "home": "Atalanta",
           "away": "Inter",
           "kind": "other",
-          "split": "holdout",
+          "split": "compare",
           "pO": [
             0.2402,
             0.2227,
@@ -1922,7 +1943,7 @@
           "home": "Bologna",
           "away": "Udinese",
           "kind": "other",
-          "split": "holdout",
+          "split": "compare",
           "pO": [
             0.5347,
             0.265,
@@ -1940,7 +1961,7 @@
           "home": "Juventus",
           "away": "Venezia",
           "kind": "favorite",
-          "split": "holdout",
+          "split": "fresh",
           "pO": [
             0.6966,
             0.1859,
@@ -1958,7 +1979,7 @@
           "home": "Milan",
           "away": "Frosinone",
           "kind": "favorite",
-          "split": "holdout",
+          "split": "fresh",
           "pO": [
             0.5886,
             0.2037,
@@ -1976,7 +1997,7 @@
           "home": "Monza",
           "away": "Fiorentina",
           "kind": "other",
-          "split": "holdout",
+          "split": "fresh",
           "pO": [
             0.2635,
             0.2523,
@@ -1994,7 +2015,7 @@
           "home": "Sassuolo",
           "away": "Genoa",
           "kind": "close",
-          "split": "holdout",
+          "split": "fresh",
           "pO": [
             0.3491,
             0.2877,
@@ -2012,7 +2033,7 @@
           "home": "Venezia",
           "away": "Bologna",
           "kind": "other",
-          "split": "holdout",
+          "split": "fresh",
           "pO": [
             0.3075,
             0.2843,
