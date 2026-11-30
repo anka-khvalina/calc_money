@@ -1,0 +1,722 @@
+# Bundesliga userbet arhive 2026-08-28 .. 2026-11-23
+# matched=90 ambiguous=0 unmatched=0 dates=19 charts=90
+
+2026-08-28  match_id=13759  fid="4916114"
+   ps_id="1632359462"
+   mt_date="2026-08-28">
+  <!-- fxdate: 28.08 / FT -->
+  <!-- fxteams: FC Bayern / Stuttgart -->
+  <!-- score: 5-1 -->
+  <!-- DB: Bayern Munich / Stuttgart date_updated=no_change -->
+
+2026-08-29  match_id=13765  fid="4916115"
+   ps_id="1632362588"
+   mt_date="2026-08-29">
+  <!-- fxdate: 29.08 / FT -->
+  <!-- fxteams: Dortmund / Hamburg -->
+  <!-- score: 2-0 -->
+  <!-- DB: Dortmund / Hamburg date_updated=no_change -->
+
+2026-08-29  match_id=13764  fid="4916116"
+   ps_id="1632358430"
+   mt_date="2026-08-29">
+  <!-- fxdate: 29.08 / FT -->
+  <!-- fxteams: Leipzig / Mönchengladbach -->
+  <!-- score: 3-0 -->
+  <!-- DB: RB Leipzig / M'gladbach date_updated=no_change -->
+
+2026-08-29  match_id=13763  fid="4916119"
+   ps_id="1632359460"
+   mt_date="2026-08-29">
+  <!-- fxdate: 29.08 / FT -->
+  <!-- fxteams: Mainz / SC Paderborn -->
+  <!-- score: 0-0 -->
+  <!-- DB: Mainz / Paderborn date_updated=no_change -->
+
+2026-08-29  match_id=13762  fid="4916120"
+   ps_id="1632358431"
+   mt_date="2026-08-29">
+  <!-- fxdate: 29.08 / FT -->
+  <!-- fxteams: Union Berlin / Frankfurt -->
+  <!-- score: 3-3 -->
+  <!-- DB: Union Berlin / Ein Frankfurt date_updated=no_change -->
+
+2026-08-29  match_id=13761  fid="4916121"
+   ps_id="1632359461"
+   mt_date="2026-08-29">
+  <!-- fxdate: 29.08 / FT -->
+  <!-- fxteams: 1.FC Köln / Hoffenheim -->
+  <!-- score: 3-2 -->
+  <!-- DB: FC Koln / Hoffenheim date_updated=no_change -->
+
+2026-08-29  match_id=13760  fid="4916122"
+   ps_id="1632362587"
+   mt_date="2026-08-29">
+  <!-- fxdate: 29.08 / FT -->
+  <!-- fxteams: SV Elversberg / Leverkusen -->
+  <!-- score: 3-2 -->
+  <!-- DB: Elversberg / Leverkusen date_updated=no_change -->
+
+2026-08-30  match_id=13767  fid="4916118"
+   ps_id="1632359459"
+   mt_date="2026-08-30">
+  <!-- fxdate: 30.08 / FT -->
+  <!-- fxteams: Augsburg / FC Schalke 04 -->
+  <!-- score: 3-0 -->
+  <!-- DB: Augsburg / Schalke 04 date_updated=no_change -->
+
+2026-08-30  match_id=13766  fid="4916117"
+   ps_id="1632358432"
+   mt_date="2026-08-30">
+  <!-- fxdate: 30.08 / FT -->
+  <!-- fxteams: Freiburg / Werder Bremen -->
+  <!-- score: 4-1 -->
+  <!-- DB: Freiburg / Werder Bremen date_updated=no_change -->
+
+2026-09-04  match_id=13768  fid="4916132"
+   ps_id="1634644449"
+   mt_date="2026-09-04">
+  <!-- fxdate: 04.09 / FT -->
+  <!-- fxteams: Stuttgart / 1.FC Köln -->
+  <!-- score: 4-1 -->
+  <!-- DB: Stuttgart / FC Koln date_updated=no_change -->
+
+2026-09-05  match_id=13774  fid="4916139"
+   ps_id="1634644450"
+   mt_date="2026-09-05">
+  <!-- fxdate: 05.09 / FT -->
+  <!-- fxteams: FC Schalke 04 / FC Bayern -->
+  <!-- score: 0-0 -->
+  <!-- DB: Schalke 04 / Bayern Munich date_updated=no_change -->
+
+2026-09-05  match_id=13773  fid="4916133"
+   ps_id="1634644451"
+   mt_date="2026-09-05">
+  <!-- fxdate: 05.09 / FT -->
+  <!-- fxteams: Hoffenheim / Dortmund -->
+  <!-- score: 2-3 -->
+  <!-- DB: Hoffenheim / Dortmund date_updated=no_change -->
+
+2026-09-05  match_id=13772  fid="4916134"
+   ps_id="1634648946"
+   mt_date="2026-09-05">
+  <!-- fxdate: 05.09 / FT -->
+  <!-- fxteams: Leverkusen / Union Berlin -->
+  <!-- score: 4-0 -->
+  <!-- DB: Leverkusen / Union Berlin date_updated=no_change -->
+
+2026-09-05  match_id=13771  fid="4916136"
+   ps_id="1634649274"
+   mt_date="2026-09-05">
+  <!-- fxdate: 05.09 / FT -->
+  <!-- fxteams: Mönchengladbach / SV Elversberg -->
+  <!-- score: 3-4 -->
+  <!-- DB: M'gladbach / Elversberg date_updated=no_change -->
+
+2026-09-05  match_id=13770  fid="4916138"
+   ps_id="1634648947"
+   mt_date="2026-09-05">
+  <!-- fxdate: 05.09 / FT -->
+  <!-- fxteams: Werder Bremen / Leipzig -->
+  <!-- score: 3-1 -->
+  <!-- DB: Werder Bremen / RB Leipzig date_updated=no_change -->
+
+2026-09-05  match_id=13769  fid="4916140"
+   ps_id="1634649275"
+   mt_date="2026-09-05">
+  <!-- fxdate: 05.09 / FT -->
+  <!-- fxteams: SC Paderborn / Freiburg -->
+  <!-- score: 0-1 -->
+  <!-- DB: Paderborn / Freiburg date_updated=no_change -->
+
+2026-09-06  match_id=13776  fid="4916135"
+   ps_id="1634659843"
+   mt_date="2026-09-06">
+  <!-- fxdate: 06.09 / FT -->
+  <!-- fxteams: Frankfurt / Augsburg -->
+  <!-- score: 1-4 -->
+  <!-- DB: Ein Frankfurt / Augsburg date_updated=no_change -->
+
+2026-09-06  match_id=13775  fid="4916137"
+   ps_id="1634655575"
+   mt_date="2026-09-06">
+  <!-- fxdate: 06.09 / FT -->
+  <!-- fxteams: Hamburg / Mainz -->
+  <!-- score: 0-5 -->
+  <!-- DB: Hamburg / Mainz date_updated=no_change -->
+
+2026-09-11  match_id=13777  fid="4916147"
+   ps_id="1635197877"
+   mt_date="2026-09-11">
+  <!-- fxdate: 11.09 / FT -->
+  <!-- fxteams: Union Berlin / FC Schalke 04 -->
+  <!-- score: 1-3 -->
+  <!-- DB: Union Berlin / Schalke 04 date_updated=no_change -->
+
+2026-09-12  match_id=13783  fid="4916148"
+   ps_id="1635193855"
+   mt_date="2026-09-12">
+  <!-- fxdate: 12.09 / FT -->
+  <!-- fxteams: 1.FC Köln / Werder Bremen -->
+  <!-- score: 1-1 -->
+  <!-- DB: FC Koln / Werder Bremen date_updated=no_change -->
+
+2026-09-12  match_id=13782  fid="4916141"
+   ps_id="1635196901"
+   mt_date="2026-09-12">
+  <!-- fxdate: 12.09 / FT -->
+  <!-- fxteams: Dortmund / SC Paderborn -->
+  <!-- score: 3-0 -->
+  <!-- DB: Dortmund / Paderborn date_updated=no_change -->
+
+2026-09-12  match_id=13781  fid="4916143"
+   ps_id="1635196900"
+   mt_date="2026-09-12">
+  <!-- fxdate: 12.09 / FT -->
+  <!-- fxteams: Hoffenheim / Stuttgart -->
+  <!-- score: 2-1 -->
+  <!-- DB: Hoffenheim / Stuttgart date_updated=no_change -->
+
+2026-09-12  match_id=13780  fid="4916144"
+   ps_id="1635196902"
+   mt_date="2026-09-12">
+  <!-- fxdate: 12.09 / FT -->
+  <!-- fxteams: Freiburg / Mönchengladbach -->
+  <!-- score: 5-0 -->
+  <!-- DB: Freiburg / M'gladbach date_updated=no_change -->
+
+2026-09-12  match_id=13779  fid="4916145"
+   ps_id="1635193856"
+   mt_date="2026-09-12">
+  <!-- fxdate: 12.09 / FT -->
+  <!-- fxteams: Augsburg / Leverkusen -->
+  <!-- score: 2-2 -->
+  <!-- DB: Augsburg / Leverkusen date_updated=no_change -->
+
+2026-09-12  match_id=13778  fid="4916146"
+   ps_id="1635197878"
+   mt_date="2026-09-12">
+  <!-- fxdate: 12.09 / FT -->
+  <!-- fxteams: Mainz / Frankfurt -->
+  <!-- score: 1-3 -->
+  <!-- DB: Mainz / Ein Frankfurt date_updated=no_change -->
+
+2026-09-13  match_id=13785  fid="4916149"
+   ps_id="1635197922"
+   mt_date="2026-09-13">
+  <!-- fxdate: 13.09 / FT -->
+  <!-- fxteams: SV Elversberg / FC Bayern -->
+  <!-- score: 1-2 -->
+  <!-- DB: Elversberg / Bayern Munich date_updated=no_change -->
+
+2026-09-13  match_id=13784  fid="4916142"
+   ps_id="1635197880"
+   mt_date="2026-09-13">
+  <!-- fxdate: 13.09 / FT -->
+  <!-- fxteams: Leipzig / Hamburg -->
+  <!-- score: 5-0 -->
+  <!-- DB: RB Leipzig / Hamburg date_updated=no_change -->
+
+2026-09-18  match_id=13786  fid="4916150"
+   ps_id="1635957948"
+   mt_date="2026-09-18">
+  <!-- fxdate: 18.09 / FT -->
+  <!-- fxteams: FC Bayern / Union Berlin -->
+  <!-- score: 7-0 -->
+  <!-- DB: Bayern Munich / Union Berlin date_updated=no_change -->
+
+2026-09-19  match_id=13791  fid="4916151"
+   ps_id="1635980439"
+   mt_date="2026-09-19">
+  <!-- fxdate: 19.09 / FT -->
+  <!-- fxteams: Stuttgart / Dortmund -->
+  <!-- score: 0-1 -->
+  <!-- DB: Stuttgart / Dortmund date_updated=no_change -->
+
+2026-09-19  match_id=13790  fid="4916153"
+   ps_id="1635980521"
+   mt_date="2026-09-19">
+  <!-- fxdate: 19.09 / FT -->
+  <!-- fxteams: Frankfurt / Freiburg -->
+  <!-- score: 2-2 -->
+  <!-- DB: Ein Frankfurt / Freiburg date_updated=no_change -->
+
+2026-09-19  match_id=13789  fid="4916154"
+   ps_id="1635980520"
+   mt_date="2026-09-19">
+  <!-- fxdate: 19.09 / FT -->
+  <!-- fxteams: Mönchengladbach / Mainz -->
+  <!-- score: 3-4 -->
+  <!-- DB: M'gladbach / Mainz date_updated=no_change -->
+
+2026-09-19  match_id=13788  fid="4916155"
+   ps_id="1635984810"
+   mt_date="2026-09-19">
+  <!-- fxdate: 19.09 / FT -->
+  <!-- fxteams: Hamburg / 1.FC Köln -->
+  <!-- score: 2-1 -->
+  <!-- DB: Hamburg / FC Koln date_updated=no_change -->
+
+2026-09-19  match_id=13787  fid="4916156"
+   ps_id="1635957949"
+   mt_date="2026-09-19">
+  <!-- fxdate: 19.09 / FT -->
+  <!-- fxteams: Werder Bremen / Augsburg -->
+  <!-- score: 3-2 -->
+  <!-- DB: Werder Bremen / Augsburg date_updated=no_change -->
+
+2026-09-20  match_id=13794  fid="4916158"
+   ps_id="1635992337"
+   mt_date="2026-09-20">
+  <!-- fxdate: 20.09 / FT -->
+  <!-- fxteams: SC Paderborn / Hoffenheim -->
+  <!-- score: 3-1 -->
+  <!-- DB: Paderborn / Hoffenheim date_updated=no_change -->
+
+2026-09-20  match_id=13793  fid="4916157"
+   ps_id="1635992336"
+   mt_date="2026-09-20">
+  <!-- fxdate: 20.09 / FT -->
+  <!-- fxteams: FC Schalke 04 / SV Elversberg -->
+  <!-- score: 0-0 -->
+  <!-- DB: Schalke 04 / Elversberg date_updated=no_change -->
+
+2026-09-20  match_id=13792  fid="4916152"
+   ps_id="1635985181"
+   mt_date="2026-09-20">
+  <!-- fxdate: 20.09 / FT -->
+  <!-- fxteams: Leverkusen / Leipzig -->
+  <!-- score: 2-0 -->
+  <!-- DB: Leverkusen / RB Leipzig date_updated=no_change -->
+
+2026-10-09  match_id=13803  fid="4916159"
+   ps_id="1636598006"
+   mt_date="2026-10-09">
+  <!-- fxdate: 09.10 / FT -->
+  <!-- fxteams: Dortmund / Werder Bremen -->
+  <!-- score: 2-2 -->
+  <!-- DB: Dortmund / Werder Bremen date_updated=yes -->
+
+2026-10-10  match_id=13802  fid="4916160"
+   ps_id="1636592222"
+   mt_date="2026-10-10">
+  <!-- fxdate: 10.10 / FT -->
+  <!-- fxteams: Leipzig / Frankfurt -->
+  <!-- score: 6-0 -->
+  <!-- DB: RB Leipzig / Ein Frankfurt date_updated=no_change -->
+
+2026-10-10  match_id=13801  fid="4916161"
+   ps_id="1636590116"
+   mt_date="2026-10-10">
+  <!-- fxdate: 10.10 / FT -->
+  <!-- fxteams: Hoffenheim / Hamburg -->
+  <!-- score: 2-3 -->
+  <!-- DB: Hoffenheim / Hamburg date_updated=no_change -->
+
+2026-10-10  match_id=13799  fid="4916163"
+   ps_id="1636592218"
+   mt_date="2026-10-10">
+  <!-- fxdate: 10.10 / FT -->
+  <!-- fxteams: Augsburg / FC Bayern -->
+  <!-- score: 2-2 -->
+  <!-- DB: Augsburg / Bayern Munich date_updated=no_change -->
+
+2026-10-10  match_id=13798  fid="4916164"
+   ps_id="1636598004"
+   mt_date="2026-10-10">
+  <!-- fxdate: 10.10 / FT -->
+  <!-- fxteams: Mainz / Leverkusen -->
+  <!-- score: 3-4 -->
+  <!-- DB: Mainz / Leverkusen date_updated=no_change -->
+
+2026-10-10  match_id=13797  fid="4916165"
+   ps_id="1636598008"
+   mt_date="2026-10-10">
+  <!-- fxdate: 10.10 / FT -->
+  <!-- fxteams: Union Berlin / SV Elversberg -->
+  <!-- score: 1-0 -->
+  <!-- DB: Union Berlin / Elversberg date_updated=no_change -->
+
+2026-10-10  match_id=13795  fid="4916167"
+   ps_id="1636592221"
+   mt_date="2026-10-10">
+  <!-- fxdate: 10.10 / FT -->
+  <!-- fxteams: SC Paderborn / Stuttgart -->
+  <!-- score: 0-2 -->
+  <!-- DB: Paderborn / Stuttgart date_updated=no_change -->
+
+2026-10-11  match_id=13800  fid="4916162"
+   ps_id="1636590120"
+   mt_date="2026-10-11">
+  <!-- fxdate: 11.10 / FT -->
+  <!-- fxteams: Freiburg / FC Schalke 04 -->
+  <!-- score: 2-1 -->
+  <!-- DB: Freiburg / Schalke 04 date_updated=yes -->
+
+2026-10-11  match_id=13796  fid="4916166"
+   ps_id="1636598005"
+   mt_date="2026-10-11">
+  <!-- fxdate: 11.10 / FT -->
+  <!-- fxteams: 1.FC Köln / Mönchengladbach -->
+  <!-- score: 2-1 -->
+  <!-- DB: FC Koln / M'gladbach date_updated=yes -->
+
+2026-10-16  match_id=13810  fid="4916170"
+   ps_id="1637151320"
+   mt_date="2026-10-16">
+  <!-- fxdate: 16.10 / FT -->
+  <!-- fxteams: Frankfurt / 1.FC Köln -->
+  <!-- score: 1-0 -->
+  <!-- DB: Ein Frankfurt / FC Koln date_updated=yes -->
+
+2026-10-17  match_id=13812  fid="4916168"
+   ps_id="1637151322"
+   mt_date="2026-10-17">
+  <!-- fxdate: 17.10 / FT -->
+  <!-- fxteams: FC Bayern / Leipzig -->
+  <!-- score: 6-1 -->
+  <!-- DB: Bayern Munich / RB Leipzig date_updated=no_change -->
+
+2026-10-17  match_id=13809  fid="4916171"
+   ps_id="1637151318"
+   mt_date="2026-10-17">
+  <!-- fxdate: 17.10 / FT -->
+  <!-- fxteams: Union Berlin / Dortmund -->
+  <!-- score: 0-0 -->
+  <!-- DB: Union Berlin / Dortmund date_updated=no_change -->
+
+2026-10-17  match_id=13807  fid="4916173"
+   ps_id="1637151323"
+   mt_date="2026-10-17">
+  <!-- fxdate: 17.10 / FT -->
+  <!-- fxteams: Hamburg / Stuttgart -->
+  <!-- score: 1-0 -->
+  <!-- DB: Hamburg / Stuttgart date_updated=no_change -->
+
+2026-10-17  match_id=13806  fid="4916174"
+   ps_id="1637151319"
+   mt_date="2026-10-17">
+  <!-- fxdate: 17.10 / FT -->
+  <!-- fxteams: Werder Bremen / SC Paderborn -->
+  <!-- score: 2-2 -->
+  <!-- DB: Werder Bremen / Paderborn date_updated=no_change -->
+
+2026-10-17  match_id=13805  fid="4916175"
+   ps_id="1637148527"
+   mt_date="2026-10-17">
+  <!-- fxdate: 17.10 / FT -->
+  <!-- fxteams: FC Schalke 04 / Mainz -->
+  <!-- score: 0-1 -->
+  <!-- DB: Schalke 04 / Mainz date_updated=no_change -->
+
+2026-10-17  match_id=13804  fid="4916176"
+   ps_id="1637146539"
+   mt_date="2026-10-17">
+  <!-- fxdate: 17.10 / FT -->
+  <!-- fxteams: SV Elversberg / Augsburg -->
+  <!-- score: 4-3 -->
+  <!-- DB: Elversberg / Augsburg date_updated=no_change -->
+
+2026-10-18  match_id=13808  fid="4916172"
+   ps_id="1637148834"
+   mt_date="2026-10-18">
+  <!-- fxdate: 18.10 / FT -->
+  <!-- fxteams: Mönchengladbach / Hoffenheim -->
+  <!-- score: 1-2 -->
+  <!-- DB: M'gladbach / Hoffenheim date_updated=yes -->
+
+2026-10-18  match_id=13811  fid="4916169"
+   ps_id="1637151321"
+   mt_date="2026-10-18">
+  <!-- fxdate: 18.10 / FT -->
+  <!-- fxteams: Leverkusen / Freiburg -->
+  <!-- score: 2-1 -->
+  <!-- DB: Leverkusen / Freiburg date_updated=yes -->
+
+2026-10-23  match_id=13819  fid="4916179"
+   ps_id="1638200343"
+   mt_date="2026-10-23">
+  <!-- fxdate: 23.10 / FT -->
+  <!-- fxteams: Stuttgart / Mönchengladbach -->
+  <!-- score: 2-3 -->
+  <!-- DB: Stuttgart / M'gladbach date_updated=yes -->
+
+2026-10-24  match_id=13821  fid="4916177"
+   ps_id="1638200346"
+   mt_date="2026-10-24">
+  <!-- fxdate: 24.10 / FT -->
+  <!-- fxteams: Dortmund / Frankfurt -->
+  <!-- score: 1-0 -->
+  <!-- DB: Dortmund / Ein Frankfurt date_updated=no_change -->
+
+2026-10-24  match_id=13820  fid="4916178"
+   ps_id="1638204456"
+   mt_date="2026-10-24">
+  <!-- fxdate: 24.10 / FT -->
+  <!-- fxteams: Leipzig / SV Elversberg -->
+  <!-- score: 4-0 -->
+  <!-- DB: RB Leipzig / Elversberg date_updated=no_change -->
+
+2026-10-24  match_id=13816  fid="4916182"
+   ps_id="1638204680"
+   mt_date="2026-10-24">
+  <!-- fxdate: 24.10 / FT -->
+  <!-- fxteams: Augsburg / Union Berlin -->
+  <!-- score: 1-1 -->
+  <!-- DB: Augsburg / Union Berlin date_updated=no_change -->
+
+2026-10-24  match_id=13815  fid="4916183"
+   ps_id="1638204455"
+   mt_date="2026-10-24">
+  <!-- fxdate: 24.10 / FT -->
+  <!-- fxteams: Mainz / Werder Bremen -->
+  <!-- score: 2-3 -->
+  <!-- DB: Mainz / Werder Bremen date_updated=no_change -->
+
+2026-10-24  match_id=13814  fid="4916184"
+   ps_id="1638200344"
+   mt_date="2026-10-24">
+  <!-- fxdate: 24.10 / FT -->
+  <!-- fxteams: 1.FC Köln / FC Schalke 04 -->
+  <!-- score: 0-0 -->
+  <!-- DB: FC Koln / Schalke 04 date_updated=no_change -->
+
+2026-10-24  match_id=13813  fid="4916185"
+   ps_id="1638200345"
+   mt_date="2026-10-24">
+  <!-- fxdate: 24.10 / FT -->
+  <!-- fxteams: SC Paderborn / Hamburg -->
+  <!-- score: 1-0 -->
+  <!-- DB: Paderborn / Hamburg date_updated=no_change -->
+
+2026-10-25  match_id=13817  fid="4916181"
+   ps_id="1638200347"
+   mt_date="2026-10-25">
+  <!-- fxdate: 25.10 / FT -->
+  <!-- fxteams: Freiburg / FC Bayern -->
+  <!-- score: 1-3 -->
+  <!-- DB: Freiburg / Bayern Munich date_updated=yes -->
+
+2026-10-25  match_id=13818  fid="4916180"
+   ps_id="1638204457"
+   mt_date="2026-10-25">
+  <!-- fxdate: 25.10 / FT -->
+  <!-- fxteams: Hoffenheim / Leverkusen -->
+  <!-- score: 3-0 -->
+  <!-- DB: Hoffenheim / Leverkusen date_updated=yes -->
+
+2026-10-30  match_id=13822  fid="4916194"
+   ps_id="1638595718"
+   mt_date="2026-10-30">
+  <!-- fxdate: 30.10 / FT -->
+  <!-- fxteams: SV Elversberg / Mainz -->
+  <!-- score: 4-1 -->
+  <!-- DB: Elversberg / Mainz date_updated=yes -->
+
+2026-10-31  match_id=13830  fid="4916186"
+   ps_id="1638721256"
+   mt_date="2026-10-31">
+  <!-- fxdate: 31.10 / FT -->
+  <!-- fxteams: FC Bayern / Dortmund -->
+  <!-- score: 2-2 -->
+  <!-- DB: Bayern Munich / Dortmund date_updated=no_change -->
+
+2026-10-31  match_id=13829  fid="4916187"
+   ps_id="1638717616"
+   mt_date="2026-10-31">
+  <!-- fxdate: 31.10 / FT -->
+  <!-- fxteams: Leverkusen / Stuttgart -->
+  <!-- score: 2-4 -->
+  <!-- DB: Leverkusen / Stuttgart date_updated=no_change -->
+
+2026-10-31  match_id=13827  fid="4916189"
+   ps_id="1638726695"
+   mt_date="2026-10-31">
+  <!-- fxdate: 31.10 / FT -->
+  <!-- fxteams: Augsburg / Freiburg -->
+  <!-- score: 1-2 -->
+  <!-- DB: Augsburg / Freiburg date_updated=no_change -->
+
+2026-10-31  match_id=13825  fid="4916191"
+   ps_id="1638721257"
+   mt_date="2026-10-31">
+  <!-- fxdate: 31.10 / FT -->
+  <!-- fxteams: Mönchengladbach / SC Paderborn -->
+  <!-- score: 0-0 -->
+  <!-- DB: M'gladbach / Paderborn date_updated=no_change -->
+
+2026-10-31  match_id=13824  fid="4916192"
+   ps_id="1638726694"
+   mt_date="2026-10-31">
+  <!-- fxdate: 31.10 / FT -->
+  <!-- fxteams: Werder Bremen / Hoffenheim -->
+  <!-- score: 2-0 -->
+  <!-- DB: Werder Bremen / Hoffenheim date_updated=no_change -->
+
+2026-10-31  match_id=13823  fid="4916193"
+   ps_id="1638726693"
+   mt_date="2026-10-31">
+  <!-- fxdate: 31.10 / FT -->
+  <!-- fxteams: FC Schalke 04 / Leipzig -->
+  <!-- score: 0-2 -->
+  <!-- DB: Schalke 04 / RB Leipzig date_updated=no_change -->
+
+2026-11-01  match_id=13828  fid="4916188"
+   ps_id="1638746443"
+   mt_date="2026-11-01">
+  <!-- fxdate: 01.11 / FT -->
+  <!-- fxteams: Frankfurt / Hamburg -->
+  <!-- score: 3-1 -->
+  <!-- DB: Ein Frankfurt / Hamburg date_updated=yes -->
+
+2026-11-01  match_id=13826  fid="4916190"
+   ps_id="1638717617"
+   mt_date="2026-11-01">
+  <!-- fxdate: 01.11 / FT -->
+  <!-- fxteams: Union Berlin / 1.FC Köln -->
+  <!-- score: 1-1 -->
+  <!-- DB: Union Berlin / FC Koln date_updated=yes -->
+
+2026-11-06  match_id=13833  fid="4916201"
+   ps_id="1639104527"
+   mt_date="2026-11-06">
+  <!-- fxdate: 06.11 / FT -->
+  <!-- fxteams: Hamburg / Mönchengladbach -->
+  <!-- score: 3-1 -->
+  <!-- DB: Hamburg / M'gladbach date_updated=yes -->
+
+2026-11-07  match_id=13837  fid="4916197"
+   ps_id="1639275637"
+   mt_date="2026-11-07">
+  <!-- fxdate: 07.11 / FT -->
+  <!-- fxteams: Stuttgart / Werder Bremen -->
+  <!-- score: 1-0 -->
+  <!-- DB: Stuttgart / Werder Bremen date_updated=no_change -->
+
+2026-11-07  match_id=13839  fid="4916195"
+   ps_id="1639275316"
+   mt_date="2026-11-07">
+  <!-- fxdate: 07.11 / FT -->
+  <!-- fxteams: Dortmund / SV Elversberg -->
+  <!-- score: 2-1 -->
+  <!-- DB: Dortmund / Elversberg date_updated=no_change -->
+
+2026-11-07  match_id=13838  fid="4916196"
+   ps_id="1639183497"
+   mt_date="2026-11-07">
+  <!-- fxdate: 07.11 / FT -->
+  <!-- fxteams: Leipzig / Augsburg -->
+  <!-- score: 5-2 -->
+  <!-- DB: RB Leipzig / Augsburg date_updated=no_change -->
+
+2026-11-07  match_id=13834  fid="4916200"
+   ps_id="1639183498"
+   mt_date="2026-11-07">
+  <!-- fxdate: 07.11 / FT -->
+  <!-- fxteams: Mainz / FC Bayern -->
+  <!-- score: 1-2 -->
+  <!-- DB: Mainz / Bayern Munich date_updated=no_change -->
+
+2026-11-07  match_id=13831  fid="4916203"
+   ps_id="1639273768"
+   mt_date="2026-11-07">
+  <!-- fxdate: 07.11 / FT -->
+  <!-- fxteams: SC Paderborn / Frankfurt -->
+  <!-- score: 2-2 -->
+  <!-- DB: Paderborn / Ein Frankfurt date_updated=no_change -->
+
+2026-11-08  match_id=13836  fid="4916198"
+   ps_id="1639275298"
+   mt_date="2026-11-08">
+  <!-- fxdate: 08.11 / FT -->
+  <!-- fxteams: Hoffenheim / FC Schalke 04 -->
+  <!-- score: 2-1 -->
+  <!-- DB: Hoffenheim / Schalke 04 date_updated=yes -->
+
+2026-11-08  match_id=13835  fid="4916199"
+   ps_id="1639275303"
+   mt_date="2026-11-08">
+  <!-- fxdate: 08.11 / FT -->
+  <!-- fxteams: Freiburg / Union Berlin -->
+  <!-- score: 2-0 -->
+  <!-- DB: Freiburg / Union Berlin date_updated=yes -->
+
+2026-11-08  match_id=13832  fid="4916202"
+   ps_id="1639275302"
+   mt_date="2026-11-08">
+  <!-- fxdate: 08.11 / FT -->
+  <!-- fxteams: 1.FC Köln / Leverkusen -->
+  <!-- score: 1-2 -->
+  <!-- DB: FC Koln / Leverkusen date_updated=yes -->
+
+2026-11-20  match_id=13848  fid="4916204"
+   ps_id="1639776936"
+   mt_date="2026-11-20">
+  <!-- fxdate: 20.11 / FT -->
+  <!-- fxteams: FC Bayern / 1.FC Köln -->
+  <!-- score: 1-1 -->
+  <!-- DB: Bayern Munich / FC Koln date_updated=yes -->
+
+2026-11-21  match_id=13841  fid="4916211"
+   ps_id="1639776946"
+   mt_date="2026-11-21">
+  <!-- fxdate: 21.11 / FT -->
+  <!-- fxteams: FC Schalke 04 / Stuttgart -->
+  <!-- score: 0-0 -->
+  <!-- DB: Schalke 04 / Stuttgart date_updated=no_change -->
+
+2026-11-21  match_id=13847  fid="4916205"
+   ps_id="1639776935"
+   mt_date="2026-11-21">
+  <!-- fxdate: 21.11 / FT -->
+  <!-- fxteams: Leverkusen / SC Paderborn -->
+  <!-- score: 4-0 -->
+  <!-- DB: Leverkusen / Paderborn date_updated=no_change -->
+
+2026-11-21  match_id=13846  fid="4916206"
+   ps_id="1639776945"
+   mt_date="2026-11-21">
+  <!-- fxdate: 21.11 / FT -->
+  <!-- fxteams: Frankfurt / Hoffenheim -->
+  <!-- score: 1-0 -->
+  <!-- DB: Ein Frankfurt / Hoffenheim date_updated=no_change -->
+
+2026-11-21  match_id=13844  fid="4916208"
+   ps_id="1639776948"
+   mt_date="2026-11-21">
+  <!-- fxdate: 21.11 / FT -->
+  <!-- fxteams: Union Berlin / Leipzig -->
+  <!-- score: 1-5 -->
+  <!-- DB: Union Berlin / RB Leipzig date_updated=no_change -->
+
+2026-11-21  match_id=13843  fid="4916209"
+   ps_id="1639773971"
+   mt_date="2026-11-21">
+  <!-- fxdate: 21.11 / FT -->
+  <!-- fxteams: Mönchengladbach / Dortmund -->
+  <!-- score: 0-1 -->
+  <!-- DB: M'gladbach / Dortmund date_updated=no_change -->
+
+2026-11-21  match_id=13840  fid="4916212"
+   ps_id="1639776941"
+   mt_date="2026-11-21">
+  <!-- fxdate: 21.11 / FT -->
+  <!-- fxteams: SV Elversberg / Freiburg -->
+  <!-- score: 0-1 -->
+  <!-- DB: Elversberg / Freiburg date_updated=no_change -->
+
+2026-11-22  match_id=13842  fid="4916210"
+   ps_id="1639772907"
+   mt_date="2026-11-22">
+  <!-- fxdate: 22.11 / FT -->
+  <!-- fxteams: Werder Bremen / Hamburg -->
+  <!-- score: 4-0 -->
+  <!-- DB: Werder Bremen / Hamburg date_updated=yes -->
+
+2026-11-22  match_id=13845  fid="4916207"
+   ps_id="1639776944"
+   mt_date="2026-11-22">
+  <!-- fxdate: 22.11 / FT -->
+  <!-- fxteams: Augsburg / Mainz -->
+  <!-- score: 3-1 -->
+  <!-- DB: Augsburg / Mainz date_updated=yes -->

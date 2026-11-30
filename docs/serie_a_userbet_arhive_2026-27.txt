@@ -1,0 +1,954 @@
+# Serie A userbet arhive 2026-08-22 .. 2026-11-23
+# matched=119 ambiguous=0 unmatched=0 dates=39 charts=119
+
+2026-08-22  match_id=14753  fid="4893346"
+   ps_id="1632003656"
+   mt_date="2026-08-22">
+  <!-- fxdate: 22.08 / FT -->
+  <!-- fxteams: Genoa / Napoli -->
+  <!-- score: 0-2 -->
+  <!-- DB: Genoa / Napoli date_updated=no_change -->
+
+2026-08-22  match_id=14754  fid="4893348"
+   ps_id="1632011607"
+   mt_date="2026-08-22">
+  <!-- fxdate: 22.08 / FT -->
+  <!-- fxteams: Parma / Cagliari -->
+  <!-- score: 0-1 -->
+  <!-- DB: Parma / Cagliari date_updated=no_change -->
+
+2026-08-22  match_id=14751  fid="4893347"
+   ps_id="1632011608"
+   mt_date="2026-08-22">
+  <!-- fxdate: 22.08 / FT -->
+  <!-- fxteams: Inter / Monza -->
+  <!-- score: 4-1 -->
+  <!-- DB: Inter / Monza date_updated=no_change -->
+
+2026-08-22  match_id=14752  fid="4893351"
+   ps_id="1632003657"
+   mt_date="2026-08-22">
+  <!-- fxdate: 22.08 / FT -->
+  <!-- fxteams: Udinese / Como -->
+  <!-- score: 1-1 -->
+  <!-- DB: Udinese / Como date_updated=no_change -->
+
+2026-08-23  match_id=14757  fid="4893343"
+   ps_id="1632003658"
+   mt_date="2026-08-23">
+  <!-- fxdate: 23.08 / FT -->
+  <!-- fxteams: Atalanta / Sassuolo -->
+  <!-- score: 2-1 -->
+  <!-- DB: Atalanta / Sassuolo date_updated=no_change -->
+
+2026-08-23  match_id=14758  fid="4893350"
+   ps_id="1632011700"
+   mt_date="2026-08-23">
+  <!-- fxdate: 23.08 / FT -->
+  <!-- fxteams: Torino / AC Milan -->
+  <!-- score: 1-2 -->
+  <!-- DB: Torino / Milan date_updated=no_change -->
+
+2026-08-23  match_id=14755  fid="4893345"
+   ps_id="1632011609"
+   mt_date="2026-08-23">
+  <!-- fxdate: 23.08 / FT -->
+  <!-- fxteams: Frosinone / Juventus -->
+  <!-- score: 0-1 -->
+  <!-- DB: Frosinone / Juventus date_updated=no_change -->
+
+2026-08-23  match_id=14756  fid="4893352"
+   ps_id="1632011699"
+   mt_date="2026-08-23">
+  <!-- fxdate: 23.08 / FT -->
+  <!-- fxteams: Venezia / Lecce -->
+  <!-- score: 0-2 -->
+  <!-- DB: Venezia / Lecce date_updated=no_change -->
+
+2026-08-24  match_id=14760  fid="4893349"
+   ps_id="1632011705"
+   mt_date="2026-08-24">
+  <!-- fxdate: 24.08 / FT -->
+  <!-- fxteams: Roma / Fiorentina -->
+  <!-- score: 4-0 -->
+  <!-- DB: Roma / Fiorentina date_updated=no_change -->
+
+2026-08-24  match_id=14759  fid="4893344"
+   ps_id="1632011606"
+   mt_date="2026-08-24">
+  <!-- fxdate: 24.08 / FT -->
+  <!-- fxteams: Bologna / Lazio -->
+  <!-- score: 0-1 -->
+  <!-- DB: Bologna / Lazio date_updated=no_change -->
+
+2026-08-28  match_id=14761  fid="4893359"
+   ps_id="1634440423"
+   mt_date="2026-08-28">
+  <!-- fxdate: 28.08 / FT -->
+  <!-- fxteams: AC Milan / Venezia -->
+  <!-- score: 2-0 -->
+  <!-- DB: Milan / Venezia date_updated=no_change -->
+
+2026-08-29  match_id=14765  fid="4893356"
+   ps_id="1634444744"
+   mt_date="2026-08-29">
+  <!-- fxdate: 29.08 / FT -->
+  <!-- fxteams: Juventus / Parma -->
+  <!-- score: 2-0 -->
+  <!-- DB: Juventus / Parma date_updated=no_change -->
+
+2026-08-29  match_id=14763  fid="4893360"
+   ps_id="1634425790"
+   mt_date="2026-08-29">
+  <!-- fxdate: 29.08 / FT -->
+  <!-- fxteams: Monza / Udinese -->
+  <!-- score: 2-3 -->
+  <!-- DB: Monza / Udinese date_updated=no_change -->
+
+2026-08-29  match_id=14764  fid="4893362"
+   ps_id="1634440424"
+   mt_date="2026-08-29">
+  <!-- fxdate: 29.08 / FT -->
+  <!-- fxteams: Sassuolo / Torino -->
+  <!-- score: 2-1 -->
+  <!-- DB: Sassuolo / Torino date_updated=no_change -->
+
+2026-08-29  match_id=14762  fid="4893355"
+   ps_id="1634444743"
+   mt_date="2026-08-29">
+  <!-- fxdate: 29.08 / FT -->
+  <!-- fxteams: Fiorentina / Frosinone -->
+  <!-- score: 0-3 -->
+  <!-- DB: Fiorentina / Frosinone date_updated=no_change -->
+
+2026-08-30  match_id=14767  fid="4893354"
+   ps_id="1634440422"
+   mt_date="2026-08-30">
+  <!-- fxdate: 30.08 / FT -->
+  <!-- fxteams: Cagliari / Inter -->
+  <!-- score: 0-1 -->
+  <!-- DB: Cagliari / Inter date_updated=no_change -->
+
+2026-08-30  match_id=14768  fid="4893357"
+   ps_id="1634444741"
+   mt_date="2026-08-30">
+  <!-- fxdate: 30.08 / FT -->
+  <!-- fxteams: Lazio / Genoa -->
+  <!-- score: 1-0 -->
+  <!-- DB: Lazio / Genoa date_updated=no_change -->
+
+2026-08-30  match_id=14766  fid="4893361"
+   ps_id="1634440425"
+   mt_date="2026-08-30">
+  <!-- fxdate: 30.08 / FT -->
+  <!-- fxteams: Napoli / Como -->
+  <!-- score: 1-2 -->
+  <!-- DB: Napoli / Como date_updated=no_change -->
+
+2026-08-31  match_id=14770  fid="4893353"
+   ps_id="1634425789"
+   mt_date="2026-08-31">
+  <!-- fxdate: 31.08 / FT -->
+  <!-- fxteams: Atalanta / Bologna -->
+  <!-- score: 1-0 -->
+  <!-- DB: Atalanta / Bologna date_updated=no_change -->
+
+2026-08-31  match_id=14769  fid="4893358"
+   ps_id="1634444742"
+   mt_date="2026-08-31">
+  <!-- fxdate: 31.08 / FT -->
+  <!-- fxteams: Lecce / Roma -->
+  <!-- score: 0-4 -->
+  <!-- DB: Lecce / Roma date_updated=no_change -->
+
+2026-09-04  match_id=14771  fid="4893367"
+   ps_id="1634694626"
+   mt_date="2026-09-04">
+  <!-- fxdate: 04.09 / FT -->
+  <!-- fxteams: Genoa / Como -->
+  <!-- score: 1-4 -->
+  <!-- DB: Genoa / Como date_updated=no_change -->
+
+2026-09-05  match_id=14774  fid="4893371"
+   ps_id="1634698041"
+   mt_date="2026-09-05">
+  <!-- fxdate: 05.09 / FT -->
+  <!-- fxteams: Roma / Atalanta -->
+  <!-- score: 2-1 -->
+  <!-- DB: Roma / Atalanta date_updated=no_change -->
+
+2026-09-05  match_id=14773  fid="4893368"
+   ps_id="1634697936"
+   mt_date="2026-09-05">
+  <!-- fxdate: 05.09 / FT -->
+  <!-- fxteams: Inter / Napoli -->
+  <!-- score: 3-2 -->
+  <!-- DB: Inter / Napoli date_updated=no_change -->
+
+2026-09-05  match_id=14772  fid="4893365"
+   ps_id="1634697934"
+   mt_date="2026-09-05">
+  <!-- fxdate: 05.09 / FT -->
+  <!-- fxteams: Fiorentina / Torino -->
+  <!-- score: 1-2 -->
+  <!-- DB: Fiorentina / Torino date_updated=no_change -->
+
+2026-09-06  match_id=14778  fid="4893369"
+   ps_id="1634697940"
+   mt_date="2026-09-06">
+  <!-- fxdate: 06.09 / FT -->
+  <!-- fxteams: Juventus / AC Milan -->
+  <!-- score: 1-1 -->
+  <!-- DB: Juventus / Milan date_updated=no_change -->
+
+2026-09-06  match_id=14777  fid="4893363"
+   ps_id="1634697939"
+   mt_date="2026-09-06">
+  <!-- fxdate: 06.09 / FT -->
+  <!-- fxteams: Bologna / Sassuolo -->
+  <!-- score: 2-2 -->
+  <!-- DB: Bologna / Sassuolo date_updated=no_change -->
+
+2026-09-06  match_id=14775  fid="4893366"
+   ps_id="1634698039"
+   mt_date="2026-09-06">
+  <!-- fxdate: 06.09 / FT -->
+  <!-- fxteams: Frosinone / Venezia -->
+  <!-- score: 3-2 -->
+  <!-- DB: Frosinone / Venezia date_updated=no_change -->
+
+2026-09-06  match_id=14776  fid="4893370"
+   ps_id="1634698040"
+   mt_date="2026-09-06">
+  <!-- fxdate: 06.09 / FT -->
+  <!-- fxteams: Parma / Monza -->
+  <!-- score: 1-1 -->
+  <!-- DB: Parma / Monza date_updated=no_change -->
+
+2026-09-07  match_id=14780  fid="4893372"
+   ps_id="1634709922"
+   mt_date="2026-09-07">
+  <!-- fxdate: 07.09 / FT -->
+  <!-- fxteams: Udinese / Lazio -->
+  <!-- score: 1-2 -->
+  <!-- DB: Udinese / Lazio date_updated=no_change -->
+
+2026-09-07  match_id=14779  fid="4893364"
+   ps_id="1634698042"
+   mt_date="2026-09-07">
+  <!-- fxdate: 07.09 / FT -->
+  <!-- fxteams: Cagliari / Lecce -->
+  <!-- score: 1-0 -->
+  <!-- DB: Cagliari / Lecce date_updated=no_change -->
+
+2026-09-11  match_id=14781  fid="4893382"
+   ps_id="1635193888"
+   mt_date="2026-09-11">
+  <!-- fxdate: 11.09 / FT -->
+  <!-- fxteams: Venezia / Fiorentina -->
+  <!-- score: 2-4 -->
+  <!-- DB: Venezia / Fiorentina date_updated=no_change -->
+
+2026-09-12  match_id=14784  fid="4893373"
+   ps_id="1635193885"
+   mt_date="2026-09-12">
+  <!-- fxdate: 12.09 / FT -->
+  <!-- fxteams: Atalanta / Cagliari -->
+  <!-- score: 1-2 -->
+  <!-- DB: Atalanta / Cagliari date_updated=no_change -->
+
+2026-09-12  match_id=14789  fid="4893377"
+   ps_id="1635204964"
+   mt_date="2026-09-12">
+  <!-- fxdate: 12.09 / FT -->
+  <!-- fxteams: Lazio / AC Milan -->
+  <!-- score: 2-2 -->
+  <!-- DB: Lazio / Milan date_updated=yes -->
+
+2026-09-12  match_id=14782  fid="4893375"
+   ps_id="1635197906"
+   mt_date="2026-09-12">
+  <!-- fxdate: 12.09 / FT -->
+  <!-- fxteams: Genoa / Frosinone -->
+  <!-- score: 1-1 -->
+  <!-- DB: Genoa / Frosinone date_updated=no_change -->
+
+2026-09-13  match_id=14783  fid="4893380"
+   ps_id="1635204961"
+   mt_date="2026-09-13">
+  <!-- fxdate: 13.09 / FT -->
+  <!-- fxteams: Sassuolo / Juventus -->
+  <!-- score: 3-2 -->
+  <!-- DB: Sassuolo / Juventus date_updated=yes -->
+
+2026-09-13  match_id=14788  fid="4893379"
+   ps_id="1635204963"
+   mt_date="2026-09-13">
+  <!-- fxdate: 13.09 / FT -->
+  <!-- fxteams: Napoli / Bologna -->
+  <!-- score: 1-0 -->
+  <!-- DB: Napoli / Bologna date_updated=no_change -->
+
+2026-09-13  match_id=14787  fid="4893378"
+   ps_id="1635204962"
+   mt_date="2026-09-13">
+  <!-- fxdate: 13.09 / FT -->
+  <!-- fxteams: Lecce / Monza -->
+  <!-- score: 3-2 -->
+  <!-- DB: Lecce / Monza date_updated=no_change -->
+
+2026-09-14  match_id=14790  fid="4893376"
+   ps_id="1635193893"
+   mt_date="2026-09-14">
+  <!-- fxdate: 14.09 / FT -->
+  <!-- fxteams: Inter / Udinese -->
+  <!-- score: 5-3 -->
+  <!-- DB: Inter / Udinese date_updated=no_change -->
+
+2026-09-14  match_id=14785  fid="4893381"
+   ps_id="1635197921"
+   mt_date="2026-09-14">
+  <!-- fxdate: 14.09 / FT -->
+  <!-- fxteams: Torino / Roma -->
+  <!-- score: 0-2 -->
+  <!-- DB: Torino / Roma date_updated=yes -->
+
+2026-09-14  match_id=14786  fid="4893374"
+   ps_id="1635193891"
+   mt_date="2026-09-14">
+  <!-- fxdate: 14.09 / FT -->
+  <!-- fxteams: Como / Parma -->
+  <!-- score: 2-1 -->
+  <!-- DB: Como / Parma date_updated=yes -->
+
+2026-09-18  match_id=14791  fid="4893388"
+   ps_id="1635985159"
+   mt_date="2026-09-18">
+  <!-- fxdate: 18.09 / FT -->
+  <!-- fxteams: Monza / Sassuolo -->
+  <!-- score: 2-1 -->
+  <!-- DB: Monza / Sassuolo date_updated=no_change -->
+
+2026-09-19  match_id=14795  fid="4893392"
+   ps_id="1635980523"
+   mt_date="2026-09-19">
+  <!-- fxdate: 19.09 / FT -->
+  <!-- fxteams: Venezia / Lazio -->
+  <!-- score: 0-2 -->
+  <!-- DB: Venezia / Lazio date_updated=no_change -->
+
+2026-09-19  match_id=14794  fid="4893390"
+   ps_id="1635980522"
+   mt_date="2026-09-19">
+  <!-- fxdate: 19.09 / FT -->
+  <!-- fxteams: Roma / Inter -->
+  <!-- score: 2-2 -->
+  <!-- DB: Roma / Inter date_updated=no_change -->
+
+2026-09-19  match_id=14792  fid="4893383"
+   ps_id="1635984812"
+   mt_date="2026-09-19">
+  <!-- fxdate: 19.09 / FT -->
+  <!-- fxteams: Bologna / Torino -->
+  <!-- score: 1-1 -->
+  <!-- DB: Bologna / Torino date_updated=no_change -->
+
+2026-09-19  match_id=14793  fid="4893391"
+   ps_id="1635984813"
+   mt_date="2026-09-19">
+  <!-- fxdate: 19.09 / FT -->
+  <!-- fxteams: Udinese / Cagliari -->
+  <!-- score: 0-1 -->
+  <!-- DB: Udinese / Cagliari date_updated=no_change -->
+
+2026-09-20  match_id=14800  fid="4893387"
+   ps_id="1635984817"
+   mt_date="2026-09-20">
+  <!-- fxdate: 20.09 / FT -->
+  <!-- fxteams: AC Milan / Lecce -->
+  <!-- score: 3-0 -->
+  <!-- DB: Milan / Lecce date_updated=no_change -->
+
+2026-09-20  match_id=14799  fid="4893386"
+   ps_id="1635984816"
+   mt_date="2026-09-20">
+  <!-- fxdate: 20.09 / FT -->
+  <!-- fxteams: Juventus / Atalanta -->
+  <!-- score: 2-0 -->
+  <!-- DB: Juventus / Atalanta date_updated=no_change -->
+
+2026-09-20  match_id=14797  fid="4893385"
+   ps_id="1635984815"
+   mt_date="2026-09-20">
+  <!-- fxdate: 20.09 / FT -->
+  <!-- fxteams: Frosinone / Como -->
+  <!-- score: 2-0 -->
+  <!-- DB: Frosinone / Como date_updated=no_change -->
+
+2026-09-20  match_id=14798  fid="4893389"
+   ps_id="1635980524"
+   mt_date="2026-09-20">
+  <!-- fxdate: 20.09 / FT -->
+  <!-- fxteams: Parma / Genoa -->
+  <!-- score: 2-1 -->
+  <!-- DB: Parma / Genoa date_updated=no_change -->
+
+2026-09-20  match_id=14796  fid="4893384"
+   ps_id="1635984814"
+   mt_date="2026-09-20">
+  <!-- fxdate: 20.09 / FT -->
+  <!-- fxteams: Fiorentina / Napoli -->
+  <!-- score: 1-1 -->
+  <!-- DB: Fiorentina / Napoli date_updated=no_change -->
+
+2026-10-10  match_id=14808  fid="4893400"
+   ps_id="1636760044"
+   mt_date="2026-10-10">
+  <!-- fxdate: 10.10 / FT -->
+  <!-- fxteams: Napoli / Frosinone -->
+  <!-- score: 3-0 -->
+  <!-- DB: Napoli / Frosinone date_updated=yes -->
+
+2026-10-10  match_id=14805  fid="4893397"
+   ps_id="1636768865"
+   mt_date="2026-10-10">
+  <!-- fxdate: 10.10 / FT -->
+  <!-- fxteams: Inter / Parma -->
+  <!-- score: 3-0 -->
+  <!-- DB: Inter / Parma date_updated=yes -->
+
+2026-10-10  match_id=14804  fid="4893396"
+   ps_id="1636768864"
+   mt_date="2026-10-10">
+  <!-- fxdate: 10.10 / FT -->
+  <!-- fxteams: Genoa / Fiorentina -->
+  <!-- score: 2-1 -->
+  <!-- DB: Genoa / Fiorentina date_updated=yes -->
+
+2026-10-11  match_id=14802  fid="4893394"
+   ps_id="1636769012"
+   mt_date="2026-10-11">
+  <!-- fxdate: 11.10 / FT -->
+  <!-- fxteams: Cagliari / Juventus -->
+  <!-- score: 1-1 -->
+  <!-- DB: Cagliari / Juventus date_updated=no_change -->
+
+2026-10-11  match_id=14809  fid="4893401"
+   ps_id="1636760046"
+   mt_date="2026-10-11">
+  <!-- fxdate: 11.10 / FT -->
+  <!-- fxteams: Sassuolo / AC Milan -->
+  <!-- score: 1-1 -->
+  <!-- DB: Sassuolo / Milan date_updated=no_change -->
+
+2026-10-11  match_id=14806  fid="4893398"
+   ps_id="1636768866"
+   mt_date="2026-10-11">
+  <!-- fxdate: 11.10 / FT -->
+  <!-- fxteams: Lazio / Monza -->
+  <!-- score: 3-1 -->
+  <!-- DB: Lazio / Monza date_updated=no_change -->
+
+2026-10-11  match_id=14807  fid="4893399"
+   ps_id="1636769011"
+   mt_date="2026-10-11">
+  <!-- fxdate: 11.10 / FT -->
+  <!-- fxteams: Lecce / Bologna -->
+  <!-- score: 1-2 -->
+  <!-- DB: Lecce / Bologna date_updated=no_change -->
+
+2026-10-11  match_id=14803  fid="4893395"
+   ps_id="1636760045"
+   mt_date="2026-10-11">
+  <!-- fxdate: 11.10 / FT -->
+  <!-- fxteams: Como / Roma -->
+  <!-- score: 0-0 -->
+  <!-- DB: Como / Roma date_updated=no_change -->
+
+2026-10-12  match_id=14810  fid="4893402"
+   ps_id="1636760047"
+   mt_date="2026-10-12">
+  <!-- fxdate: 12.10 / FT -->
+  <!-- fxteams: Torino / Udinese -->
+  <!-- score: 2-1 -->
+  <!-- DB: Torino / Udinese date_updated=yes -->
+
+2026-10-12  match_id=14801  fid="4893393"
+   ps_id="1636769013"
+   mt_date="2026-10-12">
+  <!-- fxdate: 12.10 / FT -->
+  <!-- fxteams: Atalanta / Venezia -->
+  <!-- score: 3-1 -->
+  <!-- DB: Atalanta / Venezia date_updated=yes -->
+
+2026-10-16  match_id=14813  fid="4893405"
+   ps_id="1637157225"
+   mt_date="2026-10-16">
+  <!-- fxdate: 16.10 / FT -->
+  <!-- fxteams: Frosinone / Sassuolo -->
+  <!-- score: 4-2 -->
+  <!-- DB: Frosinone / Sassuolo date_updated=yes -->
+
+2026-10-17  match_id=14818  fid="4893410"
+   ps_id="1637159089"
+   mt_date="2026-10-17">
+  <!-- fxdate: 17.10 / FT -->
+  <!-- fxteams: Roma / Genoa -->
+  <!-- score: 2-0 -->
+  <!-- DB: Roma / Genoa date_updated=yes -->
+
+2026-10-17  match_id=14811  fid="4893403"
+   ps_id="1637157227"
+   mt_date="2026-10-17">
+  <!-- fxdate: 17.10 / FT -->
+  <!-- fxteams: Bologna / Inter -->
+  <!-- score: 1-3 -->
+  <!-- DB: Bologna / Inter date_updated=yes -->
+
+2026-10-17  match_id=14820  fid="4893412"
+   ps_id="1637158386"
+   mt_date="2026-10-17">
+  <!-- fxdate: 17.10 / FT -->
+  <!-- fxteams: Venezia / Napoli -->
+  <!-- score: 1-0 -->
+  <!-- DB: Venezia / Napoli date_updated=yes -->
+
+2026-10-18  match_id=14814  fid="4893406"
+   ps_id="1637158391"
+   mt_date="2026-10-18">
+  <!-- fxdate: 18.10 / FT -->
+  <!-- fxteams: Juventus / Lazio -->
+  <!-- score: 0-3 -->
+  <!-- DB: Juventus / Lazio date_updated=no_change -->
+
+2026-10-18  match_id=14815  fid="4893407"
+   ps_id="1637158390"
+   mt_date="2026-10-18">
+  <!-- fxdate: 18.10 / FT -->
+  <!-- fxteams: AC Milan / Atalanta -->
+  <!-- score: 3-2 -->
+  <!-- DB: Milan / Atalanta date_updated=no_change -->
+
+2026-10-18  match_id=14812  fid="4893404"
+   ps_id="1637158388"
+   mt_date="2026-10-18">
+  <!-- fxdate: 18.10 / FT -->
+  <!-- fxteams: Fiorentina / Como -->
+  <!-- score: 1-3 -->
+  <!-- DB: Fiorentina / Como date_updated=no_change -->
+
+2026-10-18  match_id=14819  fid="4893411"
+   ps_id="1637159096"
+   mt_date="2026-10-18">
+  <!-- fxdate: 18.10 / FT -->
+  <!-- fxteams: Udinese / Lecce -->
+  <!-- score: 0-3 -->
+  <!-- DB: Udinese / Lecce date_updated=no_change -->
+
+2026-10-19  match_id=14817  fid="4893409"
+   ps_id="1637159097"
+   mt_date="2026-10-19">
+  <!-- fxdate: 19.10 / FT -->
+  <!-- fxteams: Parma / Torino -->
+  <!-- score: 0-3 -->
+  <!-- DB: Parma / Torino date_updated=yes -->
+
+2026-10-19  match_id=14816  fid="4893408"
+   ps_id="1637158393"
+   mt_date="2026-10-19">
+  <!-- fxdate: 19.10 / FT -->
+  <!-- fxteams: Monza / Cagliari -->
+  <!-- score: 4-0 -->
+  <!-- DB: Monza / Cagliari date_updated=yes -->
+
+2026-10-23  match_id=14829  fid="4893421"
+   ps_id="1638073375"
+   mt_date="2026-10-23">
+  <!-- fxdate: 23.10 / FT -->
+  <!-- fxteams: Torino / Monza -->
+  <!-- score: 3-2 -->
+  <!-- DB: Torino / Monza date_updated=yes -->
+
+2026-10-24  match_id=14826  fid="4893418"
+   ps_id="1638177072"
+   mt_date="2026-10-24">
+  <!-- fxdate: 24.10 / FT -->
+  <!-- fxteams: Lazio / Parma -->
+  <!-- score: 2-1 -->
+  <!-- DB: Lazio / Parma date_updated=yes -->
+
+2026-10-24  match_id=14828  fid="4893420"
+   ps_id="1638171976"
+   mt_date="2026-10-24">
+  <!-- fxdate: 24.10 / FT -->
+  <!-- fxteams: Napoli / Roma -->
+  <!-- score: 3-3 -->
+  <!-- DB: Napoli / Roma date_updated=yes -->
+
+2026-10-24  match_id=14822  fid="4893414"
+   ps_id="1638154576"
+   mt_date="2026-10-24">
+  <!-- fxdate: 24.10 / FT -->
+  <!-- fxteams: Cagliari / Bologna -->
+  <!-- score: 0-2 -->
+  <!-- DB: Cagliari / Bologna date_updated=yes -->
+
+2026-10-24  match_id=14823  fid="4893415"
+   ps_id="1638145376"
+   mt_date="2026-10-24">
+  <!-- fxdate: 24.10 / FT -->
+  <!-- fxteams: Como / Sassuolo -->
+  <!-- score: 2-0 -->
+  <!-- DB: Como / Sassuolo date_updated=yes -->
+
+2026-10-25  match_id=14830  fid="4893422"
+   ps_id="1638210553"
+   mt_date="2026-10-25">
+  <!-- fxdate: 25.10 / FT -->
+  <!-- fxteams: Udinese / AC Milan -->
+  <!-- score: 0-2 -->
+  <!-- DB: Udinese / Milan date_updated=no_change -->
+
+2026-10-25  match_id=14827  fid="4893419"
+   ps_id="1638204459"
+   mt_date="2026-10-25">
+  <!-- fxdate: 25.10 / FT -->
+  <!-- fxteams: Lecce / Juventus -->
+  <!-- score: 0-2 -->
+  <!-- DB: Lecce / Juventus date_updated=no_change -->
+
+2026-10-25  match_id=14821  fid="4893413"
+   ps_id="1638204458"
+   mt_date="2026-10-25">
+  <!-- fxdate: 25.10 / FT -->
+  <!-- fxteams: Atalanta / Frosinone -->
+  <!-- score: 4-4 -->
+  <!-- DB: Atalanta / Frosinone date_updated=no_change -->
+
+2026-10-25  match_id=14824  fid="4893416"
+   ps_id="1638204681"
+   mt_date="2026-10-25">
+  <!-- fxdate: 25.10 / FT -->
+  <!-- fxteams: Genoa / Venezia -->
+  <!-- score: 1-0 -->
+  <!-- DB: Genoa / Venezia date_updated=no_change -->
+
+2026-10-25  match_id=14825  fid="4893417"
+   ps_id="1638210552"
+   mt_date="2026-10-25">
+  <!-- fxdate: 25.10 / FT -->
+  <!-- fxteams: Inter / Fiorentina -->
+  <!-- score: 2-1 -->
+  <!-- DB: Inter / Fiorentina date_updated=no_change -->
+
+2026-10-27  match_id=14837  fid="4893429"
+   ps_id="1638336759"
+   mt_date="2026-10-27">
+  <!-- fxdate: 27.10 / FT -->
+  <!-- fxteams: Roma / Cagliari -->
+  <!-- score: 4-2 -->
+  <!-- DB: Roma / Cagliari date_updated=yes -->
+
+2026-10-27  match_id=14839  fid="4893431"
+   ps_id="1638336967"
+   mt_date="2026-10-27">
+  <!-- fxdate: 27.10 / FT -->
+  <!-- fxteams: Torino / Como -->
+  <!-- score: 1-3 -->
+  <!-- DB: Torino / Como date_updated=yes -->
+
+2026-10-27  match_id=14838  fid="4893430"
+   ps_id="1638325416"
+   mt_date="2026-10-27">
+  <!-- fxdate: 27.10 / FT -->
+  <!-- fxteams: Sassuolo / Lazio -->
+  <!-- score: 2-6 -->
+  <!-- DB: Sassuolo / Lazio date_updated=yes -->
+
+2026-10-28  match_id=14833  fid="4893425"
+   ps_id="1638406809"
+   mt_date="2026-10-28">
+  <!-- fxdate: 28.10 / FT -->
+  <!-- fxteams: Genoa / Juventus -->
+  <!-- score: 2-0 -->
+  <!-- DB: Genoa / Juventus date_updated=no_change -->
+
+2026-10-28  match_id=14835  fid="4893427"
+   ps_id="1638405864"
+   mt_date="2026-10-28">
+  <!-- fxdate: 28.10 / FT -->
+  <!-- fxteams: Monza / Napoli -->
+  <!-- score: 1-4 -->
+  <!-- DB: Monza / Napoli date_updated=no_change -->
+
+2026-10-28  match_id=14834  fid="4893426"
+   ps_id="1638397751"
+   mt_date="2026-10-28">
+  <!-- fxdate: 28.10 / FT -->
+  <!-- fxteams: AC Milan / Bologna -->
+  <!-- score: 2-4 -->
+  <!-- DB: Milan / Bologna date_updated=no_change -->
+
+2026-10-28  match_id=14836  fid="4893428"
+   ps_id="1638394790"
+   mt_date="2026-10-28">
+  <!-- fxdate: 28.10 / FT -->
+  <!-- fxteams: Parma / Udinese -->
+  <!-- score: 0-0 -->
+  <!-- DB: Parma / Udinese date_updated=no_change -->
+
+2026-10-28  match_id=14840  fid="4893432"
+   ps_id="1638397752"
+   mt_date="2026-10-28">
+  <!-- fxdate: 28.10 / FT -->
+  <!-- fxteams: Venezia / Inter -->
+  <!-- score: 0-2 -->
+  <!-- DB: Venezia / Inter date_updated=no_change -->
+
+2026-10-29  match_id=14831  fid="4893423"
+   ps_id="1638466665"
+   mt_date="2026-10-29">
+  <!-- fxdate: 29.10 / FT -->
+  <!-- fxteams: Fiorentina / Atalanta -->
+  <!-- score: 2-2 -->
+  <!-- DB: Fiorentina / Atalanta date_updated=yes -->
+
+2026-10-29  match_id=14832  fid="4893424"
+   ps_id="1638461221"
+   mt_date="2026-10-29">
+  <!-- fxdate: 29.10 / FT -->
+  <!-- fxteams: Frosinone / Lecce -->
+  <!-- score: 5-1 -->
+  <!-- DB: Frosinone / Lecce date_updated=yes -->
+
+2026-10-31  match_id=14848  fid="4893440"
+   ps_id="1638694277"
+   mt_date="2026-10-31">
+  <!-- fxdate: 31.10 / FT -->
+  <!-- fxteams: AC Milan / Inter -->
+  <!-- score: 3-1 -->
+  <!-- DB: Milan / Inter date_updated=yes -->
+
+2026-10-31  match_id=14850  fid="4893442"
+   ps_id="1638693702"
+   mt_date="2026-10-31">
+  <!-- fxdate: 31.10 / FT -->
+  <!-- fxteams: Udinese / Roma -->
+  <!-- score: 2-5 -->
+  <!-- DB: Udinese / Roma date_updated=yes -->
+
+2026-10-31  match_id=14842  fid="4893434"
+   ps_id="1638667014"
+   mt_date="2026-10-31">
+  <!-- fxdate: 31.10 / FT -->
+  <!-- fxteams: Bologna / Monza -->
+  <!-- score: 2-1 -->
+  <!-- DB: Bologna / Monza date_updated=yes -->
+
+2026-11-01  match_id=14845  fid="4893437"
+   ps_id="1638748167"
+   mt_date="2026-11-01">
+  <!-- fxdate: 01.11 / FT -->
+  <!-- fxteams: Juventus / Napoli -->
+  <!-- score: 2-0 -->
+  <!-- DB: Juventus / Napoli date_updated=no_change -->
+
+2026-11-01  match_id=14847  fid="4893439"
+   ps_id="1638745634"
+   mt_date="2026-11-01">
+  <!-- fxdate: 01.11 / FT -->
+  <!-- fxteams: Lecce / Genoa -->
+  <!-- score: 1-2 -->
+  <!-- DB: Lecce / Genoa date_updated=no_change -->
+
+2026-11-01  match_id=14846  fid="4893438"
+   ps_id="1638738292"
+   mt_date="2026-11-01">
+  <!-- fxdate: 01.11 / FT -->
+  <!-- fxteams: Lazio / Cagliari -->
+  <!-- score: 2-1 -->
+  <!-- DB: Lazio / Cagliari date_updated=no_change -->
+
+2026-11-01  match_id=14844  fid="4893436"
+   ps_id="1638738291"
+   mt_date="2026-11-01">
+  <!-- fxdate: 01.11 / FT -->
+  <!-- fxteams: Frosinone / Torino -->
+  <!-- score: 2-0 -->
+  <!-- DB: Frosinone / Torino date_updated=no_change -->
+
+2026-11-01  match_id=14843  fid="4893435"
+   ps_id="1638721281"
+   mt_date="2026-11-01">
+  <!-- fxdate: 01.11 / FT -->
+  <!-- fxteams: Como / Venezia -->
+  <!-- score: 1-0 -->
+  <!-- DB: Como / Venezia date_updated=no_change -->
+
+2026-11-02  match_id=14841  fid="4893433"
+   ps_id="1638781212"
+   mt_date="2026-11-02">
+  <!-- fxdate: 02.11 / FT -->
+  <!-- fxteams: Atalanta / Parma -->
+  <!-- score: 0-3 -->
+  <!-- DB: Atalanta / Parma date_updated=yes -->
+
+2026-11-02  match_id=14849  fid="4893441"
+   ps_id="1638771049"
+   mt_date="2026-11-02">
+  <!-- fxdate: 02.11 / FT -->
+  <!-- fxteams: Sassuolo / Fiorentina -->
+  <!-- score: 2-4 -->
+  <!-- DB: Sassuolo / Fiorentina date_updated=yes -->
+
+2026-11-06  match_id=14860  fid="4893452"
+   ps_id="1639104528"
+   mt_date="2026-11-06">
+  <!-- fxdate: 06.11 / FT -->
+  <!-- fxteams: Venezia / Udinese -->
+  <!-- score: 2-1 -->
+  <!-- DB: Venezia / Udinese date_updated=yes -->
+
+2026-11-07  match_id=14858  fid="4893450"
+   ps_id="1639222235"
+   mt_date="2026-11-07">
+  <!-- fxdate: 07.11 / FT -->
+  <!-- fxteams: Roma / Sassuolo -->
+  <!-- score: 3-0 -->
+  <!-- DB: Roma / Sassuolo date_updated=yes -->
+
+2026-11-07  match_id=14857  fid="4893449"
+   ps_id="1639212069"
+   mt_date="2026-11-07">
+  <!-- fxdate: 07.11 / FT -->
+  <!-- fxteams: Parma / Bologna -->
+  <!-- score: 1-2 -->
+  <!-- DB: Parma / Bologna date_updated=yes -->
+
+2026-11-07  match_id=14851  fid="4893443"
+   ps_id="1639179840"
+   mt_date="2026-11-07">
+  <!-- fxdate: 07.11 / FT -->
+  <!-- fxteams: Cagliari / Frosinone -->
+  <!-- score: 1-0 -->
+  <!-- DB: Cagliari / Frosinone date_updated=yes -->
+
+2026-11-07  match_id=14859  fid="4893451"
+   ps_id="1639183612"
+   mt_date="2026-11-07">
+  <!-- fxdate: 07.11 / FT -->
+  <!-- fxteams: Torino / Lecce -->
+  <!-- score: 1-1 -->
+  <!-- DB: Torino / Lecce date_updated=yes -->
+
+2026-11-08  match_id=14852  fid="4893444"
+   ps_id="1639273758"
+   mt_date="2026-11-08">
+  <!-- fxdate: 08.11 / FT -->
+  <!-- fxteams: Fiorentina / Juventus -->
+  <!-- score: 2-2 -->
+  <!-- DB: Fiorentina / Juventus date_updated=no_change -->
+
+2026-11-08  match_id=14854  fid="4893446"
+   ps_id="1639275269"
+   mt_date="2026-11-08">
+  <!-- fxdate: 08.11 / FT -->
+  <!-- fxteams: Inter / Como -->
+  <!-- score: 2-0 -->
+  <!-- DB: Inter / Como date_updated=no_change -->
+
+2026-11-08  match_id=14853  fid="4893445"
+   ps_id="1639261670"
+   mt_date="2026-11-08">
+  <!-- fxdate: 08.11 / FT -->
+  <!-- fxteams: Genoa / AC Milan -->
+  <!-- score: 1-2 -->
+  <!-- DB: Genoa / Milan date_updated=no_change -->
+
+2026-11-08  match_id=14855  fid="4893447"
+   ps_id="1639261671"
+   mt_date="2026-11-08">
+  <!-- fxdate: 08.11 / FT -->
+  <!-- fxteams: Monza / Atalanta -->
+  <!-- score: 0-1 -->
+  <!-- DB: Monza / Atalanta date_updated=no_change -->
+
+2026-11-08  match_id=14856  fid="4893448"
+   ps_id="1639256584"
+   mt_date="2026-11-08">
+  <!-- fxdate: 08.11 / FT -->
+  <!-- fxteams: Napoli / Lazio -->
+  <!-- score: 1-1 -->
+  <!-- DB: Napoli / Lazio date_updated=no_change -->
+
+2026-11-21  match_id=14868  fid="4893460"
+   ps_id="1639796564"
+   mt_date="2026-11-21">
+  <!-- fxdate: 21.11 / FT -->
+  <!-- fxteams: Napoli / Torino -->
+  <!-- score: 1-0 -->
+  <!-- DB: Napoli / Torino date_updated=yes -->
+
+2026-11-21  match_id=14869  fid="4893461"
+   ps_id="1639791232"
+   mt_date="2026-11-21">
+  <!-- fxdate: 21.11 / FT -->
+  <!-- fxteams: Parma / Roma -->
+  <!-- score: 1-5 -->
+  <!-- DB: Parma / Roma date_updated=yes -->
+
+2026-11-21  match_id=14863  fid="4893455"
+   ps_id="1639795958"
+   mt_date="2026-11-21">
+  <!-- fxdate: 21.11 / FT -->
+  <!-- fxteams: Como / Cagliari -->
+  <!-- score: 2-0 -->
+  <!-- DB: Como / Cagliari date_updated=yes -->
+
+2026-11-21  match_id=14865  fid="4893457"
+   ps_id="1639791231"
+   mt_date="2026-11-21">
+  <!-- fxdate: 21.11 / FT -->
+  <!-- fxteams: Lazio / Lecce -->
+  <!-- score: 3-0 -->
+  <!-- DB: Lazio / Lecce date_updated=yes -->
+
+2026-11-22  match_id=14861  fid="4893453"
+   ps_id="1639795959"
+   mt_date="2026-11-22">
+  <!-- fxdate: 22.11 / FT -->
+  <!-- fxteams: Atalanta / Inter -->
+  <!-- score: 4-4 -->
+  <!-- DB: Atalanta / Inter date_updated=no_change -->
+
+2026-11-22  match_id=14866  fid="4893458"
+   ps_id="1639796547"
+   mt_date="2026-11-22">
+  <!-- fxdate: 22.11 / FT -->
+  <!-- fxteams: AC Milan / Frosinone -->
+  <!-- score: 5-1 -->
+  <!-- DB: Milan / Frosinone date_updated=no_change -->
+
+2026-11-22  match_id=14862  fid="4893454"
+   ps_id="1639796546"
+   mt_date="2026-11-22">
+  <!-- fxdate: 22.11 / FT -->
+  <!-- fxteams: Bologna / Udinese -->
+  <!-- score: 1-1 -->
+  <!-- DB: Bologna / Udinese date_updated=no_change -->
+
+2026-11-22  match_id=14870  fid="4893462"
+   ps_id="1639791234"
+   mt_date="2026-11-22">
+  <!-- fxdate: 22.11 / FT -->
+  <!-- fxteams: Sassuolo / Genoa -->
+  <!-- score: 0-2 -->
+  <!-- DB: Sassuolo / Genoa date_updated=no_change -->
+
+2026-11-22  match_id=14864  fid="4893456"
+   ps_id="1639791229"
+   mt_date="2026-11-22">
+  <!-- fxdate: 22.11 / FT -->
+  <!-- fxteams: Juventus / Venezia -->
+  <!-- score: 4-0 -->
+  <!-- DB: Juventus / Venezia date_updated=no_change -->

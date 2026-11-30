@@ -1,0 +1,110 @@
+mt_date,match_id,fid,ps_id,home,away,score,status,fxdate,href,db_home,db_away,date_updated
+2026-08-21,13379,4899182,1632011611,Arsenal,Coventry,3-0,FT,21.08,/tm_fixture/premier_league-arsenal-coventry/4899182/,Arsenal,Coventry,no_change
+2026-08-22,13384,4899187,1632003668,Brentford,Tottenham,3-0,FT,22.08,/tm_fixture/premier_league-brentford-tottenham/4899187/,Brentford,Tottenham,no_change
+2026-08-22,13381,4899184,1632003665,Everton,Crystal Palace,2-0,FT,22.08,/tm_fixture/premier_league-everton-crystal_palace/4899184/,Everton,Crystal Palace,no_change
+2026-08-22,13382,4899185,1632011701,Ipswich,Sunderland,2-1,FT,22.08,/tm_fixture/premier_league-ipswich-sunderland/4899185/,Ipswich,Sunderland,no_change
+2026-08-22,13383,4899186,1632003664,Nott'm Forest,Leeds,0-1,FT,22.08,/tm_fixture/premier_league-nott%27m_forest-leeds/4899186/,Nott'm Forest,Leeds,no_change
+2026-08-22,13380,4899183,1632011617,Hull City,Man United,2-0,FT,22.08,/tm_fixture/premier_league-hull_city-man_united/4899183/,Hull City,Man United,no_change
+2026-08-23,13387,4899190,1632011616,Newcastle,Liverpool,2-2,FT,23.08,/tm_fixture/premier_league-newcastle-liverpool/4899190/,Newcastle,Liverpool,no_change
+2026-08-23,13385,4899188,1634164708,Brighton,Aston Villa,4-0,FT,23.08,/tm_fixture/premier_league-brighton-aston_villa/4899188/,Brighton,Aston Villa,no_change
+2026-08-23,13386,4899189,1632003667,Man City,Bournemouth,2-1,FT,23.08,/tm_fixture/premier_league-man_city-bournemouth/4899189/,Man City,Bournemouth,no_change
+2026-08-24,13388,4899191,1632003666,Fulham,Chelsea,2-3,FT,24.08,/tm_fixture/premier_league-fulham-chelsea/4899191/,Fulham,Chelsea,no_change
+2026-08-28,13389,4899196,1633204546,Crystal Palace,Man City,1-4,FT,28.08,/tm_fixture/premier_league-crystal_palace-man_city/4899196/,Crystal Palace,Man City,no_change
+2026-08-29,13393,4899201,1633204547,Tottenham,Newcastle,0-2,FT,29.08,/tm_fixture/premier_league-tottenham-newcastle/4899201/,Tottenham,Newcastle,no_change
+2026-08-29,13391,4899193,1634425787,Bournemouth,Everton,1-1,FT,29.08,/tm_fixture/premier_league-bournemouth-everton/4899193/,Bournemouth,Everton,no_change
+2026-08-29,13392,4899195,1634444737,Coventry,Hull City,0-1,FT,29.08,/tm_fixture/premier_league-coventry-hull_city/4899195/,Coventry,Hull City,no_change
+2026-08-29,13390,4899198,1633209171,Liverpool,Nott'm Forest,2-2,FT,29.08,/tm_fixture/premier_league-liverpool-nott%27m_forest/4899198/,Liverpool,Nott'm Forest,no_change
+2026-08-30,13397,4899199,1634425802,Man United,Ipswich,5-2,FT,30.08,/tm_fixture/premier_league-man_united-ipswich/4899199/,Man United,Ipswich,no_change
+2026-08-30,13394,4899194,1634440436,Chelsea,Brighton,4-3,FT,30.08,/tm_fixture/premier_league-chelsea-brighton/4899194/,Chelsea,Brighton,no_change
+2026-08-30,13395,4899197,1634444752,Leeds,Brentford,1-1,FT,30.08,/tm_fixture/premier_league-leeds-brentford/4899197/,Leeds,Brentford,no_change
+2026-08-30,13396,4899200,1634440437,Sunderland,Fulham,1-0,FT,30.08,/tm_fixture/premier_league-sunderland-fulham/4899200/,Sunderland,Fulham,no_change
+2026-08-31,13398,4899192,1634440427,Aston Villa,Arsenal,0-1,FT,31.08,/tm_fixture/premier_league-aston_villa-arsenal/4899192/,Aston Villa,Arsenal,no_change
+2026-09-04,13399,4899273,1634444777,Ipswich,Liverpool,0-2,FT,04.09,/tm_fixture/premier_league-ipswich-liverpool/4899273/,Ipswich,Liverpool,no_change
+2026-09-05,13406,4899272,1634530180,Hull City,Aston Villa,0-0,FT,05.09,/tm_fixture/premier_league-hull_city-aston_villa/4899272/,Hull City,Aston Villa,no_change
+2026-09-05,13401,4899268,1634530080,Brentford,Sunderland,1-1,FT,05.09,/tm_fixture/premier_league-brentford-sunderland/4899268/,Brentford,Sunderland,no_change
+2026-09-05,13402,4899269,1634530079,Brighton,Leeds,1-1,FT,05.09,/tm_fixture/premier_league-brighton-leeds/4899269/,Brighton,Leeds,no_change
+2026-09-05,13403,4899271,1634530286,Fulham,Crystal Palace,2-3,FT,05.09,/tm_fixture/premier_league-fulham-crystal_palace/4899271/,Fulham,Crystal Palace,no_change
+2026-09-05,13404,4899274,1634530078,Man City,Coventry,1-0,FT,05.09,/tm_fixture/premier_league-man_city-coventry/4899274/,Man City,Coventry,no_change
+2026-09-05,13405,4899276,1634530181,Nott'm Forest,Tottenham,0-0,FT,05.09,/tm_fixture/premier_league-nott%27m_forest-tottenham/4899276/,Nott'm Forest,Tottenham,no_change
+2026-09-05,13400,4899275,1634530182,Newcastle,Bournemouth,2-2,FT,05.09,/tm_fixture/premier_league-newcastle-bournemouth/4899275/,Newcastle,Bournemouth,no_change
+2026-09-06,13408,4899267,1634624929,Arsenal,Chelsea,2-1,FT,06.09,/tm_fixture/premier_league-arsenal-chelsea/4899267/,Arsenal,Chelsea,no_change
+2026-09-06,13407,4899270,1634624930,Everton,Man United,2-2,FT,06.09,/tm_fixture/premier_league-everton-man_united/4899270/,Everton,Man United,no_change
+2026-09-12,13415,4899285,1635091694,Sunderland,Arsenal,0-2,FT,12.09,/tm_fixture/premier_league-sunderland-arsenal/4899285/,Sunderland,Arsenal,no_change
+2026-09-12,13414,4899286,1635098601,Tottenham,Everton,0-0,FT,12.09,/tm_fixture/premier_league-tottenham-everton/4899286/,Tottenham,Everton,no_change
+2026-09-12,13409,4899277,1635205184,Bournemouth,Brentford,2-2,FT,12.09,/tm_fixture/premier_league-bournemouth-brentford/4899277/,Bournemouth,Brentford,no_change
+2026-09-12,13410,4899278,1635071627,Aston Villa,Nott'm Forest,1-2,FT,12.09,/tm_fixture/premier_league-aston_villa-nott%27m_forest/4899278/,Aston Villa,Nott'm Forest,no_change
+2026-09-12,13411,4899279,1635091695,Chelsea,Hull City,2-2,FT,12.09,/tm_fixture/premier_league-chelsea-hull_city/4899279/,Chelsea,Hull City,no_change
+2026-09-12,13412,4899281,1635033040,Crystal Palace,Ipswich,2-3,FT,12.09,/tm_fixture/premier_league-crystal_palace-ipswich/4899281/,Crystal Palace,Ipswich,no_change
+2026-09-12,13413,4899283,1635091693,Liverpool,Fulham,0-0,FT,12.09,/tm_fixture/premier_league-liverpool-fulham/4899283/,Liverpool,Fulham,no_change
+2026-09-13,13417,4899284,1635132230,Man United,Man City,0-1,FT,13.09,/tm_fixture/premier_league-man_united-man_city/4899284/,Man United,Man City,no_change
+2026-09-13,13416,4899280,1635208833,Coventry,Brighton,0-5,FT,13.09,/tm_fixture/premier_league-coventry-brighton/4899280/,Coventry,Brighton,no_change
+2026-09-14,13418,4899282,1635196857,Leeds,Newcastle,4-1,FT,14.09,/tm_fixture/premier_league-leeds-newcastle/4899282/,Leeds,Newcastle,no_change
+2026-09-18,13419,4899288,1635909173,Brentford,Chelsea,3-0,FT,18.09,/tm_fixture/premier_league-brentford-chelsea/4899288/,Brentford,Chelsea,no_change
+2026-09-19,13426,4899295,1635918927,Nott'm Forest,Coventry,0-1,FT,19.09,/tm_fixture/premier_league-nott%27m_forest-coventry/4899295/,Nott'm Forest,Coventry,no_change
+2026-09-19,13421,4899289,1635909172,Brighton,Arsenal,3-0,FT,19.09,/tm_fixture/premier_league-brighton-arsenal/4899289/,Brighton,Arsenal,no_change
+2026-09-19,13422,4899290,1635909175,Everton,Ipswich,1-0,FT,19.09,/tm_fixture/premier_league-everton-ipswich/4899290/,Everton,Ipswich,no_change
+2026-09-19,13425,4899294,1635918924,Newcastle,Hull City,2-1,FT,19.09,/tm_fixture/premier_league-newcastle-hull_city/4899294/,Newcastle,Hull City,no_change
+2026-09-19,13420,4899296,1635909174,Tottenham,Aston Villa,2-3,FT,19.09,/tm_fixture/premier_league-tottenham-aston_villa/4899296/,Tottenham,Aston Villa,no_change
+2026-09-20,13428,4899291,1635920597,Fulham,Man United,1-1,FT,20.09,/tm_fixture/premier_league-fulham-man_united/4899291/,Fulham,Man United,no_change
+2026-09-20,13427,4899287,1635918928,Bournemouth,Liverpool,0-1,FT,20.09,/tm_fixture/premier_league-bournemouth-liverpool/4899287/,Bournemouth,Liverpool,no_change
+2026-09-20,13423,4899292,1635918926,Leeds,Crystal Palace,0-0,FT,20.09,/tm_fixture/premier_league-leeds-crystal_palace/4899292/,Leeds,Crystal Palace,yes
+2026-09-20,13424,4899293,1635920598,Man City,Sunderland,5-3,FT,20.09,/tm_fixture/premier_league-man_city-sunderland/4899293/,Man City,Sunderland,yes
+2026-10-10,13434,4899305,1636486484,Man United,Tottenham,1-1,FT,10.10,/tm_fixture/premier_league-man_united-tottenham/4899305/,Man United,Tottenham,no_change
+2026-10-10,13430,4899298,1636486480,Aston Villa,Brentford,2-2,FT,10.10,/tm_fixture/premier_league-aston_villa-brentford/4899298/,Aston Villa,Brentford,no_change
+2026-10-10,13431,4899299,1636483915,Chelsea,Bournemouth,5-1,FT,10.10,/tm_fixture/premier_league-chelsea-bournemouth/4899299/,Chelsea,Bournemouth,no_change
+2026-10-10,13432,4899303,1636480727,Ipswich,Fulham,2-1,FT,10.10,/tm_fixture/premier_league-ipswich-fulham/4899303/,Ipswich,Fulham,no_change
+2026-10-10,13433,4899306,1636486479,Sunderland,Brighton,0-2,FT,10.10,/tm_fixture/premier_league-sunderland-brighton/4899306/,Sunderland,Brighton,no_change
+2026-10-10,13429,4899297,1636483914,Arsenal,Leeds,2-1,FT,10.10,/tm_fixture/premier_league-arsenal-leeds/4899297/,Arsenal,Leeds,no_change
+2026-10-11,13437,4899304,1636549955,Liverpool,Man City,0-3,FT,11.10,/tm_fixture/premier_league-liverpool-man_city/4899304/,Liverpool,Man City,no_change
+2026-10-11,13435,4899301,1636537510,Crystal Palace,Nott'm Forest,3-1,FT,11.10,/tm_fixture/premier_league-crystal_palace-nott%27m_forest/4899301/,Crystal Palace,Nott'm Forest,no_change
+2026-10-11,13436,4899302,1636549954,Hull City,Everton,2-2,FT,11.10,/tm_fixture/premier_league-hull_city-everton/4899302/,Hull City,Everton,no_change
+2026-10-12,13438,4899300,1636549953,Coventry,Newcastle,4-1,FT,12.10,/tm_fixture/premier_league-coventry-newcastle/4899300/,Coventry,Newcastle,no_change
+2026-10-17,13443,4899314,1637095137,Newcastle,Aston Villa,0-1,FT,17.10,/tm_fixture/premier_league-newcastle-aston_villa/4899314/,Newcastle,Aston Villa,no_change
+2026-10-17,13440,4899308,1637090757,Brentford,Liverpool,1-2,FT,17.10,/tm_fixture/premier_league-brentford-liverpool/4899308/,Brentford,Liverpool,no_change
+2026-10-17,13441,4899311,1637090760,Fulham,Hull City,1-0,FT,17.10,/tm_fixture/premier_league-fulham-hull_city/4899311/,Fulham,Hull City,no_change
+2026-10-17,13442,4899313,1637095136,Man City,Ipswich,3-2,FT,17.10,/tm_fixture/premier_league-man_city-ipswich/4899313/,Man City,Ipswich,no_change
+2026-10-17,13439,4899310,1637086528,Everton,Chelsea,0-2,FT,17.10,/tm_fixture/premier_league-everton-chelsea/4899310/,Everton,Chelsea,no_change
+2026-10-18,13447,4899315,1637086549,Nott'm Forest,Arsenal,0-1,FT,18.10,/tm_fixture/premier_league-nott%27m_forest-arsenal/4899315/,Nott'm Forest,Arsenal,no_change
+2026-10-18,13444,4899307,1637095138,Bournemouth,Sunderland,2-0,FT,18.10,/tm_fixture/premier_league-bournemouth-sunderland/4899307/,Bournemouth,Sunderland,no_change
+2026-10-18,13445,4899309,1637090765,Brighton,Crystal Palace,5-0,FT,18.10,/tm_fixture/premier_league-brighton-crystal_palace/4899309/,Brighton,Crystal Palace,no_change
+2026-10-18,13446,4899312,1637086547,Leeds,Man United,1-1,FT,18.10,/tm_fixture/premier_league-leeds-man_united/4899312/,Leeds,Man United,no_change
+2026-10-19,13448,4899316,1637090767,Tottenham,Coventry,3-1,FT,19.10,/tm_fixture/premier_league-tottenham-coventry/4899316/,Tottenham,Coventry,no_change
+2026-10-23,13449,4899331,1638176983,Ipswich,Nott'm Forest,1-1,FT,23.10,/tm_fixture/premier_league-ipswich-nott%27m_forest/4899331/,Ipswich,Nott'm Forest,no_change
+2026-10-24,13454,4899327,1638176987,Chelsea,Tottenham,0-2,FT,24.10,/tm_fixture/premier_league-chelsea-tottenham/4899327/,Chelsea,Tottenham,no_change
+2026-10-24,13451,4899325,1638176989,Arsenal,Everton,2-0,FT,24.10,/tm_fixture/premier_league-arsenal-everton/4899325/,Arsenal,Everton,no_change
+2026-10-24,13452,4899328,1638173819,Coventry,Fulham,0-1,FT,24.10,/tm_fixture/premier_league-coventry-fulham/4899328/,Coventry,Fulham,no_change
+2026-10-24,13450,4899326,1638171983,Aston Villa,Man City,2-1,FT,24.10,/tm_fixture/premier_league-aston_villa-man_city/4899326/,Aston Villa,Man City,no_change
+2026-10-25,13458,4899334,1638171986,Sunderland,Leeds,0-0,FT,25.10,/tm_fixture/premier_league-sunderland-leeds/4899334/,Sunderland,Leeds,no_change
+2026-10-25,13455,4899329,1638171985,Crystal Palace,Newcastle,0-2,FT,25.10,/tm_fixture/premier_league-crystal_palace-newcastle/4899329/,Crystal Palace,Newcastle,no_change
+2026-10-25,13456,4899330,1638171982,Hull City,Brentford,1-1,FT,25.10,/tm_fixture/premier_league-hull_city-brentford/4899330/,Hull City,Brentford,no_change
+2026-10-25,13453,4899332,1638171984,Liverpool,Brighton,2-0,FT,25.10,/tm_fixture/premier_league-liverpool-brighton/4899332/,Liverpool,Brighton,yes
+2026-10-25,13457,4899333,1638176990,Man United,Bournemouth,0-3,FT,25.10,/tm_fixture/premier_league-man_united-bournemouth/4899333/,Man United,Bournemouth,no_change
+2026-10-31,13466,4899336,1638676649,Aston Villa,Fulham,1-1,FT,31.10,/tm_fixture/premier_league-aston_villa-fulham/4899336/,Aston Villa,Fulham,yes
+2026-10-31,13465,4899344,1638686118,Tottenham,Crystal Palace,2-0,FT,31.10,/tm_fixture/premier_league-tottenham-crystal_palace/4899344/,Tottenham,Crystal Palace,no_change
+2026-10-31,13460,4899335,1638686119,Bournemouth,Leeds,2-0,FT,31.10,/tm_fixture/premier_league-bournemouth-leeds/4899335/,Bournemouth,Leeds,no_change
+2026-10-31,13461,4899337,1638686115,Brentford,Nott'm Forest,2-0,FT,31.10,/tm_fixture/premier_league-brentford-nott%27m_forest/4899337/,Brentford,Nott'm Forest,no_change
+2026-10-31,13462,4899339,1638676650,Coventry,Sunderland,3-1,FT,31.10,/tm_fixture/premier_league-coventry-sunderland/4899339/,Coventry,Sunderland,no_change
+2026-10-31,13463,4899340,1638676647,Hull City,Ipswich,2-2,FT,31.10,/tm_fixture/premier_league-hull_city-ipswich/4899340/,Hull City,Ipswich,no_change
+2026-10-31,13464,4899342,1638676646,Man City,Brighton,0-1,FT,31.10,/tm_fixture/premier_league-man_city-brighton/4899342/,Man City,Brighton,no_change
+2026-10-31,13459,4899338,1638686116,Chelsea,Man United,2-0,FT,31.10,/tm_fixture/premier_league-chelsea-man_united/4899338/,Chelsea,Man United,no_change
+2026-11-01,13467,4899341,1638388732,Liverpool,Arsenal,0-1,FT,01.11,/tm_fixture/premier_league-liverpool-arsenal/4899341/,Liverpool,Arsenal,no_change
+2026-11-02,13468,4899343,1638676652,Newcastle,Everton,0-1,FT,02.11,/tm_fixture/premier_league-newcastle-everton/4899343/,Newcastle,Everton,no_change
+2026-11-06,13472,4899348,1639210947,Everton,Coventry,3-1,FT,06.11,/tm_fixture/premier_league-everton-coventry/4899348/,Everton,Coventry,yes
+2026-11-07,13477,4899353,1639201954,Nott'm Forest,Man City,3-1,FT,07.11,/tm_fixture/premier_league-nott%27m_forest-man_city/4899353/,Nott'm Forest,Man City,no_change
+2026-11-07,13469,4899345,1639210953,Arsenal,Hull City,1-0,FT,07.11,/tm_fixture/premier_league-arsenal-hull_city/4899345/,Arsenal,Hull City,no_change
+2026-11-07,13473,4899349,1639210956,Fulham,Newcastle,1-1,FT,07.11,/tm_fixture/premier_league-fulham-newcastle/4899349/,Fulham,Newcastle,no_change
+2026-11-07,13475,4899351,1639202150,Leeds,Tottenham,1-0,FT,07.11,/tm_fixture/premier_league-leeds-tottenham/4899351/,Leeds,Tottenham,no_change
+2026-11-08,13476,4899352,1639201955,Man United,Aston Villa,4-4,FT,08.11,/tm_fixture/premier_league-man_united-aston_villa/4899352/,Man United,Aston Villa,yes
+2026-11-08,13470,4899346,1639210957,Brighton,Brentford,2-0,FT,08.11,/tm_fixture/premier_league-brighton-brentford/4899346/,Brighton,Brentford,yes
+2026-11-08,13471,4899347,1639201957,Crystal Palace,Liverpool,1-3,FT,08.11,/tm_fixture/premier_league-crystal_palace-liverpool/4899347/,Crystal Palace,Liverpool,yes
+2026-11-08,13474,4899350,1639202152,Ipswich,Bournemouth,1-2,FT,08.11,/tm_fixture/premier_league-ipswich-bournemouth/4899350/,Ipswich,Bournemouth,yes
+2026-11-08,13478,4899354,1639201953,Sunderland,Chelsea,1-0,FT,08.11,/tm_fixture/premier_league-sunderland-chelsea/4899354/,Sunderland,Chelsea,yes
+2026-11-21,13487,4899363,1639746856,Newcastle,Arsenal,2-2,FT,21.11,/tm_fixture/premier_league-newcastle-arsenal/4899363/,Newcastle,Arsenal,no_change
+2026-11-21,13479,4899355,1639737332,Bournemouth,Nott'm Forest,2-0,FT,21.11,/tm_fixture/premier_league-bournemouth-nott%27m_forest/4899355/,Bournemouth,Nott'm Forest,no_change
+2026-11-21,13480,4899356,1639746854,Aston Villa,Sunderland,0-0,FT,21.11,/tm_fixture/premier_league-aston_villa-sunderland/4899356/,Aston Villa,Sunderland,no_change
+2026-11-21,13482,4899358,1639746857,Chelsea,Leeds,1-4,FT,21.11,/tm_fixture/premier_league-chelsea-leeds/4899358/,Chelsea,Leeds,no_change
+2026-11-21,13483,4899359,1639740186,Coventry,Crystal Palace,3-2,FT,21.11,/tm_fixture/premier_league-coventry-crystal_palace/4899359/,Coventry,Crystal Palace,no_change
+2026-11-21,13488,4899364,1639746853,Tottenham,Ipswich,2-0,FT,21.11,/tm_fixture/premier_league-tottenham-ipswich/4899364/,Tottenham,Ipswich,no_change
+2026-11-21,13486,4899362,1639746855,Man City,Fulham,1-1,FT,21.11,/tm_fixture/premier_league-man_city-fulham/4899362/,Man City,Fulham,no_change
+2026-11-22,13485,4899361,1638976350,Liverpool,Man United,4-0,FT,22.11,/tm_fixture/premier_league-liverpool-man_united/4899361/,Liverpool,Man United,yes
+2026-11-22,13484,4899360,1639740189,Hull City,Brighton,2-0,FT,22.11,/tm_fixture/premier_league-hull_city-brighton/4899360/,Hull City,Brighton,yes
