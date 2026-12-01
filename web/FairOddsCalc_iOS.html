@@ -5666,6 +5666,40 @@ bash scripts/update_and_serve.sh --start</div>
       const clone = Object.assign({}, model, { st: Object.assign({}, model.st, { ratings }) });
       return gmPredict(clone, homeId, awayId, opt);
     }
+    function bt5MapKey(map, teamId){
+      if (!map || teamId == null) return null;
+      if (Object.prototype.hasOwnProperty.call(map, teamId) && map[teamId] != null && isFinite(Number(map[teamId]))) return teamId;
+      const s = String(teamId);
+      if (Object.prototype.hasOwnProperty.call(map, s) && map[s] != null && isFinite(Number(map[s]))) return s;
+      const n = Number(teamId);
+      if (Number.isFinite(n) && Object.prototype.hasOwnProperty.call(map, n) && map[n] != null && isFinite(Number(map[n]))) return n;
+      return null;
+    }
+    /** Копия модели: у команды rating += δ, attack += δ, defense −= δ. Исходную модель не меняет. */
+    function gmPredictStrengthShift(model, homeId, awayId, opt, homeDelta, awayDelta){
+      const st = (model && model.st) || {};
+      const gl = (model && model.gl) || {};
+      const ratings = Object.assign({}, st.ratings || {});
+      const attack = Object.assign({}, gl.attack || {});
+      const defense = Object.assign({}, gl.defense || {});
+      function bump(teamId, delta){
+        const d = Number(delta);
+        if (!d) return;
+        const rk = bt5MapKey(ratings, teamId);
+        const ak = bt5MapKey(attack, teamId);
+        const dk = bt5MapKey(defense, teamId);
+        if (rk != null) ratings[rk] = Number(ratings[rk]) + d;
+        if (ak != null) attack[ak] = Number(attack[ak]) + d;
+        if (dk != null) defense[dk] = Number(defense[dk]) - d;
+      }
+      bump(homeId, homeDelta);
+      bump(awayId, awayDelta);
+      const clone = Object.assign({}, model, {
+        st: Object.assign({}, st, { ratings }),
+        gl: Object.assign({}, gl, { attack, defense }),
+      });
+      return gmPredict(clone, homeId, awayId, opt || {});
+    }
     function bt5ShiftProbe(model, homeId, awayId, opt){
       if (!model || !model.st || !model.st.ratings){
         return { canShift: false, reason: 'модель линии не обучена' };
@@ -10685,6 +10719,104 @@ bash scripts/update_and_serve.sh --start</div>
       const band = ft && ft.rangeAvailable && ft.range ? ft.range[outcome] : null;
       return core + bt5OddsSuffix(baseOdds, band);
     }
+    function bt5ScenarioOdds(p, useM, mg){
+      if (!(p > 0) || !isFinite(Number(p))) return null;
+      return (useM && mg > 0) ? 1 / (Number(p) * (1 + mg)) : 1 / Number(p);
+    }
+    function bt5WeightsFor(ft, cat, homeIsFav){
+      const table = (ft && ft.weights) || {};
+      const w = table[cat] || table.equal || { favorite: 0.5, underdog: 0.5, underdog_cap: 1 };
+      if (cat === 'equal') return { hw: Number(w.favorite), aw: Number(w.underdog) };
+      const dog = Math.min(Number(w.underdog), Number(w.underdog_cap));
+      return homeIsFav
+        ? { hw: Number(w.favorite), aw: dog }
+        : { hw: dog, aw: Number(w.favorite) };
+    }
+    /** min/max δ серии → сценарии на копии текущей модели, кэф с маржой базовой линии. */
+    function bt5EnsureOddsRange(ft, useM, mg, baseHomeOdds, baseAwayOdds){
+      if (!ft || !ft.rangeReady || !gmModelLegacy || !gmModelLegacy.st) {
+        if (ft) { ft.range = null; ft.rangeAvailable = false; }
+        return;
+      }
+      const picked = (typeof goalPredSelectedTeams === 'function') ? goalPredSelectedTeams() : null;
+      if (!picked) {
+        ft.range = null;
+        ft.rangeAvailable = false;
+        return;
+      }
+      const opt = {
+        neutral: !!(document.getElementById('goalNeutral') && document.getElementById('goalNeutral').checked),
+        derby: !!(document.getElementById('goalDerby') && document.getElementById('goalDerby').checked),
+      };
+      const sig = [picked.homeId, picked.awayId, useM ? 1 : 0, Number(mg) || 0, opt.neutral ? 1 : 0, opt.derby ? 1 : 0].join('|');
+      if (ft._rangeSig === sig && ft.range) return;
+      const hAdj = ft.adjustments && ft.adjustments.home;
+      const aAdj = ft.adjustments && ft.adjustments.away;
+      if (!hAdj && !aAdj) {
+        ft.range = null;
+        ft.rangeAvailable = false;
+        return;
+      }
+      ft.range = null;
+      ft.rangeAvailable = false;
+      const homeIsFav = Number(baseHomeOdds) <= Number(baseAwayOdds);
+      const favOdds = homeIsFav ? Number(baseHomeOdds) : Number(baseAwayOdds);
+      const clearMax = Number(ft.clearFavoriteMaxOdds) || 1.50;
+      let eqOdds = null;
+      try {
+        const ratings = gmModelLegacy.st.ratings || {};
+        const ids = Object.keys(ratings);
+        if (ids.length >= 2 && favOdds > clearMax + 1e-9){
+          const mean = ids.reduce((s, k) => s + Number(ratings[k]), 0) / ids.length;
+          const shifts = {};
+          const hk = bt5MapKey(ratings, picked.homeId);
+          const ak = bt5MapKey(ratings, picked.awayId);
+          if (hk != null) shifts[hk] = mean - Number(ratings[hk]);
+          if (ak != null) shifts[ak] = mean - Number(ratings[ak]);
+          const eq = gmPredictShifted(gmModelLegacy, picked.homeId, picked.awayId, { neutral: opt.neutral, derby: false }, shifts);
+          eqOdds = homeIsFav ? bt5ScenarioOdds(eq.markets.p1, useM, mg) : bt5ScenarioOdds(eq.markets.p2, useM, mg);
+        }
+      } catch (_e) { eqOdds = null; }
+      let cat = 'equal';
+      if (favOdds <= clearMax + 1e-9) cat = 'clear';
+      else if (eqOdds != null && isFinite(eqOdds) && favOdds < eqOdds - 1e-6) cat = 'moderate';
+      const w = bt5WeightsFor(ft, cat, homeIsFav);
+      const hVals = hAdj ? [Number(hAdj.lo), Number(hAdj.hi)] : [0];
+      const aVals = aAdj ? [Number(aAdj.lo), Number(aAdj.hi)] : [0];
+      const bag = { home: [], draw: [], away: [] };
+      const seen = {};
+      try {
+        hVals.forEach(hd => {
+          aVals.forEach(ad => {
+            const key = hd.toFixed(6) + '|' + ad.toFixed(6);
+            if (seen[key]) return;
+            seen[key] = true;
+            const pred = gmPredictStrengthShift(
+              gmModelLegacy, picked.homeId, picked.awayId, opt, hd * w.hw, ad * w.aw
+            );
+            bag.home.push(bt5ScenarioOdds(pred.markets.p1, useM, mg));
+            bag.draw.push(bt5ScenarioOdds(pred.markets.px, useM, mg));
+            bag.away.push(bt5ScenarioOdds(pred.markets.p2, useM, mg));
+          });
+        });
+      } catch (_e) {
+        ft.range = null;
+        ft.rangeAvailable = false;
+        ft._rangeSig = sig;
+        return;
+      }
+      const span = (xs) => {
+        const v = xs.filter(x => x > 1 && isFinite(x));
+        if (!v.length) return null;
+        return { lo: Math.min.apply(null, v), hi: Math.max.apply(null, v) };
+      };
+      const range = { home: span(bag.home), draw: span(bag.draw), away: span(bag.away) };
+      if (!range.home || !range.draw || !range.away) return;
+      ft.range = range;
+      ft.rangeAvailable = true;
+      ft._rangeSig = sig;
+      ft.rangeCategory = cat;
+    }
     function bt5OddsSuffix(baseOdds, band){
       if (!band || band.lo == null || band.hi == null) return '';
       const lo = Number(band.lo), hi = Number(band.hi), base = Number(baseOdds);
@@ -10707,9 +10839,12 @@ bash scripts/update_and_serve.sh --start</div>
       const body = rows.map(m => {
         const dev = m.devPp != null && isFinite(Number(m.devPp)) ? Number(m.devPp) : null;
         const devTxt = dev == null ? '—' : `${dev > 0 ? '+' : ''}${dev.toFixed(2)}`;
-        const mark = m.inSeries ? ' · серия' : '';
+        let mark = '';
+        if (m.inRangeSeries) mark += ' · снимок серии';
+        else if (m.inSeries) mark += ' · серия';
+        if (m.replayOk && !m.inRangeSeries) mark += ' · снимок';
         const gap = m.status && m.status !== 'ok' ? ` <span class="hint">(${escapeHtml(String(m.status))})</span>` : '';
-        return `<tr${m.inSeries ? ' style="background:#f0fdf4"' : ''}>
+        return `<tr${m.inRangeSeries || m.inSeries ? ' style="background:#f0fdf4"' : ''}>
           <td>${escapeHtml(m.date || '')}</td>
           <td>${escapeHtml((m.role === 'away' ? 'в гостях' : 'дома') + ' · ' + (m.opponent || ''))}${mark}${gap}</td>
           <td class="num">${escapeHtml(bt5FmtOdds(m.ourOdds))}</td>
@@ -10751,6 +10886,8 @@ bash scripts/update_and_serve.sh --start</div>
       const cells = row.querySelectorAll('td.odds');
       if (cells.length < 3) return;
       const snap = lastLine1x2Snap;
+      const ft = trendsLastResult && trendsLastResult.freshTendency;
+      bt5EnsureOddsRange(ft, snap.useM, snap.mg, snap.kk1, snap.kk2);
       const r1 = trendsRecOddsBoth(snap.p1, 'HOME', snap.useM, snap.mg);
       const rx = trendsRecOddsBoth(snap.px, 'DRAW', snap.useM, snap.mg);
       const r2 = trendsRecOddsBoth(snap.p2, 'AWAY', snap.useM, snap.mg);
@@ -12702,7 +12839,124 @@ bash scripts/update_and_serve.sh --start</div>
       }
       return data;
     }
+    function bt5SavedProbs(predictionData){
+      const markets = (predictionData && predictionData.markets) || [];
+      const m1 = markets.find(m => m && m.market === '1X2');
+      const out = { home: null, draw: null, away: null };
+      ((m1 && m1.outcomes) || []).forEach(o => {
+        if (!o) return;
+        if (o.outcome === 'HOME') out.home = Number(o.probability);
+        if (o.outcome === 'DRAW') out.draw = Number(o.probability);
+        if (o.outcome === 'AWAY') out.away = Number(o.probability);
+      });
+      return out;
+    }
+    function bt5ReadClub(model, teamId){
+      const ratings = model && model.st && model.st.ratings;
+      const attack = model && model.gl && model.gl.attack;
+      const defense = model && model.gl && model.gl.defense;
+      const num = (map) => {
+        const k = bt5MapKey(map, teamId);
+        return k == null ? null : Number(map[k]);
+      };
+      return { teamId: Number(teamId), rating: num(ratings), attack: num(attack), defense: num(defense) };
+    }
+    function bt5ProbDiff(a, b){
+      return Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]), Math.abs(a[2] - b[2]));
+    }
+    /** Снимок сил, которыми посчитан сохранённый 1X2. replayOk только если повтор в нуле совпал. */
+    function bt5BuildCalculationSnapshot(model, pred, args, saved){
+      const savedArr = [Number(saved && saved.home), Number(saved && saved.draw), Number(saved && saved.away)];
+      const snap = {
+        version: 1,
+        savedAt: new Date().toISOString(),
+        engine: 'fair-odds-legacy',
+        strengthKnob: 'rating += δ, attack += δ, defense -= δ',
+        probs: { home: savedArr[0], draw: savedArr[1], away: savedArr[2] },
+        settings: {
+          neutral: !!(args && args.neutral),
+          derby: !!(args && args.derby),
+          ha: model && model.st && model.st.H != null ? Number(model.st.H) : null,
+          hEff: null,
+          homeRotation: (args && args.homeRot) || 'none',
+          awayRotation: (args && args.awayRot) || 'none',
+          rotationAdjusted: !!(args && args.rotationAdj && args.rotationAdj.adjustment_available),
+        },
+        home: model && args ? bt5ReadClub(model, args.homeId) : null,
+        away: model && args ? bt5ReadClub(model, args.awayId) : null,
+        replayOk: false,
+      };
+      if (model && model.st && model.cfg && typeof gmEffectiveH === 'function'){
+        try {
+          snap.settings.hEff = Number(gmEffectiveH(model.st, model.cfg, snap.settings.neutral, snap.settings.derby));
+        } catch (_e) { snap.settings.hEff = null; }
+      }
+      if (!pred || !pred.markets || !model || !args){
+        snap.reason = 'нет прогноза модели';
+        return snap;
+      }
+      const maxG = (model.cfg && model.cfg.maxGoals) || GM_MAX;
+      try {
+        const mat = gmJointScoreMatrix(pred.lh, pred.la, pred.alphaFinal || 0, pred.rhoFinal || 0, maxG);
+        const got = gm1x2(mat);
+        snap.replay = {
+          lh: pred.lh, la: pred.la,
+          alpha: pred.alphaFinal || 0, rho: pred.rhoFinal || 0, maxGoals: maxG,
+          matrixProbs: { home: got[0], draw: got[1], away: got[2] },
+        };
+      } catch (_e) {}
+      const modelArr = [Number(pred.markets.p1), Number(pred.markets.px), Number(pred.markets.p2)];
+      if (snap.settings.rotationAdjusted){
+        snap.reason = 'ротация заменила сохранённые вероятности, снимок сил их не повторяет';
+        if (modelArr.every(x => isFinite(x)) && savedArr.every(x => isFinite(x))) snap.replayError = bt5ProbDiff(modelArr, savedArr);
+        return snap;
+      }
+      if (!savedArr.every(x => x > 0 && isFinite(x)) || !modelArr.every(x => x > 0 && isFinite(x))){
+        snap.reason = 'нет вероятностей 1X2';
+        return snap;
+      }
+      const steps = [];
+      for (let d = -0.6; d <= 0.6001; d += 0.2) steps.push(Math.round(d * 10) / 10);
+      const opt = { neutral: snap.settings.neutral, derby: snap.settings.derby };
+      const pack = (res) => [res.markets.p1, res.markets.px, res.markets.p2];
+      let homeCurve, awayCurve, zi = -1;
+      try {
+        homeCurve = steps.map(d => pack(gmPredictStrengthShift(model, args.homeId, args.awayId, opt, d, 0)));
+        awayCurve = steps.map(d => pack(gmPredictStrengthShift(model, args.homeId, args.awayId, opt, 0, d)));
+        zi = steps.findIndex(s => Math.abs(s) < 1e-9);
+      } catch (e){
+        snap.reason = (e && e.message) ? e.message : 'кривая силы не посчиталась';
+        return snap;
+      }
+      const zeroH = zi >= 0 ? homeCurve[zi] : null;
+      const zeroA = zi >= 0 ? awayCurve[zi] : null;
+      const errSaved = zeroH ? bt5ProbDiff(zeroH, savedArr) : 1;
+      const errModel = zeroH ? bt5ProbDiff(zeroH, modelArr) : 1;
+      const errAway = zeroA ? bt5ProbDiff(zeroA, modelArr) : 1;
+      snap.steps = steps;
+      snap.homeCurve = homeCurve;
+      snap.awayCurve = awayCurve;
+      snap.replayError = Math.max(errSaved, errModel, errAway);
+      const clubOk = (c) => c && [c.rating, c.attack, c.defense].every(x => x != null && isFinite(Number(x)));
+      const settingsOk = isFinite(Number(snap.settings.ha)) && isFinite(Number(snap.settings.hEff));
+      snap.replayOk = errSaved < 1e-3 && errModel < 1e-3 && errAway < 1e-3 && clubOk(snap.home) && clubOk(snap.away) && settingsOk;
+      if (!snap.replayOk) snap.reason = 'повтор снимка не совпал с сохранёнными П1/X/П2';
+      return snap;
+    }
     async function idealOnSuccessfulCalc(args){
+      const predictionData = idealBuildPredictionData(args.predL, args.predA, args.useM, args.mg, args.rotationAdj);
+      let calculationSnapshot = null;
+      try {
+        calculationSnapshot = bt5BuildCalculationSnapshot(gmModelLegacy, args.predL, args, bt5SavedProbs(predictionData));
+      } catch (e){
+        calculationSnapshot = {
+          version: 1,
+          replayOk: false,
+          savedAt: new Date().toISOString(),
+          reason: (e && e.message) ? e.message : String(e),
+          probs: bt5SavedProbs(predictionData),
+        };
+      }
       lastSuccessfulCalculation = {
         at: new Date().toISOString(),
         leagueId: args.leagueId,
@@ -12712,8 +12966,9 @@ bash scripts/update_and_serve.sh --start</div>
         awayId: args.awayId,
         homeName: args.homeName,
         awayName: args.awayName,
-        predictionData: idealBuildPredictionData(args.predL, args.predA, args.useM, args.mg, args.rotationAdj),
+        predictionData: predictionData,
         calculationSettings: idealBuildSettings(args),
+        calculationSnapshot: calculationSnapshot,
       };
       idealResolvedMatch = null;
       idealSetSavePanel('Проверяем матч в календаре…');
@@ -12789,19 +13044,28 @@ bash scripts/update_and_serve.sh --start</div>
       const body = {
         predictionData: snap.predictionData,
         calculationSettings: snap.calculationSettings,
+        calculationSnapshot: snap.calculationSnapshot || null,
       };
       let res;
       if (isUpdate){
         res = await idealApi(`/api/ideal-predictions/${matchId}`, { method: 'PUT', body });
-        idealSetSavePanel('Прогноз успешно обновлен', 'ok');
       } else {
         res = await idealApi('/api/ideal-predictions', {
           method: 'POST',
           body: { matchId, ...body },
         });
-        idealSetSavePanel('Прогноз успешно сохранен', 'ok');
         if (idealResolvedMatch) idealResolvedMatch.existingIdealId = res && res.id;
       }
+      let note = isUpdate ? 'Прогноз успешно обновлен' : 'Прогноз успешно сохранен';
+      let kind = 'ok';
+      if (body.calculationSnapshot && res && res.snapshotStored === false){
+        note += '. Снимок силы не записан: в Supabase выполните docs/sql/ideal_predictions_calculation_snapshot.sql';
+        kind = 'warn';
+      } else if (body.calculationSnapshot && body.calculationSnapshot.replayOk === false){
+        note += '. Снимок записан, повтор не совпал с П1/X/П2 — в серию диапазона не войдёт';
+        kind = 'warn';
+      }
+      idealSetSavePanel(escapeHtml(note), kind);
       return res;
     }
 
@@ -13413,6 +13677,7 @@ bash scripts/update_and_serve.sh --start</div>
       const r2 = trendsRecOddsBoth(mk.p2, 'AWAY', useM, mg);
       const hasRec = [r1, rx, r2].some(x => x && (x.ridge || x.bayes));
       const ft = trendsLastResult && trendsLastResult.freshTendency;
+      bt5EnsureOddsRange(ft, useM, mg, kk1, kk2);
       const picked = (typeof goalPredSelectedTeams === 'function') ? goalPredSelectedTeams() : null;
       const opt = {
         neutral: !!(document.getElementById('goalNeutral') && document.getElementById('goalNeutral').checked),
@@ -13455,7 +13720,11 @@ bash scripts/update_and_serve.sh --start</div>
           fresh: ft ? {
             homeSignal: !!(ft.home && ft.home.signal),
             awaySignal: !!(ft.away && ft.away.signal),
+            rangeReady: !!ft.rangeReady,
             rangeAvailable: !!ft.rangeAvailable,
+            rangeCategory: ft.rangeCategory || null,
+            range: ft.range || null,
+            adjustments: ft.adjustments || null,
           } : null,
           probe,
         });

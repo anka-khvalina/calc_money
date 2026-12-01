@@ -16,7 +16,7 @@ from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
 import numpy as np
 
-from fresh_tendency import fresh_block
+from fresh_tendency import fresh_block, snapshot_replays
 from supabase_teams import SupabaseError, _request
 
 log = logging.getLogger("trends")
@@ -237,13 +237,26 @@ def fetch_ideals_by_match_ids(match_ids: Sequence[int]) -> Dict[int, Dict[str, A
         if not part:
             continue
         id_list = ",".join(str(x) for x in part)
-        q = (
-            f"select=match_id,prediction_data,calculation_settings,saved_at,updated_at"
-            f"&match_id=in.({id_list})&limit={len(part)}"
+        selects = (
+            "match_id,prediction_data,calculation_settings,calculation_snapshot,saved_at,updated_at",
+            "match_id,prediction_data,calculation_settings,saved_at,updated_at",
         )
-        try:
-            rows = _request("GET", f"/ideal_predictions?{q}", timeout=60.0)
-        except SupabaseError as exc:
+        rows = None
+        last_exc: Optional[SupabaseError] = None
+        for select in selects:
+            q = f"select={select}&match_id=in.({id_list})&limit={len(part)}"
+            try:
+                rows = _request("GET", f"/ideal_predictions?{q}", timeout=60.0)
+                last_exc = None
+                break
+            except SupabaseError as exc:
+                last_exc = exc
+                blob = f"{exc} {exc.body or ''}".lower()
+                if "calculation_snapshot" in blob and select != selects[-1]:
+                    continue
+                break
+        if last_exc is not None:
+            exc = last_exc
             if exc.status == 404 or "42P01" in (exc.body or "") or "ideal_predictions" in str(exc):
                 raise TrendsError(
                     "TABLE_MISSING",
@@ -320,6 +333,12 @@ def build_dataset(
             ev["pM"] = [mkt[0], mkt[1], mkt[2]]
             ev["ourOdds"] = {"home": our[3], "draw": our[4], "away": our[5]}
             ev["marketOdds"] = {"home": mkt[3], "draw": mkt[4], "away": mkt[5]}
+            snap = (ideal or {}).get("calculation_snapshot")
+            if snapshot_replays(snap, ev["pO"]):
+                ev["replayOk"] = True
+                ev["snapshot"] = snap
+            else:
+                ev["replayOk"] = False
         timeline.append(ev)
         if not ideal:
             excluded.append({"matchId": mid, "reason": "нет ideal_predictions"})

@@ -113,12 +113,85 @@ def test_category_and_weights_are_scenarios_not_a_fixed_match():
     assert abs(cancel["delta"] - 0.20) < 1e-9
 
 
-def test_block_has_no_odds_range():
+def _curve(base, steps, slope, *, index):
+    rows = []
+    for s in steps:
+        row = [base[0], base[1], base[2]]
+        row[index] = base[index] + s * slope
+        # keep a simplex-ish row; replay only checks the zero step against stored probs
+        rows.append(row)
+    return rows
+
+
+def _attach_snapshot(ev):
+    p = list(ev["pO"])
+    steps = [-0.4, 0.0, 0.4]
+    ev["snapshot"] = {
+        "version": 1,
+        "replayOk": True,
+        "savedAt": "2026-09-01T12:00:00+00:00",
+        "probs": {"home": p[0], "draw": p[1], "away": p[2]},
+        "settings": {"neutral": False, "derby": False, "ha": 0.2, "hEff": 0.2},
+        "home": {"teamId": ev["homeTeamId"], "rating": 0.1, "attack": 0.2, "defense": -0.05},
+        "away": {"teamId": ev["awayTeamId"], "rating": -0.1, "attack": 0.0, "defense": 0.05},
+        "strengthKnob": "rating += δ, attack += δ, defense -= δ",
+        "steps": steps,
+        "homeCurve": _curve(p, steps, 0.25, index=0),
+        "awayCurve": _curve(p, steps, 0.25, index=2),
+    }
+    ev["replayOk"] = ft.snapshot_replays(ev["snapshot"], p)
+    return ev
+
+
+def test_block_without_snapshot_keeps_base_odds_only():
     events = [_ok(1, "2026-09-01", 3.0), _ok(2, "2026-09-08", 4.0)]
     block = ft.fresh_block(events, 1, 2)
     assert block["home"]["signal"] is True
+    assert block["rangeReady"] is False
     assert block["rangeAvailable"] is False
     assert block["range"] is None
+    assert block["home"]["adjustment"] is None
     assert block["canReproduceHistory"] is False
     assert "базовый кэф" in block["rangeReason"]
     assert any(m["inSeries"] for m in block["home"]["matches"])
+
+
+def test_snapshot_replay_must_match_saved_probs():
+    ev = _attach_snapshot(_ok(1, "2026-09-01", 3.0))
+    assert ev["replayOk"] is True
+    broken = dict(ev["snapshot"])
+    broken["probs"] = {"home": 0.9, "draw": 0.05, "away": 0.05}
+    assert ft.snapshot_replays(broken, ev["pO"]) is False
+    assert ft.snapshot_replays(None, ev["pO"]) is False
+
+
+def test_two_reproducible_snapshots_give_strength_bounds():
+    # closing home win is 0.40; our probs sit above it. δ moves home win by 0.25 per unit.
+    a = _attach_snapshot(_ok(1, "2026-09-01", 3.0))
+    b = _attach_snapshot(_ok(2, "2026-09-08", 4.0))
+    block = ft.fresh_block([a, b], 1, 2)
+    assert block["rangeReady"] is True
+    adj = block["home"]["adjustment"]
+    assert adj is not None
+    # dev 3 → p=0.43, target 0.40, δ=-0.12; dev 4 → p=0.44, δ=-0.16
+    assert abs(adj["lo"] - (-0.16)) < 1e-9
+    assert abs(adj["hi"] - (-0.12)) < 1e-9
+    assert block["range"] is None  # кэфы считает линия, не сервер
+    assert all(m["inRangeSeries"] for m in block["home"]["matches"])
+
+
+def test_snapshot_gap_cannot_be_skipped_for_the_range():
+    # newest match has ideal+closing but no reproducible snapshot → range series dies
+    old = _attach_snapshot(_ok(1, "2026-09-01", 4.0))
+    mid = _attach_snapshot(_ok(2, "2026-09-08", 4.0))
+    newest = _ok(3, "2026-09-15", 4.0)
+    block = ft.fresh_block([old, mid, newest], 1, 2)
+    assert block["home"]["signal"] is True
+    assert block["rangeReady"] is False
+    assert block["home"]["adjustment"] is None
+    # hole is older: the fresh two snapshots still bound the range
+    newest_ok = _attach_snapshot(_ok(3, "2026-09-15", 4.0))
+    bare = _ok(1, "2026-09-01", 4.0)
+    block2 = ft.fresh_block([bare, mid, newest_ok], 1, 2)
+    assert block2["rangeReady"] is True
+    assert block2["home"]["adjustment"]["matchIds"] == [2, 3]

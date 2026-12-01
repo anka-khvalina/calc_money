@@ -189,6 +189,30 @@ def test_create_ideal_success():
     assert posted["body"]["calculation_settings"] == SETTINGS
     assert posted["body"]["home_team"] == "Levante"
     assert isinstance(posted["body"]["match_id"], int)
+    assert "calculation_snapshot" not in posted["body"]
+    assert out["snapshotStored"] is False
+
+
+def test_create_ideal_stores_calculation_snapshot():
+    posted = {}
+    snap = {"version": 1, "replayOk": True, "probs": {"home": 0.5, "draw": 0.3, "away": 0.2}}
+
+    def fake_request(method, path, body=None, **_kw):
+        if method == "GET" and path.startswith("/v_matches_full"):
+            return [_upcoming_match()]
+        if method == "GET" and path.startswith("/ideal_predictions"):
+            return []
+        if method == "GET" and path.startswith("/v_season_summary"):
+            return [{"season_id": 22, "season_label": "2026-27", "matches_count": 10}]
+        if method == "POST" and path.startswith("/ideal_predictions"):
+            posted["body"] = body
+            return [{**body, "id": 315, "saved_at": "2026-11-05T08:15:34Z"}]
+        raise AssertionError(f"unexpected {method} {path}")
+
+    with patch.object(ip, "_request", side_effect=fake_request):
+        out = ip.create_ideal(18542, PRED, SETTINGS, snap)
+    assert out["snapshotStored"] is True
+    assert posted["body"]["calculation_snapshot"] == snap
 
 
 def test_create_ideal_already_exists():

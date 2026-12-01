@@ -79,11 +79,13 @@ class IdealPredictionBody(BaseModel):
     matchId: int = Field(..., gt=0)
     predictionData: Dict[str, Any]
     calculationSettings: Dict[str, Any]
+    calculationSnapshot: Optional[Dict[str, Any]] = None
 
 
 class IdealPredictionUpdateBody(BaseModel):
     predictionData: Dict[str, Any]
     calculationSettings: Dict[str, Any]
+    calculationSnapshot: Optional[Dict[str, Any]] = None
 
 
 class IdealResolveBody(BaseModel):
@@ -108,6 +110,7 @@ async def ideal_predictions_create(body: IdealPredictionBody, response: Response
             body.matchId,
             body.predictionData,
             body.calculationSettings,
+            body.calculationSnapshot,
         )
         response.status_code = 201
         return out
@@ -126,6 +129,7 @@ async def ideal_predictions_update(match_id: int, body: IdealPredictionUpdateBod
             match_id,
             body.predictionData,
             body.calculationSettings,
+            body.calculationSnapshot,
         )
     except ip.IdealPredictionError as exc:
         raise _ideal_http(exc) from exc
