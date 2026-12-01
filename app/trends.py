@@ -16,6 +16,7 @@ from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
 import numpy as np
 
+from fresh_tendency import fresh_block
 from supabase_teams import SupabaseError, _request
 
 log = logging.getLogger("trends")
@@ -200,6 +201,7 @@ class Dataset:
     excluded: List[Dict[str, Any]] = field(default_factory=list)
     team_ids: List[int] = field(default_factory=list)
     team_names: Dict[int, str] = field(default_factory=dict)
+    timeline: List[Dict[str, Any]] = field(default_factory=list)
 
 
 def fetch_season_matches(league_id: str, season_id: int) -> List[Dict[str, Any]]:
@@ -286,6 +288,7 @@ def build_dataset(
     ideals = fetch_ideals_by_match_ids([int(m["match_id"]) for m in candidates])
     rows: List[TrainRow] = []
     names: Dict[int, str] = {}
+    timeline: List[Dict[str, Any]] = []
     for m in candidates:
         mid = int(m["match_id"])
         hid = int(m["home_team_id"])
@@ -293,14 +296,37 @@ def build_dataset(
         names[hid] = str(m.get("home_team") or hid)
         names[aid] = str(m.get("away_team") or aid)
         ideal = ideals.get(mid)
+        our = extract_our_1x2(ideal.get("prediction_data") or {}) if ideal else None
+        mkt = extract_market_1x2(m)
+        if not ideal:
+            status = "missing_ideal"
+        elif our is None:
+            status = "missing_our"
+        elif mkt is None:
+            status = "missing_closing"
+        else:
+            status = "ok"
+        ev: Dict[str, Any] = {
+            "matchId": mid,
+            "date": _date_str(m.get("match_date")),
+            "homeTeamId": hid,
+            "awayTeamId": aid,
+            "homeTeam": str(m.get("home_team") or ""),
+            "awayTeam": str(m.get("away_team") or ""),
+            "status": status,
+        }
+        if status == "ok" and our is not None and mkt is not None:
+            ev["pO"] = [our[0], our[1], our[2]]
+            ev["pM"] = [mkt[0], mkt[1], mkt[2]]
+            ev["ourOdds"] = {"home": our[3], "draw": our[4], "away": our[5]}
+            ev["marketOdds"] = {"home": mkt[3], "draw": mkt[4], "away": mkt[5]}
+        timeline.append(ev)
         if not ideal:
             excluded.append({"matchId": mid, "reason": "нет ideal_predictions"})
             continue
-        our = extract_our_1x2(ideal.get("prediction_data") or {})
         if our is None:
             excluded.append({"matchId": mid, "reason": "нет пригодного нашего 1X2"})
             continue
-        mkt = extract_market_1x2(m)
         if mkt is None:
             excluded.append({"matchId": mid, "reason": "нет полной closing 1X2"})
             continue
@@ -338,6 +364,7 @@ def build_dataset(
         excluded=excluded,
         team_ids=team_ids,
         team_names=names,
+        timeline=timeline,
     )
 
 
@@ -1156,6 +1183,7 @@ def compute_trends(req: Mapping[str, Any]) -> Dict[str, Any]:
         "excluded": ds.excluded[:200],
         "ridge": ridge_result,
         "bayesian": bayes_result,
+        "freshTendency": fresh_block(ds.timeline, home_id, away_id),
         "matches": details,
         "durationMs": duration_ms,
         "disclaimer": "Сравнение наших сохраненных прогнозов с рынком за текущий сезон. Результаты не изменяют расчет коэффициентов.",

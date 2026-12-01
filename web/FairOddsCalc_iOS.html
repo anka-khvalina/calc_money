@@ -5654,6 +5654,31 @@ bash scripts/update_and_serve.sh --start</div>
         sftc: core.sftc, sBeforeSftc: core.sBeforeSftc,
       };
     }
+    /** Временный сдвиг рейтинга одной или двух команд. Исходную модель не меняет. */
+    function gmPredictShifted(model, homeId, awayId, opt, ratingDelta){
+      const src = (model && model.st && model.st.ratings) || {};
+      const ratings = Object.assign({}, src);
+      Object.keys(ratingDelta || {}).forEach(k => {
+        const key = (k in ratings) ? k : (String(k) in ratings ? String(k) : (Number(k) in ratings ? Number(k) : null));
+        if (key == null || ratings[key] == null || !isFinite(Number(ratings[key]))) return;
+        ratings[key] = Number(ratings[key]) + Number(ratingDelta[k]);
+      });
+      const clone = Object.assign({}, model, { st: Object.assign({}, model.st, { ratings }) });
+      return gmPredict(clone, homeId, awayId, opt);
+    }
+    function bt5ShiftProbe(model, homeId, awayId, opt){
+      if (!model || !model.st || !model.st.ratings){
+        return { canShift: false, reason: 'модель линии не обучена' };
+      }
+      try {
+        const base = gmPredict(model, homeId, awayId, opt || {});
+        const moved = gmPredictShifted(model, homeId, awayId, opt || {}, { [homeId]: 25 });
+        const dp = Math.abs(Number(moved.markets.p1) - Number(base.markets.p1));
+        return { canShift: dp > 1e-4, deltaP1: dp };
+      } catch (e){
+        return { canShift: false, reason: e && e.message ? e.message : 'сдвиг силы не посчитался' };
+      }
+    }
     function gmDClampSensitiveTags(m, teamCounts, earlyCutoff, cfg){
       const tags=[];
       if(m.iHome===0) tags.push('нейтраль');
@@ -10646,14 +10671,76 @@ bash scripts/update_and_serve.sh --start</div>
       }
       return `<span class="trends-rec" title="${title}"><span class="trends-rec-lbl">${label}</span>н/д</span>`;
     }
-    /** 2.08 (R 2.15 · B 2.20) — базовый кэф и точечные рекомендации. */
-    function trendsLineOddsHtml(baseOdds, both){
+    /** 2.08 (R 2.15 · B 2.20) и, отдельно, свежая тенденция, если есть диапазон. */
+    function trendsLineOddsHtml(baseOdds, both, outcome){
       const base = (baseOdds > 1) ? Number(baseOdds).toFixed(2) : '—';
       const have = trendsLastResult && (trendsLastResult.ridge || trendsLastResult.bayesian);
-      if (!have) return base;
-      const r = trendsPointBit('R', both && both.ridge, baseOdds, 'Ridge: точка K=1/(p−ê), та же маржа. Зелёный — поднять кэф, красный — опустить.');
-      const b = trendsPointBit('B', both && both.bayes, baseOdds, 'Байес: точка по ê (не края intervalPred), та же маржа.');
-      return `${base} <span class="trends-rec-wrap">(${r} · ${b})</span>`;
+      let core = base;
+      if (have){
+        const r = trendsPointBit('R', both && both.ridge, baseOdds, 'Ridge: точка K=1/(p−ê), та же маржа. Зелёный — поднять кэф, красный — опустить.');
+        const b = trendsPointBit('B', both && both.bayes, baseOdds, 'Байес: точка по ê (не края intervalPred), та же маржа.');
+        core = `${base} <span class="trends-rec-wrap">(${r} · ${b})</span>`;
+      }
+      const ft = trendsLastResult && trendsLastResult.freshTendency;
+      const band = ft && ft.rangeAvailable && ft.range ? ft.range[outcome] : null;
+      return core + bt5OddsSuffix(baseOdds, band);
+    }
+    function bt5OddsSuffix(baseOdds, band){
+      if (!band || band.lo == null || band.hi == null) return '';
+      const lo = Number(band.lo), hi = Number(band.hi), base = Number(baseOdds);
+      if (![lo, hi, base].every(Number.isFinite)) return '';
+      let arrow = '';
+      let cls = '';
+      if (hi < base - 0.005){ arrow = '↓ '; cls = 'trends-bias-up'; }
+      else if (lo > base + 0.005){ arrow = '↑ '; cls = 'trends-bias-down'; }
+      const a = Math.min(lo, hi).toFixed(2);
+      const b = Math.max(lo, hi).toFixed(2);
+      return ` <span class="trends-rec ${cls}" title="Свежая тенденция отдельно от R/B. Весь диапазон ниже базы — зелёная стрелка вниз, весь выше — красная вверх.">(свежая тенденция: ${arrow}${a}–${b})</span>`;
+    }
+    function bt5FmtOdds(o){
+      if (!o) return '—';
+      const n = (x) => (x != null && isFinite(Number(x))) ? Number(x).toFixed(2) : '—';
+      return `${n(o.home)} / ${n(o.draw)} / ${n(o.away)}`;
+    }
+    function bt5SideTable(side, title){
+      const rows = (side && side.matches) || [];
+      const body = rows.map(m => {
+        const dev = m.devPp != null && isFinite(Number(m.devPp)) ? Number(m.devPp) : null;
+        const devTxt = dev == null ? '—' : `${dev > 0 ? '+' : ''}${dev.toFixed(2)}`;
+        const mark = m.inSeries ? ' · серия' : '';
+        const gap = m.status && m.status !== 'ok' ? ` <span class="hint">(${escapeHtml(String(m.status))})</span>` : '';
+        return `<tr${m.inSeries ? ' style="background:#f0fdf4"' : ''}>
+          <td>${escapeHtml(m.date || '')}</td>
+          <td>${escapeHtml((m.role === 'away' ? 'в гостях' : 'дома') + ' · ' + (m.opponent || ''))}${mark}${gap}</td>
+          <td class="num">${escapeHtml(bt5FmtOdds(m.ourOdds))}</td>
+          <td class="num">${escapeHtml(bt5FmtOdds(m.marketOdds))}</td>
+          <td class="num ${dev == null ? '' : trendsBiasClass(dev)}">${devTxt}</td>
+        </tr>`;
+      }).join('');
+      const sig = side && side.signal
+        ? `сигнал, ${side.length} подряд, ${side.direction > 0 ? 'победу завышали' : 'победу занижали'}`
+        : 'серии нет';
+      return `<div style="flex:1 1 280px;min-width:0">
+        <div class="small" style="font-weight:600;margin-bottom:4px">${escapeHtml(title)} — ${escapeHtml(sig)}</div>
+        <div class="table-wrap"><table class="trends-table">
+          <thead><tr><th>Дата</th><th>Матч</th><th class="num">Наши</th><th class="num">Closing</th><th class="num">Δ победы, п.п.</th></tr></thead>
+          <tbody>${body || '<tr><td colspan="5">Нет матчей до даты расчёта</td></tr>'}</tbody>
+        </table></div>
+      </div>`;
+    }
+    function bt5DetailsHtml(ft, probe){
+      if (!ft) return '<p class="hint">Свежая тенденция появится после «Рассчитать тенденции».</p>';
+      const probeTxt = !probe ? '' : (probe.canShift
+        ? `Калькулятор временно сдвигает силу команды (проба ΔП1=${Number(probe.deltaP1).toFixed(4)}). `
+        : `Сдвиг силы не подтвердился${probe.reason ? ': ' + probe.reason : ''}. `);
+      return `<details class="trends-matches">
+        <summary>Показать матчи</summary>
+        <p class="hint" style="margin:6px 0">${probeTxt}${escapeHtml(ft.rangeReason || '')}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start">
+          ${bt5SideTable(ft.home, 'Хозяева')}
+          ${bt5SideTable(ft.away, 'Гости')}
+        </div>
+      </details>`;
     }
     function trendsPatchLineOddsRanges(){
       if (!lastLine1x2Snap) return;
@@ -10667,9 +10754,9 @@ bash scripts/update_and_serve.sh --start</div>
       const r1 = trendsRecOddsBoth(snap.p1, 'HOME', snap.useM, snap.mg);
       const rx = trendsRecOddsBoth(snap.px, 'DRAW', snap.useM, snap.mg);
       const r2 = trendsRecOddsBoth(snap.p2, 'AWAY', snap.useM, snap.mg);
-      cells[0].innerHTML = trendsLineOddsHtml(snap.kk1, r1);
-      cells[1].innerHTML = trendsLineOddsHtml(snap.kkx, rx);
-      cells[2].innerHTML = trendsLineOddsHtml(snap.kk2, r2);
+      cells[0].innerHTML = trendsLineOddsHtml(snap.kk1, r1, 'home');
+      cells[1].innerHTML = trendsLineOddsHtml(snap.kkx, rx, 'draw');
+      cells[2].innerHTML = trendsLineOddsHtml(snap.kk2, r2, 'away');
     }
     bindClick('goalTrends', () => { trendsRun().catch(e => console.error(e)); });
     ['goalPredLeague','goalPredHome','goalPredAway','goalDerby','goalNeutral'].forEach(id => {
@@ -13325,6 +13412,54 @@ bash scripts/update_and_serve.sh --start</div>
       const rx = trendsRecOddsBoth(mk.px, 'DRAW', useM, mg);
       const r2 = trendsRecOddsBoth(mk.p2, 'AWAY', useM, mg);
       const hasRec = [r1, rx, r2].some(x => x && (x.ridge || x.bayes));
+      const ft = trendsLastResult && trendsLastResult.freshTendency;
+      const picked = (typeof goalPredSelectedTeams === 'function') ? goalPredSelectedTeams() : null;
+      const opt = {
+        neutral: !!(document.getElementById('goalNeutral') && document.getElementById('goalNeutral').checked),
+        derby: !!(document.getElementById('goalDerby') && document.getElementById('goalDerby').checked),
+      };
+      const probe = (picked && gmModelLegacy) ? bt5ShiftProbe(gmModelLegacy, picked.homeId, picked.awayId, opt) : null;
+      let catNote = '';
+      if (probe && probe.canShift && gmModelLegacy && gmModelLegacy.st && gmModelLegacy.st.ratings){
+        const ids = Object.keys(gmModelLegacy.st.ratings);
+        if (ids.length >= 2){
+          const mean = ids.reduce((s, k) => s + Number(gmModelLegacy.st.ratings[k]), 0) / ids.length;
+          const shifts = {};
+          shifts[ids[0]] = mean - Number(gmModelLegacy.st.ratings[ids[0]]);
+          shifts[ids[1]] = mean - Number(gmModelLegacy.st.ratings[ids[1]]);
+          try {
+            const eq = gmPredictShifted(gmModelLegacy, ids[0], ids[1], { neutral: false, derby: false }, shifts);
+            const kOf = (p) => (useM && mg > 0) ? 1 / (p * (1 + mg)) : 1 / p;
+            const clearMax = (ft && ft.clearFavoriteMaxOdds) || 1.50;
+            const homeFav = kk1 <= kk2;
+            const favOdds = homeFav ? kk1 : kk2;
+            const eqOdds = homeFav ? kOf(eq.markets.p1) : kOf(eq.markets.p2);
+            let cat = 'равные';
+            if (favOdds <= clearMax + 1e-9) cat = 'явный фаворит';
+            else if (isFinite(eqOdds) && favOdds < eqOdds - 1e-6) cat = 'умеренный фаворит';
+            catNote = ` Категория по базе: ${cat} (явный ≤ ${clearMax}, равные силы ≈ ${isFinite(eqOdds) ? eqOdds.toFixed(2) : '—'}).`;
+          } catch (_e) { catNote = ''; }
+        }
+      }
+      try {
+        window.__bt5Journal = window.__bt5Journal || [];
+        window.__bt5Journal.push({
+          at: new Date().toISOString(),
+          home, away,
+          base: { home: kk1, draw: kkx, away: kk2, withMargin: !!useM, margin: useM ? mg : 0 },
+          ridgePoint: {
+            home: r1 && r1.ridge ? r1.ridge.mid : null,
+            draw: rx && rx.ridge ? rx.ridge.mid : null,
+            away: r2 && r2.ridge ? r2.ridge.mid : null,
+          },
+          fresh: ft ? {
+            homeSignal: !!(ft.home && ft.home.signal),
+            awaySignal: !!(ft.away && ft.away.signal),
+            rangeAvailable: !!ft.rangeAvailable,
+          } : null,
+          probe,
+        });
+      } catch (_e) {}
       return {
         html: `<div class="goal-predict-block">
           <h5>1X2 — Legacy · ${tag}</h5>
@@ -13332,14 +13467,15 @@ bash scripts/update_and_serve.sh --start</div>
             <thead><tr><th class="lbl"></th><th>П1 (${escapeHtml(home)})</th><th>X</th><th>П2 (${escapeHtml(away)})</th></tr></thead>
             <tbody>
               <tr><td class="lbl">Коэффициент</td>
-                <td class="odds">${trendsLineOddsHtml(kk1, r1)}</td>
-                <td class="odds">${trendsLineOddsHtml(kkx, rx)}</td>
-                <td class="odds">${trendsLineOddsHtml(kk2, r2)}</td>
+                <td class="odds">${trendsLineOddsHtml(kk1, r1, 'home')}</td>
+                <td class="odds">${trendsLineOddsHtml(kkx, rx, 'draw')}</td>
+                <td class="odds">${trendsLineOddsHtml(kk2, r2, 'away')}</td>
               </tr>
               <tr><td class="lbl">Вероятность</td><td class="prob">${(mk.p1*100).toFixed(1)}%</td><td class="prob">${(mk.px*100).toFixed(1)}%</td><td class="prob">${(mk.p2*100).toFixed(1)}%</td></tr>
             </tbody>
           </table>
-          ${hasRec ? '<div class="hint" style="margin-top:4px">В скобках — точечный кэф R и B (куда двигать). Зелёный — поднять, красный — опустить. Маржа как у числа слева. Линию не меняет.</div>' : ''}
+          ${hasRec ? '<div class="hint" style="margin-top:4px">В скобках R/B — точечный кэф (куда двигать). Зелёный — поднять, красный — опустить. Свежая тенденция, если есть серия и диапазон, пишется отдельно. Маржа как у числа слева. Линию не меняет.</div>' : ''}
+          ${bt5DetailsHtml(ft, probe).replace('</p>', escapeHtml(catNote) + '</p>')}
         </div>`,
         kk1, kkx, kk2,
       };
