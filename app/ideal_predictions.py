@@ -155,10 +155,16 @@ def _now_iso() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
+def _snapshot_column_missing(exc: SupabaseError) -> bool:
+    blob = f"{exc} {getattr(exc, 'body', '') or ''}".lower()
+    return "calculation_snapshot" in blob
+
+
 def create_ideal(
     match_id: int,
     prediction_data: Mapping[str, Any],
     calculation_settings: Mapping[str, Any],
+    calculation_snapshot: Optional[Mapping[str, Any]] = None,
 ) -> Dict[str, Any]:
     match = fetch_match(match_id)
     assert_saveable(match)
@@ -186,10 +192,18 @@ def create_ideal(
         "saved_at": now,
         "updated_at": now,
     }
+    snapshot_stored = False
+    if calculation_snapshot is not None:
+        payload["calculation_snapshot"] = dict(calculation_snapshot)
     try:
         rows = _request("POST", "/ideal_predictions", body=payload)
+        snapshot_stored = calculation_snapshot is not None
     except SupabaseError as e:
-        if e.status == 409 or (e.body and "uq_ideal_predictions_match" in str(e.body)):
+        if calculation_snapshot is not None and _snapshot_column_missing(e):
+            payload.pop("calculation_snapshot", None)
+            rows = _request("POST", "/ideal_predictions", body=payload)
+            snapshot_stored = False
+        elif e.status == 409 or (e.body and "uq_ideal_predictions_match" in str(e.body)):
             raise IdealPredictionError(
                 "IDEAL_PREDICTION_ALREADY_EXISTS",
                 "Для этого матча уже сохранен идеальный прогноз.",
@@ -202,6 +216,7 @@ def create_ideal(
         "matchId": int(match_id),
         "status": "CREATED",
         "savedAt": row.get("saved_at") or now,
+        "snapshotStored": snapshot_stored,
     }
 
 
@@ -209,6 +224,7 @@ def update_ideal(
     match_id: int,
     prediction_data: Mapping[str, Any],
     calculation_settings: Mapping[str, Any],
+    calculation_snapshot: Optional[Mapping[str, Any]] = None,
 ) -> Dict[str, Any]:
     match = fetch_match(match_id)
     assert_saveable(match)
@@ -232,14 +248,27 @@ def update_ideal(
         "match_date": str(match.get("match_date") or existing.get("match_date") or "")[:10],
         "season_label": str(match.get("season_label") or existing.get("season_label") or ""),
     }
+    snapshot_stored = False
+    if calculation_snapshot is not None:
+        payload["calculation_snapshot"] = dict(calculation_snapshot)
     q = urllib.parse.urlencode({"match_id": f"eq.{int(match_id)}"})
-    rows = _request("PATCH", f"/ideal_predictions?{q}", body=payload)
+    try:
+        rows = _request("PATCH", f"/ideal_predictions?{q}", body=payload)
+        snapshot_stored = calculation_snapshot is not None
+    except SupabaseError as e:
+        if calculation_snapshot is not None and _snapshot_column_missing(e):
+            payload.pop("calculation_snapshot", None)
+            rows = _request("PATCH", f"/ideal_predictions?{q}", body=payload)
+            snapshot_stored = False
+        else:
+            raise
     row = rows[0] if isinstance(rows, list) and rows else {**existing, **payload}
     return {
         "id": row.get("id") or existing.get("id"),
         "matchId": int(match_id),
         "status": "UPDATED",
         "savedAt": row.get("saved_at") or now,
+        "snapshotStored": snapshot_stored,
     }
 
 

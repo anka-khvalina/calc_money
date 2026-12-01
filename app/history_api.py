@@ -18,6 +18,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 import ideal_predictions as ip
+import trends as trends_mod
 import userbet_odds as ubo
 
 logging.basicConfig(
@@ -78,11 +79,13 @@ class IdealPredictionBody(BaseModel):
     matchId: int = Field(..., gt=0)
     predictionData: Dict[str, Any]
     calculationSettings: Dict[str, Any]
+    calculationSnapshot: Optional[Dict[str, Any]] = None
 
 
 class IdealPredictionUpdateBody(BaseModel):
     predictionData: Dict[str, Any]
     calculationSettings: Dict[str, Any]
+    calculationSnapshot: Optional[Dict[str, Any]] = None
 
 
 class IdealResolveBody(BaseModel):
@@ -107,6 +110,7 @@ async def ideal_predictions_create(body: IdealPredictionBody, response: Response
             body.matchId,
             body.predictionData,
             body.calculationSettings,
+            body.calculationSnapshot,
         )
         response.status_code = 201
         return out
@@ -125,6 +129,7 @@ async def ideal_predictions_update(match_id: int, body: IdealPredictionUpdateBod
             match_id,
             body.predictionData,
             body.calculationSettings,
+            body.calculationSnapshot,
         )
     except ip.IdealPredictionError as exc:
         raise _ideal_http(exc) from exc
@@ -234,4 +239,51 @@ async def ideal_predictions_detail(match_id: int) -> dict:
         raise _ideal_http(exc) from exc
     except Exception as exc:  # pragma: no cover
         log.exception("ideal detail error")
+        raise HTTPException(status_code=500, detail=str(exc)) from exc
+
+
+# ----- Trends (1X2) — read-only analytics; does not alter Line calc or DB rows -----
+
+
+class TrendsRequest(BaseModel):
+    leagueId: str = Field(..., min_length=1)
+    seasonId: int
+    seasonLabel: Optional[str] = None
+    homeTeamId: int
+    awayTeamId: int
+    homeTeam: Optional[str] = None
+    awayTeam: Optional[str] = None
+    matchDate: str = Field(..., min_length=8, description="YYYY-MM-DD cutoff / fixture date")
+    matchId: Optional[int] = None
+    derby: bool = False
+    neutral: bool = False
+    epsilon: Optional[float] = None
+    q: Optional[float] = None
+
+
+def _trends_http(exc: trends_mod.TrendsError) -> HTTPException:
+    return HTTPException(
+        status_code=exc.status,
+        detail={"code": exc.code, "message": exc.message},
+    )
+
+
+@app.post("/api/trends/1x2")
+async def trends_1x2(body: TrendsRequest) -> dict:
+    """Compare saved ideal 1X2 vs market closing for current season. No DB writes."""
+    payload = body.model_dump()
+    log.info(
+        "trends/1x2 league=%s season=%s home=%s away=%s date=%s",
+        body.leagueId,
+        body.seasonId,
+        body.homeTeamId,
+        body.awayTeamId,
+        body.matchDate,
+    )
+    try:
+        return await asyncio.to_thread(trends_mod.compute_trends, payload)
+    except trends_mod.TrendsError as exc:
+        raise _trends_http(exc) from exc
+    except Exception as exc:  # pragma: no cover
+        log.exception("trends/1x2 error")
         raise HTTPException(status_code=500, detail=str(exc)) from exc

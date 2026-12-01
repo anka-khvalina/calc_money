@@ -32,6 +32,9 @@ CREATE TABLE ideal_predictions (
 
   prediction_data        jsonb NOT NULL,
   calculation_settings   jsonb NOT NULL,
+  -- Strengths and the curve that replays saved fair 1X2. Nullable: old rows have none.
+  -- Existing databases: docs/sql/ideal_predictions_calculation_snapshot.sql (ALTER, no DROP).
+  calculation_snapshot   jsonb,
 
   saved_at               timestamptz NOT NULL DEFAULT now(),
   updated_at             timestamptz NOT NULL DEFAULT now(),
