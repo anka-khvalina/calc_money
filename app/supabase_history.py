@@ -6,9 +6,13 @@ Supabase REST-клиент для вкладки «История» (сезон�
 
 from __future__ import annotations
 
+import re
 import urllib.parse
 from dataclasses import dataclass, replace
 from typing import Any, Dict, FrozenSet, List, Mapping, Optional, Set, Union
+
+_MATCH_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+_MATCH_DATE_UI_RE = re.compile(r"^(\d{2})\.(\d{2})\.(\d{4})$")
 
 from supabase_teams import SupabaseError, _request
 
@@ -29,6 +33,7 @@ SOURCE_DEFAULT: str = "Pinnacle"
 
 PATCH_WHITELIST: FrozenSet[str] = frozenset(
     {
+        "match_date",
         "ah_home_odds",
         "closing_ah_home",
         "ah_away_odds",
@@ -63,6 +68,7 @@ ODDS_GT_ONE_FIELDS: FrozenSet[str] = frozenset(
 )
 
 UI_COL_TO_FIELD: Dict[str, str] = {
+    "date": "match_date",
     "ah1": "ah_home_odds",
     "ah": "closing_ah_home",
     "ah2": "ah_away_odds",
@@ -397,6 +403,8 @@ def edit_display_value(match: MatchFull, ui_col: str) -> str:
     field = UI_COL_TO_FIELD.get(ui_col)
     if not field:
         return ""
+    if field == "match_date":
+        return normalize_match_date(match.match_date) or ""
     if field == "is_neutral":
         return "да" if match.is_neutral else "нет"
     if ui_col == "derby":
@@ -419,6 +427,7 @@ def edit_display_value(match: MatchFull, ui_col: str) -> str:
 
 def _match_attr(db_field: str) -> str:
     mapping = {
+        "match_date": "match_date",
         "closing_ah_home": "closing_ah_home",
         "closing_total_line": "closing_total_line",
         "ah_home_odds": "ah_home_odds",
@@ -439,6 +448,27 @@ def _match_attr(db_field: str) -> str:
         "active": "active",
     }
     return mapping[db_field]
+
+
+def normalize_match_date(value: Any) -> Optional[str]:
+    if value is None:
+        return None
+    raw = str(value).strip()
+    if not raw:
+        return None
+    if _MATCH_DATE_RE.match(raw[:10]):
+        return raw[:10]
+    return None
+
+
+def parse_match_date_input(text: str) -> str:
+    raw = str(text or "").strip()
+    if _MATCH_DATE_RE.match(raw):
+        return raw
+    m = _MATCH_DATE_UI_RE.match(raw)
+    if m:
+        return f"{m.group(3)}-{m.group(2)}-{m.group(1)}"
+    raise ValueError("Проверьте дату матча") from None
 
 
 def parse_numeric_input(text: str) -> Optional[float]:
@@ -475,6 +505,8 @@ def parse_rotation_input(text: str) -> str:
 
 def parse_field_input(ui_col: str, text: str) -> Any:
     field = UI_COL_TO_FIELD[ui_col]
+    if field == "match_date":
+        return parse_match_date_input(text)
     if field == "note":
         return parse_source_input(text)
     if field == "motivation":
@@ -493,6 +525,10 @@ def validate_match_patch(changes: Mapping[str, Any]) -> None:
         if key not in PATCH_WHITELIST:
             raise ValueError(f"Поле {key!r} нельзя изменять")
         if val is None:
+            continue
+        if key == "match_date":
+            if not isinstance(val, str) or not _MATCH_DATE_RE.match(val):
+                raise ValueError("Проверьте дату матча")
             continue
         if key == "is_neutral":
             if not isinstance(val, bool):
@@ -528,6 +564,8 @@ def validate_match_patch(changes: Mapping[str, Any]) -> None:
 
 
 def field_value_from_match(match: MatchFull, db_field: str) -> Any:
+    if db_field == "match_date":
+        return normalize_match_date(match.match_date)
     if db_field == "is_neutral":
         return match.is_neutral
     if db_field == "derby_weight":
@@ -569,6 +607,8 @@ def build_dirty_patch(original: MatchFull, edited: Mapping[str, str]) -> Dict[st
 def _values_equal(field: str, old: Any, new: Any) -> bool:
     if old is None and new is None:
         return True
+    if field == "match_date":
+        return normalize_match_date(old) == normalize_match_date(new)
     if field in ("home_rotation_code", "away_rotation_code"):
         return normalize_rotation_code(old) == normalize_rotation_code(new)
     if field == "motivation":
@@ -608,7 +648,9 @@ def apply_patch_to_match(original: MatchFull, changes: Mapping[str, Any]) -> Mat
         if field not in PATCH_WHITELIST:
             continue
         attr = _match_attr(field)
-        if field == "is_neutral":
+        if field == "match_date":
+            kw[attr] = parse_match_date_input(str(val) if val is not None else "")
+        elif field == "is_neutral":
             kw[attr] = bool(val)
         elif field in ("home_rotation_code", "away_rotation_code"):
             code = normalize_rotation_code(str(val) if val is not None else None)

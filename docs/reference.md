@@ -116,7 +116,8 @@ Prefer: return=representation
 ```
 
 Только поля из **PATCH whitelist** (см. ниже).  
-`home_team`, `away_team`, `match_date` и др. read-only — из view `v_matches_full`.
+`home_team`, `away_team` и др. read-only — из view `v_matches_full`.  
+`match_date` редактируется на UI (date input, autosave) и пишется в `matches.match_date`.
 
 ---
 
@@ -141,6 +142,7 @@ CORS: `HISTORY_API_CORS` (default `*`).
 
 | UI | Ключ кода | Поле БД | PATCH |
 |----|-----------|---------|-------|
+| Дата | `date` | `match_date` | да (autosave на change/blur/Enter) |
 | AH1 | `ah1` | `ah_home_odds` | да |
 | AH | `ah` | `closing_ah_home` | да |
 | AH2 | `ah2` | `ah_away_odds` | да |
@@ -166,8 +168,8 @@ CORS: `HISTORY_API_CORS` (default `*`).
   Рядом — справка «Как разделить сезон и какие веса поставить» с расчётом периодов по датам выбранного сезона
   (рекомендация по умолчанию: `1.0 / 0.8 / 0.6` для периодов 0–60 / 61–120 / >120 дней).
 
-**Сохранение:** кнопка «Сохранить» в строке — после **ручной** правки ячейки или весов.
-| Дата | — | `match_date` | нет |
+**Сохранение:** кнопка «Сохранить» в строке — после **ручной** правки ячейки или весов.  
+Дата матча сохраняется отдельно (autosave), без кнопки «Сохранить».
 | Дома / Гости | — | `home_team` / `away_team` | нет |
 
 Константы в коде: `app/supabase_history.py` — `UI_COL_TO_FIELD`, `PATCH_WHITELIST`, `HIST_LINE_UI_COLS`, `HIST_WEIGHT_UI_COLS`.
@@ -175,6 +177,7 @@ CORS: `HISTORY_API_CORS` (default `*`).
 ### PATCH whitelist
 
 ```text
+match_date,
 ah_home_odds, closing_ah_home, ah_away_odds,
 over_odds, closing_total_line, under_odds,
 home_odds, draw_odds, away_odds,
@@ -199,6 +202,7 @@ note, motivation, active
 
 ### Валидация PATCH
 
+- `match_date`: строка `YYYY-MM-DD` (на UI также принимается `DD.MM.YYYY` → нормализация)
 - Коэффициенты (`ah_*`, `over_odds`, `under_odds`, `home_odds`, `draw_odds`, `away_odds`): **> 1**
 - `match_weight`, `neutral_weight`: **≥ 0**
 - `derby_weight`: **1** (дерби) или **0** / `null` (не дерби); поправка H — при обучении
