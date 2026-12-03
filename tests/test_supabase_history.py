@@ -249,6 +249,39 @@ def test_patch_match_sends_whitelist_only():
     assert updated.home_odds == 1.27
 
 
+def test_match_date_patch():
+    m = _sample_match(match_date="2025-08-15")
+    assert "match_date" in sbh.PATCH_WHITELIST
+    assert sbh.UI_COL_TO_FIELD["date"] == "match_date"
+    assert sbh.parse_match_date_input("20.08.2025") == "2025-08-20"
+    payload = sbh.build_dirty_patch(m, {"date": "2025-08-20"})
+    assert payload == {"match_date": "2025-08-20"}
+    assert sbh.build_dirty_patch(m, {"date": "2025-08-15"}) == {}
+    updated = sbh.apply_patch_to_match(m, {"match_date": "2025-08-20"})
+    assert updated.match_date == "2025-08-20"
+    assert updated.home_team == m.home_team
+
+    captured = {}
+
+    def side_effect(method, path, *, body=None, prefer=None, timeout=30.0):
+        captured["method"] = method
+        captured["path"] = path
+        captured["body"] = body
+        return [{"id": 1, "match_date": "2025-08-20"}]
+
+    with patch("supabase_history._request", side_effect=side_effect):
+        patched = sbh.patch_match(1, {"match_date": "2025-08-20"}, original=m)
+    assert captured["method"] == "PATCH"
+    assert captured["body"] == {"match_date": "2025-08-20"}
+    assert patched.match_date == "2025-08-20"
+
+    try:
+        sbh.validate_match_patch({"match_date": "15-08-2025"})
+        assert False, "expected ValueError"
+    except ValueError as exc:
+        assert "дат" in str(exc).lower()
+
+
 def test_matches_to_goal_csv():
     m = _sample_match(match_id=1, match_date="2025-08-15", league_id="uuid-1", league_name="Premier League", season_id=4, season_label="2025-26", home_team_id=1, home_team="Liverpool", away_team_id=2, away_team="Bournemouth", closing_ah_home=None, closing_total_line=2.5, ah_home_odds=None, ah_away_odds=None, over_odds=1.9, under_odds=2.0, home_odds=1.3, draw_odds=6.25, away_odds=9.75, is_neutral=False, match_weight=1.0, derby_weight=1.0, neutral_weight=1.0, note=None)
     csv = sbh.matches_to_goal_csv([m])
