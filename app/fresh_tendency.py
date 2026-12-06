@@ -1,7 +1,8 @@
 """БТ-5 «Свежая тенденция»: серия отклонений и границы силы по снимку расчёта.
 
 Диапазон кэфа на линии строится только если у хвоста серии есть воспроизводимый
-calculation_snapshot и closing. Старые идеалы без снимка не восстанавливаются.
+calculation_snapshot и closing. Идеалы без снимка в серию диапазона не входят;
+best-effort backfill: scripts/backfill_ideal_calculation_snapshots.py.
 """
 
 from __future__ import annotations
