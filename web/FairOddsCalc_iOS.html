@@ -10970,12 +10970,22 @@ bash scripts/update_and_serve.sh --start</div>
         </table></div>
       </div>`;
     }
+    function bt5FreshStatusText(ft){
+      if (!ft) return '';
+      const hSig = !!(ft.home && ft.home.signal);
+      const aSig = !!(ft.away && ft.away.signal);
+      if (ft.rangeAvailable && ft.range) return 'диапазон на линии';
+      if (hSig || aSig) return 'сигнал есть, диапазона нет';
+      return 'серии нет';
+    }
     function bt5DetailsHtml(ft, probe){
       if (!ft) return '<p class="hint">Свежая тенденция появится после «Рассчитать тенденции».</p>';
+      const status = bt5FreshStatusText(ft);
       const probeTxt = !probe ? '' : (probe.canShift
         ? `Калькулятор временно сдвигает силу команды (проба ΔП1=${Number(probe.deltaP1).toFixed(4)}). `
         : `Сдвиг силы не подтвердился${probe.reason ? ': ' + probe.reason : ''}. `);
-      return `<details class="trends-matches">
+      return `<p class="hint">Свежая тенденция: ${escapeHtml(status)}.</p>
+      <details class="trends-matches">
         <summary>Показать матчи</summary>
         <p class="hint" style="margin:6px 0">${probeTxt}${escapeHtml(ft.rangeReason || '')}</p>
         <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start">
@@ -10983,6 +10993,20 @@ bash scripts/update_and_serve.sh --start</div>
           ${bt5SideTable(ft.away, 'Гости')}
         </div>
       </details>`;
+    }
+    function bt5RefreshFreshBlock(){
+      const el = document.getElementById('bt5FreshBlock');
+      if (!el) return;
+      const ft = trendsLastResult && trendsLastResult.freshTendency;
+      const snap = lastLine1x2Snap;
+      if (snap && ft) bt5EnsureOddsRange(ft, snap.useM, snap.mg, snap.kk1, snap.kk2);
+      const picked = (typeof goalPredSelectedTeams === 'function') ? goalPredSelectedTeams() : null;
+      const opt = {
+        neutral: !!(document.getElementById('goalNeutral') && document.getElementById('goalNeutral').checked),
+        derby: !!(document.getElementById('goalDerby') && document.getElementById('goalDerby').checked),
+      };
+      const probe = (picked && gmModelLegacy) ? bt5ShiftProbe(gmModelLegacy, picked.homeId, picked.awayId, opt) : null;
+      el.innerHTML = bt5DetailsHtml(ft, probe);
     }
     function trendsPatchLineOddsRanges(){
       if (!lastLine1x2Snap) return;
@@ -11001,6 +11025,7 @@ bash scripts/update_and_serve.sh --start</div>
       cells[0].innerHTML = trendsLineOddsHtml(snap.kk1, r1, 'home');
       cells[1].innerHTML = trendsLineOddsHtml(snap.kkx, rx, 'draw');
       cells[2].innerHTML = trendsLineOddsHtml(snap.kk2, r2, 'away');
+      bt5RefreshFreshBlock();
     }
     bindClick('goalTrends', () => { trendsRun().catch(e => console.error(e)); });
     ['goalPredLeague','goalPredHome','goalPredAway','goalDerby','goalNeutral'].forEach(id => {
@@ -13851,7 +13876,7 @@ bash scripts/update_and_serve.sh --start</div>
             </tbody>
           </table>
           ${hasRec ? '<div class="hint" style="margin-top:4px">В скобках R/B — точечный кэф (куда двигать). Зелёный — поднять, красный — опустить. Свежая тенденция, если есть серия и диапазон, пишется отдельно. Маржа как у числа слева. Линию не меняет.</div>' : ''}
-          ${bt5DetailsHtml(ft, probe).replace('</p>', escapeHtml(catNote) + '</p>')}
+          <div id="bt5FreshBlock">${bt5DetailsHtml(ft, probe).replace('</p>', escapeHtml(catNote) + '</p>')}</div>
         </div>`,
         kk1, kkx, kk2,
       };
