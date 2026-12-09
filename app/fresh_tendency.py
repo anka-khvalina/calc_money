@@ -30,10 +30,17 @@ RANGE_REASON_READY = (
 )
 
 _MISSING_NOTE = {
-    "missing_closing": "нет closing",
-    "missing_ideal": "нет идеала",
-    "missing_our": "нет наших кэфов",
+    "missing_closing": "Нет closing",
+    "missing_ideal": "Нет сохранённого прогноза",
+    "missing_our": "Нет сохранённого прогноза",
 }
+
+STATUS_LABEL = {
+    "missing_closing": "Нет closing",
+    "missing_ideal": "Нет сохранённого прогноза",
+    "missing_our": "Нет сохранённого прогноза",
+}
+STATUS_SNAPSHOT_FAILED = "Снимок не прошёл проверку"
 
 
 def win_dev_pp(p_o: Sequence[float], p_m: Sequence[float], *, role: str) -> float:
@@ -56,8 +63,18 @@ def _ru_dative_matches(n: int) -> str:
     return "матчу" if abs(int(n)) == 1 else "матчам"
 
 
+def status_label(status: str, *, replay_ok: Optional[bool] = None) -> Optional[str]:
+    """Человекочитаемый статус для UI вместо tech-кодов и прочерков."""
+    key = str(status or "")
+    if key in STATUS_LABEL:
+        return STATUS_LABEL[key]
+    if key == "ok" and replay_ok is False:
+        return STATUS_SNAPSHOT_FAILED
+    return None
+
+
 def _skip_notes(skipped: Sequence[Mapping[str, Any]]) -> List[str]:
-    """Сводка пропусков: «По 1 матчу нет closing.»"""
+    """Сводка пропусков: «По 1 матчу: Нет closing.»"""
     if not skipped:
         return []
     counts: Dict[str, int] = {}
@@ -67,8 +84,20 @@ def _skip_notes(skipped: Sequence[Mapping[str, Any]]) -> List[str]:
     notes: List[str] = []
     for status, n in counts.items():
         label = _MISSING_NOTE.get(status, status.replace("_", " "))
-        notes.append(f"По {n} {_ru_dative_matches(n)} {label}.")
+        notes.append(f"По {n} {_ru_dative_matches(n)}: {label}.")
     return notes
+
+
+def _win_odds_value(odds: Any, role: str) -> Optional[float]:
+    """Кэф на победу этой команды: дом → П1, гости → П2."""
+    if not isinstance(odds, Mapping):
+        return None
+    key = "away" if role == "away" else "home"
+    try:
+        n = float(odds.get(key))
+    except (TypeError, ValueError):
+        return None
+    return n if n == n else None
 
 
 def signal_summary_text(
@@ -427,33 +456,56 @@ def side_block(events: Sequence[Mapping[str, Any]], team_id: int, threshold_pp: 
     bounds = range_bounds(timeline)
     ids = set(series["matchIds"])
     range_ids = set(bounds["matchIds"]) if bounds else set()
+    tid = int(team_id)
+    team_name = None
+    for ev in timeline:
+        if int(ev.get("homeTeamId") or 0) == tid:
+            team_name = ev.get("homeTeam")
+            break
+        if int(ev.get("awayTeamId") or 0) == tid:
+            team_name = ev.get("awayTeam")
+            break
     matches = []
     for ev in timeline:
+        role = str(ev.get("role") or "")
+        st = str(ev.get("status") or "")
+        replay_ok = bool(ev.get("replayOk")) if "replayOk" in ev else None
+        our_win = _win_odds_value(ev.get("ourOdds"), role)
+        mkt_win = _win_odds_value(ev.get("marketOdds"), role)
+        label = status_label(st, replay_ok=replay_ok if st == "ok" else None)
         matches.append(
             {
                 "matchId": ev.get("matchId"),
                 "date": ev.get("date"),
-                "role": ev.get("role"),
+                "role": role,
                 "opponent": ev.get("opponent"),
                 "homeTeam": ev.get("homeTeam"),
                 "awayTeam": ev.get("awayTeam"),
-                "status": ev.get("status"),
+                "status": st,
+                "statusLabel": label,
                 "ourOdds": ev.get("ourOdds"),
                 "marketOdds": ev.get("marketOdds"),
+                "ourWinOdds": our_win,
+                "marketWinOdds": mkt_win,
                 "devPp": ev.get("devPp"),
                 "inSeries": int(ev.get("matchId") or 0) in ids,
                 "replayOk": bool(ev.get("replayOk")),
                 "inRangeSeries": int(ev.get("matchId") or 0) in range_ids,
+                "hasWinOdds": our_win is not None and mkt_win is not None and ev.get("devPp") is not None,
             }
         )
+    # conclusion: длина серии + рынок vs модель; иначе «серии нет».
+    conclusion = series.get("signalSummary") or "серии нет"
     return {
-        "teamId": int(team_id),
+        "teamId": tid,
+        "teamName": team_name or str(tid),
         "signal": bool(series["active"]),
         "direction": series["direction"],
         "length": series["length"],
         "stoppedBy": series["stoppedBy"],
         "skipped": series.get("skipped") or [],
         "signalSummary": series.get("signalSummary") or "серии нет",
+        "conclusion": conclusion,
         "adjustment": bounds,
         "matches": matches,
     }

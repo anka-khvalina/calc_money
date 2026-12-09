@@ -111,11 +111,15 @@ def test_acceptance_missing_closing_in_series_note():
     assert series["matchIds"] == [1, 3, 4]
     summary = series["signalSummary"]
     assert "Рынок оценил шансы команды выше нас в 3 матчах" in summary
-    assert "По 1 матчу нет closing" in summary
+    assert "По 1 матчу: Нет closing" in summary
     block = ft.fresh_block(events, 1, 2)
     assert block["thresholdPp"] == 1.0
     assert "выше нас в 3 матчах" in block["home"]["signalSummary"]
-    assert "нет closing" in block["home"]["signalSummary"]
+    assert "Нет closing" in block["home"]["signalSummary"]
+    assert block["home"]["teamName"] == "H"
+    assert block["home"]["conclusion"]
+    win_rows = [m for m in block["home"]["matches"] if m.get("hasWinOdds")]
+    assert all(m.get("ourWinOdds") is not None and m.get("marketWinOdds") is not None for m in win_rows)
 
 
 def test_home_and_away_are_one_sequence():

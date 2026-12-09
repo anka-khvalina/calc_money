@@ -589,8 +589,40 @@
     .trends-stale{ margin:8px 0; padding:8px 10px; border-radius:8px; border:1px solid #fde68a; background:#fffbeb; color:#92400e; font-size:13px; }
     .trends-matches{ margin-top:10px; font-size:12px; }
     .trends-matches summary{ cursor:pointer; font-weight:600; color:#334155; }
+    .bt5-sides{
+      display:flex; flex-wrap:wrap; gap:12px; align-items:flex-start;
+    }
+    .bt5-side{
+      flex:1 1 320px; min-width:min(100%, 280px); max-width:100%;
+    }
+    .bt5-side-head{
+      font-weight:700; font-size:13px; color:#10204a; margin:0 0 4px;
+      overflow-wrap:anywhere; word-break:break-word;
+    }
+    .bt5-side-role{ font-weight:600; color:#64748b; }
+    .bt5-side-conclusion{
+      font-size:12px; color:#334155; line-height:1.4; margin:0 0 8px;
+      overflow-wrap:anywhere;
+    }
+    .bt5-side .trends-table{ table-layout:fixed; width:100%; }
+    .bt5-side .trends-table th,
+    .bt5-side .trends-table td{
+      overflow-wrap:anywhere; word-break:break-word; white-space:normal;
+    }
+    .bt5-side .trends-table th.num,
+    .bt5-side .trends-table td.num{ white-space:nowrap; }
+    .bt5-hist-title{
+      margin:10px 0 4px; font-size:12px; font-weight:700; color:#475569;
+    }
+    .bt5-match-1x2{
+      margin-top:2px; font-size:11px; color:#64748b;
+    }
+    .bt5-match-1x2 summary{ font-weight:500; color:#64748b; }
+    .bt5-row-note{ display:block; margin-top:2px; font-size:11px; color:#92400e; }
     @media (max-width:860px){
       .goal-results-split{ flex-direction:column; }
+      .bt5-sides{ flex-direction:column; }
+      .bt5-side{ flex:1 1 auto; min-width:0; }
     }
     .goal-predict-block h5{
       margin:0 0 6px; font-size:12px; font-weight:600; color:#334155;
@@ -10937,39 +10969,119 @@ bash scripts/update_and_serve.sh --start</div>
       return ` <span class="trends-rec ${cls}" title="Свежая тенденция отдельно от R/B. Весь диапазон ниже базы — зелёная стрелка вниз, весь выше — красная вверх.">(свежая тенденция: ${arrow}${a}–${b})</span>`;
     }
     function bt5FmtOdds(o){
-      if (!o) return '—';
-      const n = (x) => (x != null && isFinite(Number(x))) ? Number(x).toFixed(2) : '—';
-      return `${n(o.home)} / ${n(o.draw)} / ${n(o.away)}`;
+      if (!o) return '';
+      const n = (x) => (x != null && isFinite(Number(x))) ? Number(x).toFixed(2) : null;
+      const h = n(o.home), d = n(o.draw), a = n(o.away);
+      if (h == null || d == null || a == null) return '';
+      return `${h} / ${d} / ${a}`;
     }
-    function bt5SideTable(side, title){
-      const rows = (side && side.matches) || [];
-      const body = rows.map(m => {
-        const dev = m.devPp != null && isFinite(Number(m.devPp)) ? Number(m.devPp) : null;
-        const devTxt = dev == null ? '—' : `${dev > 0 ? '+' : ''}${dev.toFixed(2)}`;
-        let mark = '';
-        if (m.inRangeSeries) mark += ' · снимок серии';
-        else if (m.inSeries) mark += ' · серия';
-        if (m.replayOk && !m.inRangeSeries) mark += ' · снимок';
-        const gap = m.status && m.status !== 'ok' ? ` <span class="hint">(${escapeHtml(String(m.status))})</span>` : '';
-        return `<tr${m.inRangeSeries || m.inSeries ? ' style="background:#f0fdf4"' : ''}>
-          <td>${escapeHtml(m.date || '')}</td>
-          <td>${escapeHtml((m.role === 'away' ? 'в гостях' : 'дома') + ' · ' + (m.opponent || ''))}${mark}${gap}</td>
-          <td class="num">${escapeHtml(bt5FmtOdds(m.ourOdds))}</td>
-          <td class="num">${escapeHtml(bt5FmtOdds(m.marketOdds))}</td>
-          <td class="num ${dev == null ? '' : trendsBiasClass(dev)}">${devTxt}</td>
-        </tr>`;
-      }).join('');
-      const sig = (side && side.signalSummary)
-        ? String(side.signalSummary)
+    function bt5FmtOneOdds(v){
+      if (v == null || !isFinite(Number(v))) return null;
+      return Number(v).toFixed(2);
+    }
+    function bt5StatusLabel(m){
+      if (m && m.statusLabel) return String(m.statusLabel);
+      const st = m && m.status ? String(m.status) : '';
+      if (st === 'missing_ideal' || st === 'missing_our') return 'Нет сохранённого прогноза';
+      if (st === 'missing_closing') return 'Нет closing';
+      if (st === 'ok' && m && m.replayOk === false) return 'Снимок не прошёл проверку';
+      return '';
+    }
+    function bt5HasWinOdds(m){
+      if (!m) return false;
+      if (m.hasWinOdds === true) return true;
+      if (m.hasWinOdds === false) return false;
+      const roleKey = m.role === 'away' ? 'away' : 'home';
+      const our = m.ourWinOdds != null ? m.ourWinOdds : (m.ourOdds && m.ourOdds[roleKey]);
+      const mkt = m.marketWinOdds != null ? m.marketWinOdds : (m.marketOdds && m.marketOdds[roleKey]);
+      const dev = m.devPp;
+      return our != null && isFinite(Number(our)) && mkt != null && isFinite(Number(mkt)) && dev != null && isFinite(Number(dev));
+    }
+    function bt5WinOddsPair(m){
+      const roleKey = m.role === 'away' ? 'away' : 'home';
+      const our = m.ourWinOdds != null ? m.ourWinOdds : (m.ourOdds && m.ourOdds[roleKey]);
+      const mkt = m.marketWinOdds != null ? m.marketWinOdds : (m.marketOdds && m.marketOdds[roleKey]);
+      return { our: bt5FmtOneOdds(our), mkt: bt5FmtOneOdds(mkt) };
+    }
+    function bt5MatchRow(m, { highlight } = {}){
+      // Нет строк с прочерками: без пары кэфов на победу — не рисуем.
+      if (!bt5HasWinOdds(m)) return '';
+      const odds = bt5WinOddsPair(m);
+      if (!odds.our || !odds.mkt) return '';
+      const dev = Number(m.devPp);
+      const devTxt = `${dev > 0 ? '+' : ''}${dev.toFixed(2)}`;
+      const venue = m.role === 'away' ? 'в гостях' : 'дома';
+      const note = (m.status === 'ok' && m.replayOk === false)
+        ? `<span class="bt5-row-note">${escapeHtml(bt5StatusLabel(m) || 'Снимок не прошёл проверку')}</span>`
+        : '';
+      const fullOur = bt5FmtOdds(m.ourOdds);
+      const fullMkt = bt5FmtOdds(m.marketOdds);
+      const details = (fullOur && fullMkt)
+        ? `<details class="bt5-match-1x2"><summary>1X2</summary>наши ${escapeHtml(fullOur)} · closing ${escapeHtml(fullMkt)}</details>`
+        : '';
+      const bg = highlight ? ' style="background:#f0fdf4"' : '';
+      return `<tr${bg}>
+        <td>${escapeHtml(m.date || '')}</td>
+        <td>${escapeHtml((m.opponent || '') + ' · ' + venue)}${note}${details}</td>
+        <td class="num">${escapeHtml(odds.our)}</td>
+        <td class="num">${escapeHtml(odds.mkt)}</td>
+        <td class="num ${trendsBiasClass(dev)}">${devTxt}</td>
+      </tr>`;
+    }
+    function bt5MatchTable(rows, emptyText){
+      const body = (rows || []).map(m => bt5MatchRow(m, { highlight: !!(m.inSeries || m.inRangeSeries) })).join('');
+      return `<div class="table-wrap"><table class="trends-table">
+        <thead><tr><th>Дата</th><th>Соперник</th><th class="num">Наши (победа)</th><th class="num">Closing</th><th class="num">Δ, п.п.</th></tr></thead>
+        <tbody>${body || `<tr><td colspan="5">${escapeHtml(emptyText || 'Нет матчей')}</td></tr>`}</tbody>
+      </table></div>`;
+    }
+    function bt5SideTeamName(side, fallbackRole){
+      if (side && side.teamName) return String(side.teamName);
+      const tr = trendsLastResult || {};
+      const snap = lastLine1x2Snap || {};
+      if (fallbackRole === 'home') return String(tr.homeTeam || snap.home || 'Хозяева');
+      return String(tr.awayTeam || snap.away || 'Гости');
+    }
+    function bt5SideConclusion(side){
+      if (!side) return 'серии нет';
+      if (side.conclusion) return String(side.conclusion);
+      if (side.signalSummary) return String(side.signalSummary);
+      if (side.signal){
+        const n = Number(side.length) || 0;
+        const market = side.direction < 0 ? 'выше нас' : 'ниже нас';
+        return `Рынок оценил шансы команды ${market} в ${n} матчах.`;
+      }
+      return 'серии нет';
+    }
+    function bt5SideTable(side, roleLabel, roleKey){
+      const all = ((side && side.matches) || []).slice();
+      // newest → oldest
+      all.sort((a, b) => {
+        const da = String(a.date || ''), db = String(b.date || '');
+        if (da !== db) return db.localeCompare(da);
+        return Number(b.matchId || 0) - Number(a.matchId || 0);
+      });
+      const withOdds = all.filter(bt5HasWinOdds);
+      const signalIds = new Set(
+        withOdds.filter(m => m.inSeries).map(m => Number(m.matchId || 0))
+      );
+      const signalRows = withOdds.filter(m => signalIds.has(Number(m.matchId || 0)));
+      const historyRows = withOdds.filter(m => !signalIds.has(Number(m.matchId || 0)));
+      const team = bt5SideTeamName(side, roleKey);
+      const conclusion = bt5SideConclusion(side);
+      const signalBlock = side && side.signal && signalRows.length
+        ? bt5MatchTable(signalRows, 'Нет матчей серии')
         : (side && side.signal
-          ? `сигнал, ${side.length} матч., ${side.direction > 0 ? 'победу завышали' : 'победу занижали'}`
-          : 'серии нет');
-      return `<div style="flex:1 1 280px;min-width:0">
-        <div class="small" style="font-weight:600;margin-bottom:4px">${escapeHtml(title)} — ${escapeHtml(sig)}</div>
-        <div class="table-wrap"><table class="trends-table">
-          <thead><tr><th>Дата</th><th>Матч</th><th class="num">Наши</th><th class="num">Closing</th><th class="num">Δ победы, п.п.</th></tr></thead>
-          <tbody>${body || '<tr><td colspan="5">Нет матчей до даты расчёта</td></tr>'}</tbody>
-        </table></div>
+          ? '<p class="hint" style="margin:0 0 6px">Матчи серии без сохранённых кэфов не показаны.</p>'
+          : '');
+      const histBlock = historyRows.length
+        ? `<div class="bt5-hist-title">Вся история</div>${bt5MatchTable(historyRows, 'Нет матчей')}`
+        : (withOdds.length ? '' : `<div class="bt5-hist-title">Вся история</div>${bt5MatchTable([], 'Нет матчей с кэфами до даты расчёта')}`);
+      return `<div class="bt5-side">
+        <div class="bt5-side-head">${escapeHtml(team)} <span class="bt5-side-role">(${escapeHtml(roleLabel)})</span></div>
+        <p class="bt5-side-conclusion">${escapeHtml(conclusion)}</p>
+        ${signalBlock}
+        ${histBlock}
       </div>`;
     }
     function bt5FreshStatusText(ft){
@@ -10990,9 +11102,9 @@ bash scripts/update_and_serve.sh --start</div>
       <details class="trends-matches">
         <summary>Показать матчи</summary>
         <p class="hint" style="margin:6px 0">${probeTxt}${escapeHtml(ft.rangeReason || '')}</p>
-        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start">
-          ${bt5SideTable(ft.home, 'Хозяева')}
-          ${bt5SideTable(ft.away, 'Гости')}
+        <div class="bt5-sides">
+          ${bt5SideTable(ft.home, 'хозяева', 'home')}
+          ${bt5SideTable(ft.away, 'гости', 'away')}
         </div>
       </details>`;
     }
