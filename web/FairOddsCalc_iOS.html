@@ -11186,6 +11186,69 @@ bash scripts/update_and_serve.sh --start</div>
       if (hSig || aSig) return 'сигнал есть, диапазона нет';
       return 'серии нет';
     }
+    function bt5HistoryMarket(dir){
+      if (dir < 0) return 'выше нас';
+      if (dir > 0) return 'ниже нас';
+      return '';
+    }
+    function bt5HistorySeriesDetails(note){
+      const series = (note && note.series) || [];
+      if (!series.length) return '';
+      const items = series.map((s, idx) => {
+        const n = Number(s.length) || 0;
+        const market = bt5HistoryMarket(s.direction);
+        const ids = (s.matches || []).map(m => {
+          const d = m.devPp != null && isFinite(Number(m.devPp))
+            ? `${Number(m.devPp) > 0 ? '+' : ''}${Number(m.devPp).toFixed(2)}`
+            : '';
+          return `${escapeHtml(m.date || '')} vs ${escapeHtml(m.opponent || '')}${d ? ' (Δ ' + d + ')' : ''}`;
+        }).join('; ');
+        let br = '';
+        if (s.breaker){
+          const b = s.breaker;
+          const bd = b.devPp != null && isFinite(Number(b.devPp))
+            ? `${Number(b.devPp) > 0 ? '+' : ''}${Number(b.devPp).toFixed(2)}`
+            : '';
+          br = ` · обрыв: ${escapeHtml(b.date || '')} vs ${escapeHtml(b.opponent || '')}${bd ? ' (Δ ' + bd + ')' : ''}`;
+        } else if (s.activeTail){
+          br = ' · активный хвост';
+        }
+        return `<li><b>Серия ${idx + 1}</b> (${n}, рынок ${escapeHtml(market)}): ${ids}${br}</li>`;
+      }).join('');
+      return `<div class="bt5-hist-series"><div class="bt5-hist-title">Серии (новые → старые)</div><ol style="margin:4px 0 8px 18px;padding:0">${items}</ol></div>`;
+    }
+    function bt5CollectHistoryNotes(ft){
+      const notes = (ft && ft.historyNotes) || [];
+      if (notes.length) return notes;
+      const fromSides = [];
+      ['home', 'away'].forEach(key => {
+        const side = ft && ft[key];
+        if (side && side.historyNote) fromSides.push(side.historyNote);
+      });
+      return fromSides;
+    }
+    function bt5HistoryNotesHtml(ft){
+      const list = bt5CollectHistoryNotes(ft);
+      if (!list.length) return '';
+      const blocks = list.map(note => {
+        const team = escapeHtml((note && note.teamName) || '');
+        const text = escapeHtml((note && note.text) || '');
+        // Для both_directions полный список серий — внутри «Показать матчи».
+        return `<div class="bt5-history-item"><p class="bt5-side-conclusion" style="margin:0 0 4px">${team ? '<b>' + team + '</b> · ' : ''}${text}</p></div>`;
+      }).join('');
+      return `<div class="bt5-history-notes">
+        <div class="bt5-hist-title">Пояснения к истории тенденций</div>
+        ${blocks}
+      </div>`;
+    }
+    function bt5HistoryInsideMatchesHtml(ft){
+      const list = bt5CollectHistoryNotes(ft).filter(n => n && n.kind === 'both_directions');
+      if (!list.length) return '';
+      return list.map(note => {
+        const team = escapeHtml((note && note.teamName) || '');
+        return `<div class="bt5-history-series-block">${team ? `<div class="bt5-side-head">${team}</div>` : ''}${bt5HistorySeriesDetails(note)}</div>`;
+      }).join('');
+    }
     function bt5DetailsHtml(ft, probe){
       if (!ft) return '<p class="hint">Свежая тенденция появится после «Рассчитать тенденции».</p>';
       const status = bt5FreshStatusText(ft);
@@ -11193,11 +11256,15 @@ bash scripts/update_and_serve.sh --start</div>
         ? `Калькулятор временно сдвигает силу команды (проба ΔП1=${Number(probe.deltaP1).toFixed(4)}). `
         : `Сдвиг силы не подтвердился${probe.reason ? ': ' + probe.reason : ''}. `);
       const summary = bt5ShowMatchesSummary(ft);
+      const history = bt5HistoryNotesHtml(ft);
+      const seriesInDetails = bt5HistoryInsideMatchesHtml(ft);
       return `<p class="hint">Свежая тенденция: ${escapeHtml(status)}.</p>
+      ${history}
       <details class="trends-matches">
         <summary>Показать матчи</summary>
         <p class="hint" style="margin:6px 0">${escapeHtml(summary)}</p>
         <p class="hint" style="margin:6px 0">${probeTxt}${escapeHtml(ft.rangeReason || '')}</p>
+        ${seriesInDetails}
         <div class="bt5-sides">
           ${bt5SideTable(ft.home, 'хозяева', 'home')}
           ${bt5SideTable(ft.away, 'гости', 'away')}

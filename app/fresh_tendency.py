@@ -546,10 +546,188 @@ def _range_reason(home_adj: Any, away_adj: Any) -> str:
     return RANGE_REASON_STRENGTH + " " + RANGE_REASON_DEVIATION
 
 
+SEASON_BIAS_SHARE = 0.80
+HISTORY_BOTH = "both_directions"
+HISTORY_BIAS = "season_bias"
+HISTORY_INTERRUPT = "interrupted_series"
+HISTORY_BOTH_TEXT = (
+    "У команды были серии в разные стороны. Подробнее — «Показать матчи»."
+)
+
+
+def _fmt_pp(value: float) -> str:
+    """2.69 → «2,69» (русский десятичный)."""
+    return f"{abs(float(value)):.2f}".replace(".", ",")
+
+
+def _market_vs_us(direction: int) -> str:
+    return "выше нас" if direction < 0 else "ниже нас"
+
+
+def _match_brief(ev: Mapping[str, Any]) -> Dict[str, Any]:
+    return {
+        "matchId": ev.get("matchId"),
+        "date": ev.get("date"),
+        "opponent": ev.get("opponent"),
+        "role": ev.get("role"),
+        "devPp": ev.get("devPp"),
+        "status": str(ev.get("status") or ""),
+    }
+
+
+def season_confirmed_series(
+    timeline: Sequence[Mapping[str, Any]],
+    threshold_pp: float = THRESHOLD_PP,
+) -> List[Dict[str, Any]]:
+    """Все подтверждённые серии сезона (≥2, |Δ|>порога, один знак), oldest→newest в списке.
+
+    Дыры пропускаются. |Δ|≤порога или смена знака закрывают текущую серию;
+    матч-обрыв — breaker. Активный хвост (доходит до конца календаря) — без breaker.
+    """
+    runs: List[Dict[str, Any]] = []
+    current: List[Mapping[str, Any]] = []
+    direction = 0
+
+    def _close(breaker: Optional[Mapping[str, Any]], reason: Optional[str]) -> None:
+        nonlocal current, direction
+        if len(current) >= 2:
+            runs.append(
+                {
+                    "direction": direction,
+                    "length": len(current),
+                    "matchIds": [int(ev["matchId"]) for ev in current],
+                    "matches": [_match_brief(ev) for ev in current],
+                    "breaker": _match_brief(breaker) if breaker is not None else None,
+                    "breakReason": reason,
+                    "activeTail": breaker is None,
+                }
+            )
+        current = []
+        direction = 0
+
+    for ev in timeline:  # oldest → newest
+        status = str(ev.get("status") or "")
+        dev = ev.get("devPp")
+        if _is_missing_event(status, dev):
+            continue
+        dev_f = float(dev)
+        if abs(dev_f) <= threshold_pp:
+            _close(ev, "within_tolerance")
+            continue
+        sign = 1 if dev_f > 0 else -1
+        if direction == 0:
+            direction = sign
+            current = [ev]
+        elif sign == direction:
+            current.append(ev)
+        else:
+            _close(ev, "direction_flip")
+            direction = sign
+            current = [ev]
+    _close(None, None)
+    return runs
+
+
+def history_explanation(
+    timeline: Sequence[Mapping[str, Any]],
+    *,
+    team_name: str,
+    signal: Mapping[str, Any],
+    threshold_pp: float = THRESHOLD_PP,
+) -> Optional[Dict[str, Any]]:
+    """Пояснения к истории тенденций — приоритет: обе стороны → сезонная доля → обрыв."""
+    runs = season_confirmed_series(timeline, threshold_pp)
+    dirs = {int(r["direction"]) for r in runs}
+    # newest → older для деталей
+    runs_newest_first = list(reversed(runs))
+
+    if 1 in dirs and -1 in dirs:
+        return {
+            "kind": HISTORY_BOTH,
+            "text": HISTORY_BOTH_TEXT,
+            "series": runs_newest_first,
+            "teamName": team_name,
+        }
+
+    data_rows = [
+        ev
+        for ev in timeline
+        if str(ev.get("status") or "") == "ok" and ev.get("devPp") is not None
+    ]
+    missing_n = sum(
+        1
+        for ev in timeline
+        if _is_missing_event(str(ev.get("status") or ""), ev.get("devPp"))
+    )
+    n_data = len(data_rows)
+    if n_data > 0:
+        pos = sum(1 for ev in data_rows if float(ev["devPp"]) > threshold_pp)
+        neg = sum(1 for ev in data_rows if float(ev["devPp"]) < -threshold_pp)
+        # |Δ|≤порога входят в знаменатель, в числитель — нет
+        best_n, best_dir = (pos, 1) if pos >= neg else (neg, -1)
+        if best_n / n_data > SEASON_BIAS_SHARE:
+            market = _market_vs_us(best_dir)
+            text = (
+                f"В {best_n} из {n_data} матчей с данными рынок оценивал шансы команды "
+                f"{market} более чем на 1 п.п."
+            )
+            miss_notes = _missing_count_notes(timeline)
+            if miss_notes:
+                text = text + " " + " ".join(miss_notes)
+            return {
+                "kind": HISTORY_BIAS,
+                "text": text,
+                "direction": best_dir,
+                "count": best_n,
+                "withData": n_data,
+                "missing": missing_n,
+                "series": [],
+                "teamName": team_name,
+            }
+
+    # Обрыв: нет активного сигнала, но была серия ≥2, закрытая более новым матчем
+    if not signal.get("active"):
+        interrupted = next((r for r in runs_newest_first if r.get("breaker")), None)
+        if interrupted is not None:
+            br = interrupted["breaker"] or {}
+            opp = str(br.get("opponent") or "соперника")
+            n = int(interrupted["length"])
+            dev = br.get("devPp")
+            try:
+                dev_f = float(dev)
+            except (TypeError, ValueError):
+                dev_f = 0.0
+            br_dir = -1 if dev_f < 0 else (1 if dev_f > 0 else 0)
+            market = _market_vs_us(br_dir) if br_dir else "иначе"
+            pp = _fmt_pp(dev_f)
+            text = (
+                f"{team_name} · Серия из {n} матчей прервалась против {opp}. "
+                f"В этом матче рынок оценил шансы {team_name} {market} на {pp} п.п."
+            )
+            return {
+                "kind": HISTORY_INTERRUPT,
+                "text": text,
+                "series": [interrupted],
+                "breaker": br,
+                "teamName": team_name,
+            }
+    return None
+
+
+def _missing_count_notes(timeline: Sequence[Mapping[str, Any]]) -> List[str]:
+    skipped = []
+    for ev in timeline:
+        st = str(ev.get("status") or "")
+        if _is_missing_event(st, ev.get("devPp")):
+            skipped.append({"status": st or "missing"})
+    return _skip_notes(skipped)
+
+
 def side_block(events: Sequence[Mapping[str, Any]], team_id: int, threshold_pp: float = THRESHOLD_PP) -> Dict[str, Any]:
     timeline = team_timeline(events, team_id)
     series = active_series(timeline, threshold_pp)
-    bounds = side_adjustment(timeline, series)
+    # Кэфы / fork только при активной серии (≥2)
+    bounds = side_adjustment(timeline, series) if series.get("active") else None
     ids = set(series["matchIds"])
     range_ids = set(bounds["matchIds"]) if bounds else set()
     tid = int(team_id)
@@ -561,6 +739,10 @@ def side_block(events: Sequence[Mapping[str, Any]], team_id: int, threshold_pp: 
         if int(ev.get("awayTeamId") or 0) == tid:
             team_name = ev.get("awayTeam")
             break
+    team_name = str(team_name or tid)
+    hist = history_explanation(
+        timeline, team_name=team_name, signal=series, threshold_pp=threshold_pp
+    )
     matches = []
     for ev in timeline:
         role = str(ev.get("role") or "")
@@ -596,7 +778,7 @@ def side_block(events: Sequence[Mapping[str, Any]], team_id: int, threshold_pp: 
     method_label = (bounds or {}).get("label") if bounds else None
     return {
         "teamId": tid,
-        "teamName": team_name or str(tid),
+        "teamName": team_name,
         "signal": bool(series["active"]),
         "direction": series["direction"],
         "length": series["length"],
@@ -607,6 +789,7 @@ def side_block(events: Sequence[Mapping[str, Any]], team_id: int, threshold_pp: 
         "adjustment": bounds,
         "rangeMethod": method,
         "rangeMethodLabel": method_label,
+        "historyNote": hist,
         "matches": matches,
     }
 
@@ -616,11 +799,20 @@ def fresh_block(events: Sequence[Mapping[str, Any]], home_id: int, away_id: int)
     away = side_block(events, away_id)
     h_adj = home.get("adjustment")
     a_adj = away.get("adjustment")
-    ready = h_adj is not None or a_adj is not None
+    # Только активная серия + посчитанный fork
+    ready = (
+        (home.get("signal") and h_adj is not None)
+        or (away.get("signal") and a_adj is not None)
+    )
     can_reproduce = (
         (isinstance(h_adj, Mapping) and h_adj.get("method") == RANGE_METHOD_STRENGTH)
         or (isinstance(a_adj, Mapping) and a_adj.get("method") == RANGE_METHOD_STRENGTH)
     )
+    history_notes = []
+    for side in (home, away):
+        note = side.get("historyNote")
+        if note:
+            history_notes.append(note)
     return {
         "thresholdPp": THRESHOLD_PP,
         "clearFavoriteMaxOdds": CLEAR_FAVORITE_MAX_ODDS,
@@ -630,10 +822,14 @@ def fresh_block(events: Sequence[Mapping[str, Any]], home_id: int, away_id: int)
         "rangeAvailable": False,
         "range": None,
         "rangeReady": ready,
-        "rangeReason": _range_reason(h_adj, a_adj),
+        "rangeReason": _range_reason(h_adj, a_adj) if ready else RANGE_REASON_WAIT,
         "canShiftStrengthInCalculator": True,
         "canReproduceHistory": can_reproduce,
-        "adjustments": {"home": h_adj, "away": a_adj},
+        "adjustments": {
+            "home": h_adj if home.get("signal") else None,
+            "away": a_adj if away.get("signal") else None,
+        },
+        "historyNotes": history_notes,
         "home": home,
         "away": away,
     }

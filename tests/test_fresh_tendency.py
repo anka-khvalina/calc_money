@@ -332,3 +332,80 @@ def test_signal_ignores_replay_ok_gate():
     series = ft.active_series(ft.team_timeline(events, 1))
     assert series["active"] is True
     assert series["length"] == 2
+
+
+def test_history_both_directions_beats_season_bias():
+    # Серия +, затем серия − → пояснение «в разные стороны», без сезонной доли.
+    events = [
+        _ok(1, "2026-09-01", 3.0),
+        _ok(2, "2026-09-08", 3.2),
+        _ok(3, "2026-09-15", -3.5),
+        _ok(4, "2026-09-22", -3.1),
+        _ok(5, "2026-09-29", -3.0),
+        _ok(6, "2026-10-06", -2.5),
+        _ok(7, "2026-10-13", -2.2),
+        _ok(8, "2026-10-20", -2.1),
+        _ok(9, "2026-10-27", -2.4),
+        _ok(10, "2026-11-03", -2.0),
+    ]
+    block = ft.fresh_block(events, 1, 2)
+    note = block["home"]["historyNote"]
+    assert note is not None
+    assert note["kind"] == ft.HISTORY_BOTH
+    assert "разные стороны" in note["text"]
+    assert "Показать матчи" in note["text"]
+    assert len(note["series"]) >= 2
+    # newest series first
+    assert note["series"][0]["direction"] == -1
+    assert block["historyNotes"]
+    # нет сезонной доли рядом
+    assert note["kind"] != ft.HISTORY_BIAS
+
+
+def test_history_season_bias_not_a_series():
+    # 9/10 |Δ|>1 в одну сторону, один в допуске — доля есть, активной серии нет.
+    events = [_ok(i, f"2026-09-{i:02d}", -3.0) for i in range(1, 10)]
+    events.append(_ok(10, "2026-09-10", -0.5))  # tolerance ends series + counts in denom
+    block = ft.fresh_block(events, 1, 2)
+    assert block["home"]["signal"] is False
+    assert block["home"]["adjustment"] is None
+    note = block["home"]["historyNote"]
+    assert note["kind"] == ft.HISTORY_BIAS
+    assert "9 из 10" in note["text"]
+    assert "выше нас" in note["text"]
+    assert block["rangeReady"] is False
+
+
+def test_history_interrupted_series_alaves_style():
+    # +3.20, +2.34, затем −2.69 → серия из 2 прервалась; новый сигнал не набирает 2.
+    events = [
+        _ok(1, "2026-09-01", 0.33),
+        _ok(2, "2026-09-08", 3.20),
+        _ok(3, "2026-09-15", 2.34),
+        _ok(4, "2026-09-22", -2.69),
+    ]
+    events[0]["awayTeam"] = "Sevilla"
+    events[1]["awayTeam"] = "Deportivo"
+    events[2]["awayTeam"] = "Real Madrid"
+    events[3]["awayTeam"] = "Espanyol"
+    for ev in events:
+        ev["homeTeam"] = "Alaves"
+    block = ft.fresh_block(events, 1, 2)
+    assert block["home"]["signal"] is False
+    note = block["home"]["historyNote"]
+    assert note is not None
+    assert note["kind"] == ft.HISTORY_INTERRUPT
+    assert "Серия из 2 матчей прервалась против Espanyol" in note["text"]
+    assert "Alaves" in note["text"]
+    assert "2,69" in note["text"]
+    assert "выше нас" in note["text"]
+
+
+def test_tendency_odds_only_when_active_series_and_fork():
+    # Нет активной серии → нет adjustment / rangeReady, даже если история есть.
+    events = [_ok(1, "2026-09-01", 3.0), _ok(2, "2026-09-08", -3.0)]
+    block = ft.fresh_block(events, 1, 2)
+    assert block["home"]["signal"] is False
+    assert block["home"]["adjustment"] is None
+    assert block["rangeReady"] is False
+    assert block["adjustments"]["home"] is None
