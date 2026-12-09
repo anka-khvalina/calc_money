@@ -1,4 +1,4 @@
-"""БТ-5: серия, обрыв, веса. Без живой базы."""
+"""БТ-5: серия, обрыв, пропуски дыр, веса. Без живой базы."""
 from __future__ import annotations
 
 import sys
@@ -41,19 +41,25 @@ def _gap(mid, date, status="missing_ideal"):
     }
 
 
-def test_case_two_consecutive_same_direction_fires():
-    events = [_ok(1, "2026-09-01", 3.0), _ok(2, "2026-09-08", 4.0)]
+def test_case_two_same_direction_fires():
+    events = [_ok(1, "2026-09-01", 1.5), _ok(2, "2026-09-08", 2.0)]
     series = ft.active_series(ft.team_timeline(events, 1))
     assert series["active"] is True
     assert series["direction"] == 1
     assert series["length"] == 2
+    assert ft.THRESHOLD_PP == 1.0
 
 
 def test_case_tolerance_ends_series():
-    events = [_ok(1, "2026-09-01", 5.0), _ok(2, "2026-09-08", 0.5)]
+    # |Δ| ≤ 1 pp breaks; strictly > 1 required
+    events = [_ok(1, "2026-09-01", 5.0), _ok(2, "2026-09-08", 1.0)]
     series = ft.active_series(ft.team_timeline(events, 1))
     assert series["active"] is False
     assert series["stoppedBy"] == "within_tolerance"
+    events2 = [_ok(1, "2026-09-01", 5.0), _ok(2, "2026-09-08", 0.5)]
+    series2 = ft.active_series(ft.team_timeline(events2, 1))
+    assert series2["active"] is False
+    assert series2["stoppedBy"] == "within_tolerance"
 
 
 def test_case_direction_flip_stops_before_older_run():
@@ -70,16 +76,46 @@ def test_case_direction_flip_stops_before_older_run():
     assert series2["direction"] == 1
 
 
-def test_case_missing_cannot_be_skipped():
-    events = [_ok(1, "2026-09-01", 4.0), _gap(2, "2026-09-08"), _ok(3, "2026-09-15", 4.0), _ok(4, "2026-09-22", 3.0)]
+def test_case_missing_skipped_does_not_break_series():
+    # hole in the middle: keep both sides if same sign and |Δ| > 1
+    events = [
+        _ok(1, "2026-09-01", 4.0),
+        _gap(2, "2026-09-08"),
+        _ok(3, "2026-09-15", 4.0),
+        _ok(4, "2026-09-22", 3.0),
+    ]
     series = ft.active_series(ft.team_timeline(events, 1))
     assert series["active"] is True
-    assert series["matchIds"] == [3, 4]
-    # hole is the latest match → no signal, even if older matches agree
+    assert series["matchIds"] == [1, 3, 4]
+    assert any(s["status"] == "missing_ideal" for s in series["skipped"])
+    # hole is the latest match → skip and keep older agreeing tail
     events2 = [_ok(1, "2026-09-01", 4.0), _ok(2, "2026-09-08", 4.0), _gap(3, "2026-09-15", "missing_closing")]
     series2 = ft.active_series(ft.team_timeline(events2, 1))
-    assert series2["active"] is False
-    assert series2["stoppedBy"] == "missing_closing"
+    assert series2["active"] is True
+    assert series2["matchIds"] == [1, 2]
+    assert series2["skipped"][0]["status"] == "missing_closing"
+
+
+def test_acceptance_missing_closing_in_series_note():
+    # −1.4 → −2.0 → missing closing → −1.8 (newest → older or chrono — same set)
+    events = [
+        _ok(1, "2026-09-01", -1.8),
+        _gap(2, "2026-09-08", "missing_closing"),
+        _ok(3, "2026-09-15", -2.0),
+        _ok(4, "2026-09-22", -1.4),
+    ]
+    series = ft.active_series(ft.team_timeline(events, 1))
+    assert series["active"] is True
+    assert series["direction"] == -1
+    assert series["length"] == 3
+    assert series["matchIds"] == [1, 3, 4]
+    summary = series["signalSummary"]
+    assert "Рынок оценил шансы команды выше нас в 3 матчах" in summary
+    assert "По 1 матчу нет closing" in summary
+    block = ft.fresh_block(events, 1, 2)
+    assert block["thresholdPp"] == 1.0
+    assert "выше нас в 3 матчах" in block["home"]["signalSummary"]
+    assert "нет closing" in block["home"]["signalSummary"]
 
 
 def test_home_and_away_are_one_sequence():
@@ -180,6 +216,18 @@ def test_two_reproducible_snapshots_give_strength_bounds():
     assert all(m["inRangeSeries"] for m in block["home"]["matches"])
 
 
+def test_missing_closing_skipped_for_range_when_snapshots_ok():
+    # missing closing between two reproducible snapshots → range still ready
+    old = _attach_snapshot(_ok(1, "2026-09-01", 4.0))
+    hole = _gap(2, "2026-09-08", "missing_closing")
+    newest = _attach_snapshot(_ok(3, "2026-09-15", 4.0))
+    block = ft.fresh_block([old, hole, newest], 1, 2)
+    assert block["home"]["signal"] is True
+    assert block["home"]["length"] == 2
+    assert block["rangeReady"] is True
+    assert block["home"]["adjustment"]["matchIds"] == [1, 3]
+
+
 def test_snapshot_gap_cannot_be_skipped_for_the_range():
     # newest match has ideal+closing but no reproducible snapshot → range series dies
     old = _attach_snapshot(_ok(1, "2026-09-01", 4.0))
@@ -189,7 +237,7 @@ def test_snapshot_gap_cannot_be_skipped_for_the_range():
     assert block["home"]["signal"] is True
     assert block["rangeReady"] is False
     assert block["home"]["adjustment"] is None
-    # hole is older: the fresh two snapshots still bound the range
+    # hole is older bare ideal: the fresh two snapshots still bound the range
     newest_ok = _attach_snapshot(_ok(3, "2026-09-15", 4.0))
     bare = _ok(1, "2026-09-01", 4.0)
     block2 = ft.fresh_block([bare, mid, newest_ok], 1, 2)

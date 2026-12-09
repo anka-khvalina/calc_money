@@ -10959,9 +10959,11 @@ bash scripts/update_and_serve.sh --start</div>
           <td class="num ${dev == null ? '' : trendsBiasClass(dev)}">${devTxt}</td>
         </tr>`;
       }).join('');
-      const sig = side && side.signal
-        ? `сигнал, ${side.length} подряд, ${side.direction > 0 ? 'победу завышали' : 'победу занижали'}`
-        : 'серии нет';
+      const sig = (side && side.signalSummary)
+        ? String(side.signalSummary)
+        : (side && side.signal
+          ? `сигнал, ${side.length} матч., ${side.direction > 0 ? 'победу завышали' : 'победу занижали'}`
+          : 'серии нет');
       return `<div style="flex:1 1 280px;min-width:0">
         <div class="small" style="font-weight:600;margin-bottom:4px">${escapeHtml(title)} — ${escapeHtml(sig)}</div>
         <div class="table-wrap"><table class="trends-table">

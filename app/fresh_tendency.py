@@ -1,7 +1,8 @@
 """БТ-5 «Свежая тенденция»: серия отклонений и границы силы по снимку расчёта.
 
-Диапазон кэфа на линии строится только если у хвоста серии есть воспроизводимый
-calculation_snapshot и closing. Старые идеалы без снимка не восстанавливаются.
+Диапазон кэфа на линии строится только из подтверждённых матчей серии
+с воспроизводимым calculation_snapshot и closing. Старые идеалы без снимка
+в границы δ не входят.
 """
 
 from __future__ import annotations
@@ -9,7 +10,7 @@ from __future__ import annotations
 from typing import Any, Dict, List, Mapping, Optional, Sequence
 
 # Заморожено до валидации. Примеры из постановки — сценарии тестов, не эти числа.
-THRESHOLD_PP = 2.0
+THRESHOLD_PP = 1.0
 CLEAR_FAVORITE_MAX_ODDS = 1.50
 WEIGHTS: Dict[str, Dict[str, float]] = {
     "equal": {"favorite": 0.50, "underdog": 0.50, "underdog_cap": 1.0},
@@ -19,14 +20,20 @@ WEIGHTS: Dict[str, Dict[str, float]] = {
 
 REPLAY_TOL = 1e-3
 RANGE_REASON_WAIT = (
-    "На линии только базовый кэф: нет двух подряд матчей, у которых снимок силы "
+    "На линии только базовый кэф: нет двух матчей серии, у которых снимок силы "
     "воспроизводит сохранённые П1/X/П2 и есть closing. Старые прогнозы без снимка "
-    "в серию диапазона не входят."
+    "в серию диапазона не входят. Дыры без closing/идеала серию отклонения не рвут."
 )
 RANGE_REASON_READY = (
     "Границы силы серии есть. Кэф на линии — min/max сценариев тем же калькулятором "
     "и той же маржой, что база."
 )
+
+_MISSING_NOTE = {
+    "missing_closing": "нет closing",
+    "missing_ideal": "нет идеала",
+    "missing_our": "нет наших кэфов",
+}
 
 
 def win_dev_pp(p_o: Sequence[float], p_m: Sequence[float], *, role: str) -> float:
@@ -35,21 +42,74 @@ def win_dev_pp(p_o: Sequence[float], p_m: Sequence[float], *, role: str) -> floa
     return (float(p_o[idx]) - float(p_m[idx])) * 100.0
 
 
-def active_series(events: Sequence[Mapping[str, Any]], threshold_pp: float = THRESHOLD_PP) -> Dict[str, Any]:
-    """Хвост календаря с конца. Допуск, смена знака или дыра обрывают серию, дыру не перескакиваем.
+def _is_missing_event(status: str, dev: Any) -> bool:
+    return status != "ok" or dev is None
 
-    events — хронологический порядок одного клуба (дом и гости в одной ленте).
-    У события: status 'ok' и devPp, иначе это разрыв.
+
+def _ru_locative_matches(n: int) -> str:
+    """в N матче / матчах (упрощённо: 1 → матче, иначе матчах)."""
+    return "матче" if abs(int(n)) == 1 else "матчах"
+
+
+def _ru_dative_matches(n: int) -> str:
+    """По N матчу / матчам."""
+    return "матчу" if abs(int(n)) == 1 else "матчам"
+
+
+def _skip_notes(skipped: Sequence[Mapping[str, Any]]) -> List[str]:
+    """Сводка пропусков: «По 1 матчу нет closing.»"""
+    if not skipped:
+        return []
+    counts: Dict[str, int] = {}
+    for ev in skipped:
+        key = str(ev.get("status") or "missing")
+        counts[key] = counts.get(key, 0) + 1
+    notes: List[str] = []
+    for status, n in counts.items():
+        label = _MISSING_NOTE.get(status, status.replace("_", " "))
+        notes.append(f"По {n} {_ru_dative_matches(n)} {label}.")
+    return notes
+
+
+def signal_summary_text(
+    *,
+    active: bool,
+    direction: int,
+    length: int,
+    skipped: Sequence[Mapping[str, Any]],
+) -> str:
+    """Текст сигнала для UI: рынок vs мы + заметки о дырах."""
+    if not active:
+        return "серии нет"
+    # Δ < 0 → closing выше наших шансов → рынок оценил выше нас
+    market = "выше нас" if direction < 0 else "ниже нас"
+    text = (
+        f"Рынок оценил шансы команды {market} в {length} "
+        f"{_ru_locative_matches(length)}."
+    )
+    notes = _skip_notes(skipped)
+    if notes:
+        text = text + " " + " ".join(notes)
+    return text
+
+
+def active_series(events: Sequence[Mapping[str, Any]], threshold_pp: float = THRESHOLD_PP) -> Dict[str, Any]:
+    """Хвост календаря с конца (newest → older).
+
+    Матч без closing/идеала пропускается и отмечается — серию не рвёт.
+    Обрыв только у матча с данными: |Δ| ≤ порога или смена знака.
+    Сигнал при ≥2 матчах с данными, одном знаке и |Δ| строго > порога.
     """
     picked: List[Mapping[str, Any]] = []
+    skipped: List[Mapping[str, Any]] = []
     direction = 0
     stopped_by = None
     for ev in reversed(list(events)):
         status = str(ev.get("status") or "")
         dev = ev.get("devPp")
-        if status != "ok" or dev is None:
-            stopped_by = status or "missing"
-            break
+        if _is_missing_event(status, dev):
+            skipped.append(ev)
+            continue
         dev_f = float(dev)
         if abs(dev_f) <= threshold_pp:
             stopped_by = "within_tolerance"
@@ -63,26 +123,42 @@ def active_series(events: Sequence[Mapping[str, Any]], threshold_pp: float = THR
         picked.append(ev)
     picked.reverse()
     active = len(picked) >= 2
+    # Пропуски после обрыва не входят в заметку активной серии — только до break.
     return {
         "active": active,
         "direction": direction if active else 0,
         "length": len(picked) if active else 0,
         "matchIds": [int(ev["matchId"]) for ev in picked] if active else [],
         "stoppedBy": stopped_by,
+        "skipped": [
+            {"matchId": ev.get("matchId"), "status": str(ev.get("status") or "missing")}
+            for ev in skipped
+        ],
+        "signalSummary": signal_summary_text(
+            active=active,
+            direction=direction if active else 0,
+            length=len(picked) if active else 0,
+            skipped=skipped if active else [],
+        ),
     }
 
 
 def range_series(events: Sequence[Mapping[str, Any]], threshold_pp: float = THRESHOLD_PP) -> Dict[str, Any]:
-    """Как active_series, но матч без воспроизводимого снимка обрывает хвост и не перепрыгивается."""
+    """Как active_series по Δ, но в границы входят только матчи с воспроизводимым снимком.
+
+    Дыра без closing/идеала пропускается. Матч с данными без replayOk обрывает
+    хвост диапазона (правило снимка BT-5).
+    """
     picked: List[Mapping[str, Any]] = []
+    skipped: List[Mapping[str, Any]] = []
     direction = 0
     stopped_by = None
     for ev in reversed(list(events)):
         status = str(ev.get("status") or "")
         dev = ev.get("devPp")
-        if status != "ok" or dev is None:
-            stopped_by = status or "missing"
-            break
+        if _is_missing_event(status, dev):
+            skipped.append(ev)
+            continue
         if not ev.get("replayOk"):
             stopped_by = "no_reproducible_snapshot"
             break
@@ -105,6 +181,10 @@ def range_series(events: Sequence[Mapping[str, Any]], threshold_pp: float = THRE
         "length": len(picked) if active else 0,
         "matchIds": [int(ev["matchId"]) for ev in picked] if active else [],
         "stoppedBy": stopped_by,
+        "skipped": [
+            {"matchId": ev.get("matchId"), "status": str(ev.get("status") or "missing")}
+            for ev in skipped
+        ],
     }
 
 
@@ -217,7 +297,7 @@ def strength_delta_toward_close(snap: Mapping[str, Any], role: str, target_p: fl
 
 
 def range_bounds(timeline: Sequence[Mapping[str, Any]]) -> Optional[Dict[str, Any]]:
-    """min/max δ по матчам воспроизводимой серии. None, пока таких матчей меньше двух подряд."""
+    """min/max δ по матчам воспроизводимой серии. None, пока таких матчей меньше двух."""
     series = range_series(timeline)
     if not series["active"]:
         return None
@@ -372,6 +452,8 @@ def side_block(events: Sequence[Mapping[str, Any]], team_id: int, threshold_pp: 
         "direction": series["direction"],
         "length": series["length"],
         "stoppedBy": series["stoppedBy"],
+        "skipped": series.get("skipped") or [],
+        "signalSummary": series.get("signalSummary") or "серии нет",
         "adjustment": bounds,
         "matches": matches,
     }
