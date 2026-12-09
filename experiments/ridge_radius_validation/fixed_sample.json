@@ -1,0 +1,2051 @@
+{
+  "createdAt": "2026-11-30T18:20:49Z",
+  "rules": {
+    "maxPerLeague": 30,
+    "preferMix": {
+      "favoriteMaxP": 0.55,
+      "closeGap": 0.08
+    },
+    "split": "chronological 3-way: earlier=fit (radius only), middle=compare holdout, latest=fresh holdout; 20/5/5 when n≥30 else ≈50/25/25",
+    "holdoutExcludedFromAllTraining": true,
+    "uiCandidateEps": {
+      "HOME": 0.055,
+      "DRAW": 0.02,
+      "AWAY": 0.055
+    },
+    "probabilities": "1X2 without margin (ideal probability; market proportional 1/K)",
+    "teamAwareFallback": "identical to data_league_outcome including p-level"
+  },
+  "leagues": {
+    "Bundesliga": {
+      "leagueId": "0e928134-ae08-48fd-8d2c-3539a994b054",
+      "leagueName": "Bundesliga",
+      "seasonId": 22,
+      "seasonLabel": "2026-27",
+      "seasonMatches": 306,
+      "closing1x2": 91,
+      "eligibleIdeal": 18,
+      "sampleSize": 18,
+      "fitN": 10,
+      "compareN": 4,
+      "freshN": 4,
+      "kindCounts": {
+        "favorite": 10,
+        "close": 4,
+        "other": 4
+      },
+      "fitIds": [
+        13833,
+        13831,
+        13834,
+        13837,
+        13838,
+        13839,
+        13832,
+        13835,
+        13848,
+        13840
+      ],
+      "compareIds": [
+        13841,
+        13843,
+        13844,
+        13846
+      ],
+      "freshIds": [
+        13847,
+        13842,
+        13845,
+        13850
+      ],
+      "sample": [
+        {
+          "matchId": 13833,
+          "date": "2026-11-06",
+          "home": "Hamburg",
+          "away": "M'gladbach",
+          "kind": "close",
+          "split": "fit",
+          "pO": [
+            0.4018,
+            0.2594,
+            0.3388
+          ],
+          "pM": [
+            0.405,
+            0.275,
+            0.32
+          ]
+        },
+        {
+          "matchId": 13831,
+          "date": "2026-11-07",
+          "home": "Paderborn",
+          "away": "Ein Frankfurt",
+          "kind": "close",
+          "split": "fit",
+          "pO": [
+            0.3386,
+            0.2428,
+            0.4185
+          ],
+          "pM": [
+            0.2925,
+            0.2544,
+            0.4531
+          ]
+        },
+        {
+          "matchId": 13834,
+          "date": "2026-11-07",
+          "home": "Mainz",
+          "away": "Bayern Munich",
+          "kind": "favorite",
+          "split": "fit",
+          "pO": [
+            0.1385,
+            0.1577,
+            0.7038
+          ],
+          "pM": [
+            0.0923,
+            0.1385,
+            0.7692
+          ]
+        },
+        {
+          "matchId": 13837,
+          "date": "2026-11-07",
+          "home": "Stuttgart",
+          "away": "Werder Bremen",
+          "kind": "favorite",
+          "split": "fit",
+          "pO": [
+            0.6225,
+            0.1869,
+            0.1906
+          ],
+          "pM": [
+            0.5373,
+            0.2261,
+            0.2366
+          ]
+        },
+        {
+          "matchId": 13838,
+          "date": "2026-11-07",
+          "home": "RB Leipzig",
+          "away": "Augsburg",
+          "kind": "favorite",
+          "split": "fit",
+          "pO": [
+            0.6332,
+            0.182,
+            0.1849
+          ],
+          "pM": [
+            0.6783,
+            0.1748,
+            0.147
+          ]
+        },
+        {
+          "matchId": 13839,
+          "date": "2026-11-07",
+          "home": "Dortmund",
+          "away": "Elversberg",
+          "kind": "favorite",
+          "split": "fit",
+          "pO": [
+            0.7289,
+            0.154,
+            0.1171
+          ],
+          "pM": [
+            0.7303,
+            0.1626,
+            0.1071
+          ]
+        },
+        {
+          "matchId": 13832,
+          "date": "2026-11-08",
+          "home": "FC Koln",
+          "away": "Leverkusen",
+          "kind": "other",
+          "split": "fit",
+          "pO": [
+            0.2296,
+            0.2209,
+            0.5494
+          ],
+          "pM": [
+            0.1862,
+            0.2199,
+            0.5939
+          ]
+        },
+        {
+          "matchId": 13835,
+          "date": "2026-11-08",
+          "home": "Freiburg",
+          "away": "Union Berlin",
+          "kind": "favorite",
+          "split": "fit",
+          "pO": [
+            0.6712,
+            0.1892,
+            0.1396
+          ],
+          "pM": [
+            0.6566,
+            0.2112,
+            0.1322
+          ]
+        },
+        {
+          "matchId": 13848,
+          "date": "2026-11-20",
+          "home": "Bayern Munich",
+          "away": "FC Koln",
+          "kind": "favorite",
+          "split": "fit",
+          "pO": [
+            0.8452,
+            0.0914,
+            0.0634
+          ],
+          "pM": [
+            0.8945,
+            0.0743,
+            0.0312
+          ]
+        },
+        {
+          "matchId": 13840,
+          "date": "2026-11-21",
+          "home": "Elversberg",
+          "away": "Freiburg",
+          "kind": "other",
+          "split": "fit",
+          "pO": [
+            0.3013,
+            0.2514,
+            0.4473
+          ],
+          "pM": [
+            0.2581,
+            0.2637,
+            0.4782
+          ]
+        },
+        {
+          "matchId": 13841,
+          "date": "2026-11-21",
+          "home": "Schalke 04",
+          "away": "Stuttgart",
+          "kind": "other",
+          "split": "compare",
+          "pO": [
+            0.2843,
+            0.2444,
+            0.4712
+          ],
+          "pM": [
+            0.2619,
+            0.2557,
+            0.4823
+          ]
+        },
+        {
+          "matchId": 13843,
+          "date": "2026-11-21",
+          "home": "M'gladbach",
+          "away": "Dortmund",
+          "kind": "favorite",
+          "split": "compare",
+          "pO": [
+            0.1951,
+            0.2175,
+            0.5874
+          ],
+          "pM": [
+            0.2231,
+            0.2293,
+            0.5476
+          ]
+        },
+        {
+          "matchId": 13844,
+          "date": "2026-11-21",
+          "home": "Union Berlin",
+          "away": "RB Leipzig",
+          "kind": "favorite",
+          "split": "compare",
+          "pO": [
+            0.2042,
+            0.2141,
+            0.5817
+          ],
+          "pM": [
+            0.1509,
+            0.1933,
+            0.6557
+          ]
+        },
+        {
+          "matchId": 13846,
+          "date": "2026-11-21",
+          "home": "Ein Frankfurt",
+          "away": "Hoffenheim",
+          "kind": "close",
+          "split": "compare",
+          "pO": [
+            0.4041,
+            0.2328,
+            0.3631
+          ],
+          "pM": [
+            0.3614,
+            0.2386,
+            0.4
+          ]
+        },
+        {
+          "matchId": 13847,
+          "date": "2026-11-21",
+          "home": "Leverkusen",
+          "away": "Paderborn",
+          "kind": "favorite",
+          "split": "fresh",
+          "pO": [
+            0.7427,
+            0.1465,
+            0.1108
+          ],
+          "pM": [
+            0.7423,
+            0.1496,
+            0.1081
+          ]
+        },
+        {
+          "matchId": 13842,
+          "date": "2026-11-22",
+          "home": "Werder Bremen",
+          "away": "Hamburg",
+          "kind": "favorite",
+          "split": "fresh",
+          "pO": [
+            0.6049,
+            0.2103,
+            0.1848
+          ],
+          "pM": [
+            0.5901,
+            0.2248,
+            0.1851
+          ]
+        },
+        {
+          "matchId": 13845,
+          "date": "2026-11-22",
+          "home": "Augsburg",
+          "away": "Mainz",
+          "kind": "close",
+          "split": "fresh",
+          "pO": [
+            0.3493,
+            0.2475,
+            0.4031
+          ],
+          "pM": [
+            0.3147,
+            0.2458,
+            0.4395
+          ]
+        },
+        {
+          "matchId": 13850,
+          "date": "2026-11-28",
+          "home": "Werder Bremen",
+          "away": "M'gladbach",
+          "kind": "other",
+          "split": "fresh",
+          "pO": [
+            0.5376,
+            0.231,
+            0.2314
+          ],
+          "pM": [
+            0.5518,
+            0.2323,
+            0.2158
+          ]
+        }
+      ]
+    },
+    "La Liga": {
+      "leagueId": "8a33ea15-b5e2-4962-8196-a31c8b9fa8fe",
+      "leagueName": "La Liga",
+      "seasonId": 23,
+      "seasonLabel": "2026-27",
+      "seasonMatches": 380,
+      "closing1x2": 130,
+      "eligibleIdeal": 21,
+      "sampleSize": 21,
+      "fitN": 11,
+      "compareN": 5,
+      "freshN": 5,
+      "kindCounts": {
+        "favorite": 7,
+        "close": 2,
+        "other": 12
+      },
+      "fitIds": [
+        14182,
+        14178,
+        14179,
+        14180,
+        14183,
+        14175,
+        14176,
+        14177,
+        14181,
+        14184,
+        14186
+      ],
+      "compareIds": [
+        14185,
+        14192,
+        14193,
+        14194,
+        14187
+      ],
+      "freshIds": [
+        14188,
+        14189,
+        14190,
+        14191,
+        14200
+      ],
+      "sample": [
+        {
+          "matchId": 14182,
+          "date": "2026-11-06",
+          "home": "Sevilla",
+          "away": "Alaves",
+          "kind": "other",
+          "split": "fit",
+          "pO": [
+            0.5013,
+            0.2789,
+            0.2198
+          ],
+          "pM": [
+            0.4847,
+            0.2988,
+            0.2165
+          ]
+        },
+        {
+          "matchId": 14178,
+          "date": "2026-11-07",
+          "home": "Espanol",
+          "away": "Deportivo",
+          "kind": "other",
+          "split": "fit",
+          "pO": [
+            0.4539,
+            0.2826,
+            0.2635
+          ],
+          "pM": [
+            0.381,
+            0.2992,
+            0.3198
+          ]
+        },
+        {
+          "matchId": 14179,
+          "date": "2026-11-07",
+          "home": "Malaga",
+          "away": "Racing",
+          "kind": "close",
+          "split": "fit",
+          "pO": [
+            0.4048,
+            0.2635,
+            0.3318
+          ],
+          "pM": [
+            0.4258,
+            0.2607,
+            0.3135
+          ]
+        },
+        {
+          "matchId": 14180,
+          "date": "2026-11-07",
+          "home": "Osasuna",
+          "away": "Ath Bilbao",
+          "kind": "other",
+          "split": "fit",
+          "pO": [
+            0.2729,
+            0.2933,
+            0.4338
+          ],
+          "pM": [
+            0.2351,
+            0.282,
+            0.483
+          ]
+        },
+        {
+          "matchId": 14183,
+          "date": "2026-11-07",
+          "home": "Valencia",
+          "away": "Real Madrid",
+          "kind": "favorite",
+          "split": "fit",
+          "pO": [
+            0.1128,
+            0.1618,
+            0.7254
+          ],
+          "pM": [
+            0.075,
+            0.1392,
+            0.7858
+          ]
+        },
+        {
+          "matchId": 14175,
+          "date": "2026-11-08",
+          "home": "Ath Madrid",
+          "away": "Barcelona",
+          "kind": "other",
+          "split": "fit",
+          "pO": [
+            0.2424,
+            0.2086,
+            0.549
+          ],
+          "pM": [
+            0.2884,
+            0.2167,
+            0.4949
+          ]
+        },
+        {
+          "matchId": 14176,
+          "date": "2026-11-08",
+          "home": "Celta",
+          "away": "Levante",
+          "kind": "favorite",
+          "split": "fit",
+          "pO": [
+            0.5835,
+            0.2439,
+            0.1725
+          ],
+          "pM": [
+            0.5404,
+            0.2573,
+            0.2022
+          ]
+        },
+        {
+          "matchId": 14177,
+          "date": "2026-11-08",
+          "home": "Elche",
+          "away": "Betis",
+          "kind": "other",
+          "split": "fit",
+          "pO": [
+            0.2618,
+            0.2487,
+            0.4895
+          ],
+          "pM": [
+            0.2276,
+            0.2429,
+            0.5294
+          ]
+        },
+        {
+          "matchId": 14181,
+          "date": "2026-11-08",
+          "home": "Sociedad",
+          "away": "Vallecano",
+          "kind": "other",
+          "split": "fit",
+          "pO": [
+            0.5425,
+            0.2432,
+            0.2143
+          ],
+          "pM": [
+            0.5183,
+            0.2418,
+            0.24
+          ]
+        },
+        {
+          "matchId": 14184,
+          "date": "2026-11-08",
+          "home": "Villarreal",
+          "away": "Getafe",
+          "kind": "favorite",
+          "split": "fit",
+          "pO": [
+            0.6933,
+            0.195,
+            0.1117
+          ],
+          "pM": [
+            0.6147,
+            0.2243,
+            0.1611
+          ]
+        },
+        {
+          "matchId": 14186,
+          "date": "2026-11-20",
+          "home": "Ath Bilbao",
+          "away": "Espanol",
+          "kind": "favorite",
+          "split": "fit",
+          "pO": [
+            0.653,
+            0.2086,
+            0.1384
+          ],
+          "pM": [
+            0.6803,
+            0.1981,
+            0.1216
+          ]
+        },
+        {
+          "matchId": 14185,
+          "date": "2026-11-21",
+          "home": "Alaves",
+          "away": "Deportivo",
+          "kind": "other",
+          "split": "compare",
+          "pO": [
+            0.4839,
+            0.2809,
+            0.2352
+          ],
+          "pM": [
+            0.4518,
+            0.2913,
+            0.2568
+          ]
+        },
+        {
+          "matchId": 14192,
+          "date": "2026-11-21",
+          "home": "Vallecano",
+          "away": "Valencia",
+          "kind": "other",
+          "split": "compare",
+          "pO": [
+            0.4958,
+            0.2712,
+            0.233
+          ],
+          "pM": [
+            0.4774,
+            0.2815,
+            0.2411
+          ]
+        },
+        {
+          "matchId": 14193,
+          "date": "2026-11-21",
+          "home": "Real Madrid",
+          "away": "Celta",
+          "kind": "favorite",
+          "split": "compare",
+          "pO": [
+            0.7883,
+            0.1318,
+            0.0798
+          ],
+          "pM": [
+            0.8316,
+            0.1112,
+            0.0572
+          ]
+        },
+        {
+          "matchId": 14194,
+          "date": "2026-11-21",
+          "home": "Sevilla",
+          "away": "Betis",
+          "kind": "close",
+          "split": "compare",
+          "pO": [
+            0.3491,
+            0.2801,
+            0.3708
+          ],
+          "pM": [
+            0.3629,
+            0.2897,
+            0.3474
+          ]
+        },
+        {
+          "matchId": 14187,
+          "date": "2026-11-22",
+          "home": "Barcelona",
+          "away": "Villarreal",
+          "kind": "favorite",
+          "split": "compare",
+          "pO": [
+            0.7423,
+            0.1342,
+            0.1235
+          ],
+          "pM": [
+            0.8207,
+            0.1076,
+            0.0717
+          ]
+        },
+        {
+          "matchId": 14188,
+          "date": "2026-11-22",
+          "home": "Getafe",
+          "away": "Ath Madrid",
+          "kind": "favorite",
+          "split": "fresh",
+          "pO": [
+            0.1407,
+            0.2248,
+            0.6345
+          ],
+          "pM": [
+            0.1442,
+            0.2318,
+            0.624
+          ]
+        },
+        {
+          "matchId": 14189,
+          "date": "2026-11-22",
+          "home": "Levante",
+          "away": "Elche",
+          "kind": "other",
+          "split": "fresh",
+          "pO": [
+            0.4481,
+            0.2638,
+            0.2881
+          ],
+          "pM": [
+            0.4683,
+            0.2633,
+            0.2684
+          ]
+        },
+        {
+          "matchId": 14190,
+          "date": "2026-11-22",
+          "home": "Osasuna",
+          "away": "Malaga",
+          "kind": "other",
+          "split": "fresh",
+          "pO": [
+            0.5163,
+            0.2668,
+            0.217
+          ],
+          "pM": [
+            0.5499,
+            0.2582,
+            0.192
+          ]
+        },
+        {
+          "matchId": 14191,
+          "date": "2026-11-22",
+          "home": "Racing",
+          "away": "Sociedad",
+          "kind": "other",
+          "split": "fresh",
+          "pO": [
+            0.3123,
+            0.2434,
+            0.4443
+          ],
+          "pM": [
+            0.2948,
+            0.2427,
+            0.4625
+          ]
+        },
+        {
+          "matchId": 14200,
+          "date": "2026-11-29",
+          "home": "Levante",
+          "away": "Racing",
+          "kind": "other",
+          "split": "fresh",
+          "pO": [
+            0.4655,
+            0.2466,
+            0.288
+          ],
+          "pM": [
+            0.4907,
+            0.2423,
+            0.2669
+          ]
+        }
+      ]
+    },
+    "Ligue 1": {
+      "leagueId": "f89e6854-2836-4540-9d82-b3ff4019dc6a",
+      "leagueName": "Ligue 1",
+      "seasonId": 24,
+      "seasonLabel": "2026-27",
+      "seasonMatches": 306,
+      "closing1x2": 100,
+      "eligibleIdeal": 19,
+      "sampleSize": 19,
+      "fitN": 11,
+      "compareN": 4,
+      "freshN": 4,
+      "kindCounts": {
+        "favorite": 6,
+        "close": 3,
+        "other": 10
+      },
+      "fitIds": [
+        14534,
+        14527,
+        14532,
+        14526,
+        14528,
+        14529,
+        14530,
+        14531,
+        14533,
+        14543,
+        14535
+      ],
+      "compareIds": [
+        14536,
+        14539,
+        14540,
+        14542
+      ],
+      "freshIds": [
+        14537,
+        14538,
+        14541,
+        14546
+      ],
+      "sample": [
+        {
+          "matchId": 14534,
+          "date": "2026-11-06",
+          "home": "Toulouse",
+          "away": "Strasbourg",
+          "kind": "other",
+          "split": "fit",
+          "pO": [
+            0.456,
+            0.2554,
+            0.2886
+          ],
+          "pM": [
+            0.432,
+            0.2675,
+            0.3004
+          ]
+        },
+        {
+          "matchId": 14527,
+          "date": "2026-11-07",
+          "home": "Auxerre",
+          "away": "Paris FC",
+          "kind": "other",
+          "split": "fit",
+          "pO": [
+            0.237,
+            0.252,
+            0.5111
+          ],
+          "pM": [
+            0.1671,
+            0.2314,
+            0.6014
+          ]
+        },
+        {
+          "matchId": 14532,
+          "date": "2026-11-07",
+          "home": "Paris SG",
+          "away": "Troyes",
+          "kind": "favorite",
+          "split": "fit",
+          "pO": [
+            0.7979,
+            0.1213,
+            0.0808
+          ],
+          "pM": [
+            0.8591,
+            0.0996,
+            0.0413
+          ]
+        },
+        {
+          "matchId": 14526,
+          "date": "2026-11-08",
+          "home": "Angers",
+          "away": "Nice",
+          "kind": "other",
+          "split": "fit",
+          "pO": [
+            0.2726,
+            0.2708,
+            0.4566
+          ],
+          "pM": [
+            0.2312,
+            0.2509,
+            0.5178
+          ]
+        },
+        {
+          "matchId": 14528,
+          "date": "2026-11-08",
+          "home": "Brest",
+          "away": "Lyon",
+          "kind": "other",
+          "split": "fit",
+          "pO": [
+            0.2924,
+            0.2644,
+            0.4432
+          ],
+          "pM": [
+            0.3435,
+            0.2828,
+            0.3738
+          ]
+        },
+        {
+          "matchId": 14529,
+          "date": "2026-11-08",
+          "home": "Le Havre",
+          "away": "Lorient",
+          "kind": "close",
+          "split": "fit",
+          "pO": [
+            0.3456,
+            0.2959,
+            0.3585
+          ],
+          "pM": [
+            0.3041,
+            0.2958,
+            0.4001
+          ]
+        },
+        {
+          "matchId": 14530,
+          "date": "2026-11-08",
+          "home": "Le Mans",
+          "away": "Monaco",
+          "kind": "favorite",
+          "split": "fit",
+          "pO": [
+            0.2088,
+            0.2398,
+            0.5514
+          ],
+          "pM": [
+            0.1715,
+            0.2382,
+            0.5903
+          ]
+        },
+        {
+          "matchId": 14531,
+          "date": "2026-11-08",
+          "home": "Lens",
+          "away": "Marseille",
+          "kind": "other",
+          "split": "fit",
+          "pO": [
+            0.4539,
+            0.2526,
+            0.2935
+          ],
+          "pM": [
+            0.4277,
+            0.2631,
+            0.3092
+          ]
+        },
+        {
+          "matchId": 14533,
+          "date": "2026-11-08",
+          "home": "Rennes",
+          "away": "Lille",
+          "kind": "other",
+          "split": "fit",
+          "pO": [
+            0.4638,
+            0.2648,
+            0.2715
+          ],
+          "pM": [
+            0.4084,
+            0.2949,
+            0.2967
+          ]
+        },
+        {
+          "matchId": 14543,
+          "date": "2026-11-20",
+          "home": "Troyes",
+          "away": "Le Havre",
+          "kind": "close",
+          "split": "fit",
+          "pO": [
+            0.3955,
+            0.2803,
+            0.3242
+          ],
+          "pM": [
+            0.4404,
+            0.2862,
+            0.2734
+          ]
+        },
+        {
+          "matchId": 14535,
+          "date": "2026-11-21",
+          "home": "Lens",
+          "away": "Toulouse",
+          "kind": "other",
+          "split": "fit",
+          "pO": [
+            0.5223,
+            0.2396,
+            0.2381
+          ],
+          "pM": [
+            0.4353,
+            0.2701,
+            0.2946
+          ]
+        },
+        {
+          "matchId": 14536,
+          "date": "2026-11-21",
+          "home": "Lille",
+          "away": "Lyon",
+          "kind": "close",
+          "split": "compare",
+          "pO": [
+            0.3958,
+            0.2832,
+            0.3211
+          ],
+          "pM": [
+            0.4049,
+            0.3012,
+            0.2939
+          ]
+        },
+        {
+          "matchId": 14539,
+          "date": "2026-11-21",
+          "home": "Monaco",
+          "away": "Auxerre",
+          "kind": "favorite",
+          "split": "compare",
+          "pO": [
+            0.685,
+            0.1854,
+            0.1296
+          ],
+          "pM": [
+            0.7145,
+            0.179,
+            0.1065
+          ]
+        },
+        {
+          "matchId": 14540,
+          "date": "2026-11-21",
+          "home": "Nice",
+          "away": "Paris SG",
+          "kind": "favorite",
+          "split": "compare",
+          "pO": [
+            0.1603,
+            0.1873,
+            0.6524
+          ],
+          "pM": [
+            0.1434,
+            0.1844,
+            0.6722
+          ]
+        },
+        {
+          "matchId": 14542,
+          "date": "2026-11-21",
+          "home": "Strasbourg",
+          "away": "Brest",
+          "kind": "other",
+          "split": "compare",
+          "pO": [
+            0.4087,
+            0.2704,
+            0.3209
+          ],
+          "pM": [
+            0.4246,
+            0.2822,
+            0.2932
+          ]
+        },
+        {
+          "matchId": 14537,
+          "date": "2026-11-22",
+          "home": "Lorient",
+          "away": "Rennes",
+          "kind": "other",
+          "split": "fresh",
+          "pO": [
+            0.2966,
+            0.2806,
+            0.4228
+          ],
+          "pM": [
+            0.2326,
+            0.2777,
+            0.4897
+          ]
+        },
+        {
+          "matchId": 14538,
+          "date": "2026-11-22",
+          "home": "Marseille",
+          "away": "Le Mans",
+          "kind": "favorite",
+          "split": "fresh",
+          "pO": [
+            0.6487,
+            0.1976,
+            0.1537
+          ],
+          "pM": [
+            0.656,
+            0.2002,
+            0.1438
+          ]
+        },
+        {
+          "matchId": 14541,
+          "date": "2026-11-22",
+          "home": "Paris FC",
+          "away": "Angers",
+          "kind": "favorite",
+          "split": "fresh",
+          "pO": [
+            0.6864,
+            0.188,
+            0.1256
+          ],
+          "pM": [
+            0.7349,
+            0.1646,
+            0.1006
+          ]
+        },
+        {
+          "matchId": 14546,
+          "date": "2026-11-28",
+          "home": "Brest",
+          "away": "Paris FC",
+          "kind": "other",
+          "split": "fresh",
+          "pO": [
+            0.2759,
+            0.2772,
+            0.4469
+          ],
+          "pM": [
+            0.2928,
+            0.2851,
+            0.4221
+          ]
+        }
+      ]
+    },
+    "Premier League": {
+      "leagueId": "2613ee27-7e8d-4d18-bd5e-e3f525121848",
+      "leagueName": "Premier League",
+      "seasonId": 21,
+      "seasonLabel": "2026-27",
+      "seasonMatches": 380,
+      "closing1x2": 111,
+      "eligibleIdeal": 21,
+      "sampleSize": 21,
+      "fitN": 11,
+      "compareN": 5,
+      "freshN": 5,
+      "kindCounts": {
+        "favorite": 8,
+        "close": 3,
+        "other": 10
+      },
+      "fitIds": [
+        13472,
+        13469,
+        13473,
+        13475,
+        13477,
+        13470,
+        13471,
+        13474,
+        13476,
+        13478,
+        13479
+      ],
+      "compareIds": [
+        13480,
+        13481,
+        13482,
+        13483,
+        13486
+      ],
+      "freshIds": [
+        13487,
+        13488,
+        13484,
+        13485,
+        13497
+      ],
+      "sample": [
+        {
+          "matchId": 13472,
+          "date": "2026-11-06",
+          "home": "Everton",
+          "away": "Coventry",
+          "kind": "favorite",
+          "split": "fit",
+          "pO": [
+            0.5658,
+            0.2377,
+            0.1965
+          ],
+          "pM": [
+            0.5747,
+            0.2392,
+            0.1861
+          ]
+        },
+        {
+          "matchId": 13469,
+          "date": "2026-11-07",
+          "home": "Arsenal",
+          "away": "Hull City",
+          "kind": "favorite",
+          "split": "fit",
+          "pO": [
+            0.812,
+            0.1254,
+            0.0626
+          ],
+          "pM": [
+            0.8452,
+            0.1143,
+            0.0405
+          ]
+        },
+        {
+          "matchId": 13473,
+          "date": "2026-11-07",
+          "home": "Fulham",
+          "away": "Newcastle",
+          "kind": "close",
+          "split": "fit",
+          "pO": [
+            0.3866,
+            0.2637,
+            0.3497
+          ],
+          "pM": [
+            0.4825,
+            0.2512,
+            0.2663
+          ]
+        },
+        {
+          "matchId": 13475,
+          "date": "2026-11-07",
+          "home": "Leeds",
+          "away": "Tottenham",
+          "kind": "other",
+          "split": "fit",
+          "pO": [
+            0.4017,
+            0.279,
+            0.3193
+          ],
+          "pM": [
+            0.3424,
+            0.2837,
+            0.3739
+          ]
+        },
+        {
+          "matchId": 13477,
+          "date": "2026-11-07",
+          "home": "Nott'm Forest",
+          "away": "Man City",
+          "kind": "favorite",
+          "split": "fit",
+          "pO": [
+            0.2076,
+            0.236,
+            0.5564
+          ],
+          "pM": [
+            0.1814,
+            0.2231,
+            0.5955
+          ]
+        },
+        {
+          "matchId": 13470,
+          "date": "2026-11-08",
+          "home": "Brighton",
+          "away": "Brentford",
+          "kind": "other",
+          "split": "fit",
+          "pO": [
+            0.4763,
+            0.2561,
+            0.2676
+          ],
+          "pM": [
+            0.5313,
+            0.2437,
+            0.2251
+          ]
+        },
+        {
+          "matchId": 13471,
+          "date": "2026-11-08",
+          "home": "Crystal Palace",
+          "away": "Liverpool",
+          "kind": "favorite",
+          "split": "fit",
+          "pO": [
+            0.2139,
+            0.2276,
+            0.5585
+          ],
+          "pM": [
+            0.1632,
+            0.2182,
+            0.6186
+          ]
+        },
+        {
+          "matchId": 13474,
+          "date": "2026-11-08",
+          "home": "Ipswich",
+          "away": "Bournemouth",
+          "kind": "other",
+          "split": "fit",
+          "pO": [
+            0.248,
+            0.2552,
+            0.4968
+          ],
+          "pM": [
+            0.2549,
+            0.2509,
+            0.4942
+          ]
+        },
+        {
+          "matchId": 13476,
+          "date": "2026-11-08",
+          "home": "Man United",
+          "away": "Aston Villa",
+          "kind": "other",
+          "split": "fit",
+          "pO": [
+            0.5394,
+            0.2318,
+            0.2288
+          ],
+          "pM": [
+            0.4903,
+            0.234,
+            0.2756
+          ]
+        },
+        {
+          "matchId": 13478,
+          "date": "2026-11-08",
+          "home": "Sunderland",
+          "away": "Chelsea",
+          "kind": "other",
+          "split": "fit",
+          "pO": [
+            0.2742,
+            0.2791,
+            0.4467
+          ],
+          "pM": [
+            0.3106,
+            0.2762,
+            0.4132
+          ]
+        },
+        {
+          "matchId": 13479,
+          "date": "2026-11-21",
+          "home": "Bournemouth",
+          "away": "Nott'm Forest",
+          "kind": "other",
+          "split": "fit",
+          "pO": [
+            0.4903,
+            0.2637,
+            0.246
+          ],
+          "pM": [
+            0.4596,
+            0.2866,
+            0.2538
+          ]
+        },
+        {
+          "matchId": 13480,
+          "date": "2026-11-21",
+          "home": "Aston Villa",
+          "away": "Sunderland",
+          "kind": "other",
+          "split": "compare",
+          "pO": [
+            0.4492,
+            0.2781,
+            0.2727
+          ],
+          "pM": [
+            0.5653,
+            0.2425,
+            0.1922
+          ]
+        },
+        {
+          "matchId": 13481,
+          "date": "2026-11-21",
+          "home": "Brentford",
+          "away": "Everton",
+          "kind": "other",
+          "split": "compare",
+          "pO": [
+            0.4665,
+            0.2651,
+            0.2685
+          ],
+          "pM": [
+            0.4518,
+            0.2741,
+            0.2741
+          ]
+        },
+        {
+          "matchId": 13482,
+          "date": "2026-11-21",
+          "home": "Chelsea",
+          "away": "Leeds",
+          "kind": "other",
+          "split": "compare",
+          "pO": [
+            0.5344,
+            0.2451,
+            0.2205
+          ],
+          "pM": [
+            0.4782,
+            0.2651,
+            0.2567
+          ]
+        },
+        {
+          "matchId": 13483,
+          "date": "2026-11-21",
+          "home": "Coventry",
+          "away": "Crystal Palace",
+          "kind": "close",
+          "split": "compare",
+          "pO": [
+            0.3903,
+            0.2687,
+            0.341
+          ],
+          "pM": [
+            0.3572,
+            0.2762,
+            0.3666
+          ]
+        },
+        {
+          "matchId": 13486,
+          "date": "2026-11-21",
+          "home": "Man City",
+          "away": "Fulham",
+          "kind": "favorite",
+          "split": "compare",
+          "pO": [
+            0.6788,
+            0.1803,
+            0.1409
+          ],
+          "pM": [
+            0.7093,
+            0.1738,
+            0.1169
+          ]
+        },
+        {
+          "matchId": 13487,
+          "date": "2026-11-21",
+          "home": "Newcastle",
+          "away": "Arsenal",
+          "kind": "favorite",
+          "split": "fresh",
+          "pO": [
+            0.183,
+            0.2283,
+            0.5887
+          ],
+          "pM": [
+            0.147,
+            0.2064,
+            0.6467
+          ]
+        },
+        {
+          "matchId": 13488,
+          "date": "2026-11-21",
+          "home": "Tottenham",
+          "away": "Ipswich",
+          "kind": "favorite",
+          "split": "fresh",
+          "pO": [
+            0.6246,
+            0.2046,
+            0.1708
+          ],
+          "pM": [
+            0.6563,
+            0.1943,
+            0.1494
+          ]
+        },
+        {
+          "matchId": 13484,
+          "date": "2026-11-22",
+          "home": "Hull City",
+          "away": "Brighton",
+          "kind": "favorite",
+          "split": "fresh",
+          "pO": [
+            0.1572,
+            0.2126,
+            0.6303
+          ],
+          "pM": [
+            0.1385,
+            0.2154,
+            0.6462
+          ]
+        },
+        {
+          "matchId": 13485,
+          "date": "2026-11-22",
+          "home": "Liverpool",
+          "away": "Man United",
+          "kind": "other",
+          "split": "fresh",
+          "pO": [
+            0.5203,
+            0.2292,
+            0.2505
+          ],
+          "pM": [
+            0.5309,
+            0.2399,
+            0.2292
+          ]
+        },
+        {
+          "matchId": 13497,
+          "date": "2026-11-28",
+          "home": "Nott'm Forest",
+          "away": "Chelsea",
+          "kind": "close",
+          "split": "fresh",
+          "pO": [
+            0.3249,
+            0.2747,
+            0.4003
+          ],
+          "pM": [
+            0.3991,
+            0.2675,
+            0.3335
+          ]
+        }
+      ]
+    },
+    "Serie A": {
+      "leagueId": "c95e9c68-5679-41ca-ac92-b5b3975bfb02",
+      "leagueName": "Serie A",
+      "seasonId": 25,
+      "seasonLabel": "2026-27",
+      "seasonMatches": 380,
+      "closing1x2": 121,
+      "eligibleIdeal": 21,
+      "sampleSize": 21,
+      "fitN": 11,
+      "compareN": 5,
+      "freshN": 5,
+      "kindCounts": {
+        "favorite": 7,
+        "close": 2,
+        "other": 12
+      },
+      "fitIds": [
+        14860,
+        14851,
+        14857,
+        14858,
+        14859,
+        14852,
+        14853,
+        14854,
+        14855,
+        14856,
+        14863
+      ],
+      "compareIds": [
+        14865,
+        14868,
+        14869,
+        14861,
+        14862
+      ],
+      "freshIds": [
+        14864,
+        14866,
+        14867,
+        14870,
+        14880
+      ],
+      "sample": [
+        {
+          "matchId": 14860,
+          "date": "2026-11-06",
+          "home": "Venezia",
+          "away": "Udinese",
+          "kind": "other",
+          "split": "fit",
+          "pO": [
+            0.4041,
+            0.275,
+            0.3209
+          ],
+          "pM": [
+            0.3903,
+            0.2939,
+            0.3158
+          ]
+        },
+        {
+          "matchId": 14851,
+          "date": "2026-11-07",
+          "home": "Cagliari",
+          "away": "Frosinone",
+          "kind": "close",
+          "split": "fit",
+          "pO": [
+            0.3803,
+            0.2565,
+            0.3632
+          ],
+          "pM": [
+            0.3074,
+            0.2537,
+            0.4389
+          ]
+        },
+        {
+          "matchId": 14857,
+          "date": "2026-11-07",
+          "home": "Parma",
+          "away": "Bologna",
+          "kind": "other",
+          "split": "fit",
+          "pO": [
+            0.2144,
+            0.2735,
+            0.5121
+          ],
+          "pM": [
+            0.1637,
+            0.2668,
+            0.5695
+          ]
+        },
+        {
+          "matchId": 14858,
+          "date": "2026-11-07",
+          "home": "Roma",
+          "away": "Sassuolo",
+          "kind": "favorite",
+          "split": "fit",
+          "pO": [
+            0.6751,
+            0.1802,
+            0.1447
+          ],
+          "pM": [
+            0.7436,
+            0.1547,
+            0.1018
+          ]
+        },
+        {
+          "matchId": 14859,
+          "date": "2026-11-07",
+          "home": "Torino",
+          "away": "Lecce",
+          "kind": "other",
+          "split": "fit",
+          "pO": [
+            0.5195,
+            0.2617,
+            0.2187
+          ],
+          "pM": [
+            0.5503,
+            0.2683,
+            0.1814
+          ]
+        },
+        {
+          "matchId": 14852,
+          "date": "2026-11-08",
+          "home": "Fiorentina",
+          "away": "Juventus",
+          "kind": "other",
+          "split": "fit",
+          "pO": [
+            0.2834,
+            0.2813,
+            0.4353
+          ],
+          "pM": [
+            0.2842,
+            0.2826,
+            0.4332
+          ]
+        },
+        {
+          "matchId": 14853,
+          "date": "2026-11-08",
+          "home": "Genoa",
+          "away": "Milan",
+          "kind": "other",
+          "split": "fit",
+          "pO": [
+            0.2237,
+            0.2771,
+            0.4992
+          ],
+          "pM": [
+            0.2441,
+            0.2783,
+            0.4775
+          ]
+        },
+        {
+          "matchId": 14854,
+          "date": "2026-11-08",
+          "home": "Inter",
+          "away": "Como",
+          "kind": "other",
+          "split": "fit",
+          "pO": [
+            0.5269,
+            0.2321,
+            0.241
+          ],
+          "pM": [
+            0.4537,
+            0.2433,
+            0.303
+          ]
+        },
+        {
+          "matchId": 14855,
+          "date": "2026-11-08",
+          "home": "Monza",
+          "away": "Atalanta",
+          "kind": "other",
+          "split": "fit",
+          "pO": [
+            0.257,
+            0.2439,
+            0.4991
+          ],
+          "pM": [
+            0.2587,
+            0.2463,
+            0.495
+          ]
+        },
+        {
+          "matchId": 14856,
+          "date": "2026-11-08",
+          "home": "Napoli",
+          "away": "Lazio",
+          "kind": "other",
+          "split": "fit",
+          "pO": [
+            0.5152,
+            0.255,
+            0.2298
+          ],
+          "pM": [
+            0.4562,
+            0.2497,
+            0.2941
+          ]
+        },
+        {
+          "matchId": 14863,
+          "date": "2026-11-21",
+          "home": "Como",
+          "away": "Cagliari",
+          "kind": "favorite",
+          "split": "fit",
+          "pO": [
+            0.7416,
+            0.1602,
+            0.0983
+          ],
+          "pM": [
+            0.7545,
+            0.157,
+            0.0885
+          ]
+        },
+        {
+          "matchId": 14865,
+          "date": "2026-11-21",
+          "home": "Lazio",
+          "away": "Lecce",
+          "kind": "favorite",
+          "split": "compare",
+          "pO": [
+            0.6733,
+            0.1965,
+            0.1302
+          ],
+          "pM": [
+            0.6257,
+            0.2218,
+            0.1525
+          ]
+        },
+        {
+          "matchId": 14868,
+          "date": "2026-11-21",
+          "home": "Napoli",
+          "away": "Torino",
+          "kind": "favorite",
+          "split": "compare",
+          "pO": [
+            0.6264,
+            0.2163,
+            0.1573
+          ],
+          "pM": [
+            0.5972,
+            0.2301,
+            0.1726
+          ]
+        },
+        {
+          "matchId": 14869,
+          "date": "2026-11-21",
+          "home": "Parma",
+          "away": "Roma",
+          "kind": "favorite",
+          "split": "compare",
+          "pO": [
+            0.1091,
+            0.1755,
+            0.7154
+          ],
+          "pM": [
+            0.0682,
+            0.1303,
+            0.8014
+          ]
+        },
+        {
+          "matchId": 14861,
+          "date": "2026-11-22",
+          "home": "Atalanta",
+          "away": "Inter",
+          "kind": "other",
+          "split": "compare",
+          "pO": [
+            0.2402,
+            0.2227,
+            0.5371
+          ],
+          "pM": [
+            0.1981,
+            0.2065,
+            0.5954
+          ]
+        },
+        {
+          "matchId": 14862,
+          "date": "2026-11-22",
+          "home": "Bologna",
+          "away": "Udinese",
+          "kind": "other",
+          "split": "compare",
+          "pO": [
+            0.5347,
+            0.265,
+            0.2003
+          ],
+          "pM": [
+            0.5218,
+            0.2726,
+            0.2056
+          ]
+        },
+        {
+          "matchId": 14864,
+          "date": "2026-11-22",
+          "home": "Juventus",
+          "away": "Venezia",
+          "kind": "favorite",
+          "split": "fresh",
+          "pO": [
+            0.6966,
+            0.1859,
+            0.1175
+          ],
+          "pM": [
+            0.679,
+            0.1981,
+            0.1229
+          ]
+        },
+        {
+          "matchId": 14866,
+          "date": "2026-11-22",
+          "home": "Milan",
+          "away": "Frosinone",
+          "kind": "favorite",
+          "split": "fresh",
+          "pO": [
+            0.5886,
+            0.2037,
+            0.2077
+          ],
+          "pM": [
+            0.5683,
+            0.2314,
+            0.2004
+          ]
+        },
+        {
+          "matchId": 14867,
+          "date": "2026-11-22",
+          "home": "Monza",
+          "away": "Fiorentina",
+          "kind": "other",
+          "split": "fresh",
+          "pO": [
+            0.2635,
+            0.2523,
+            0.4842
+          ],
+          "pM": [
+            0.2516,
+            0.2542,
+            0.4942
+          ]
+        },
+        {
+          "matchId": 14870,
+          "date": "2026-11-22",
+          "home": "Sassuolo",
+          "away": "Genoa",
+          "kind": "close",
+          "split": "fresh",
+          "pO": [
+            0.3491,
+            0.2877,
+            0.3632
+          ],
+          "pM": [
+            0.346,
+            0.3128,
+            0.3412
+          ]
+        },
+        {
+          "matchId": 14880,
+          "date": "2026-11-29",
+          "home": "Venezia",
+          "away": "Bologna",
+          "kind": "other",
+          "split": "fresh",
+          "pO": [
+            0.3075,
+            0.2843,
+            0.4082
+          ],
+          "pM": [
+            0.3108,
+            0.305,
+            0.3842
+          ]
+        }
+      ]
+    }
+  }
+}
