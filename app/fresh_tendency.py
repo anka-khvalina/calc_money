@@ -1,0 +1,533 @@
+"""БТ-5 «Свежая тенденция»: серия отклонений и границы силы по снимку расчёта.
+
+Диапазон кэфа на линии строится только из подтверждённых матчей серии
+с воспроизводимым calculation_snapshot и closing. Старые идеалы без снимка
+в границы δ не входят.
+"""
+
+from __future__ import annotations
+
+from typing import Any, Dict, List, Mapping, Optional, Sequence
+
+# Заморожено до валидации. Примеры из постановки — сценарии тестов, не эти числа.
+THRESHOLD_PP = 1.0
+CLEAR_FAVORITE_MAX_ODDS = 1.50
+WEIGHTS: Dict[str, Dict[str, float]] = {
+    "equal": {"favorite": 0.50, "underdog": 0.50, "underdog_cap": 1.0},
+    "moderate": {"favorite": 0.70, "underdog": 0.30, "underdog_cap": 0.35},
+    "clear": {"favorite": 1.00, "underdog": 0.00, "underdog_cap": 0.0},
+}
+
+REPLAY_TOL = 1e-3
+RANGE_REASON_WAIT = (
+    "На линии только базовый кэф: нет двух матчей серии, у которых снимок силы "
+    "воспроизводит сохранённые П1/X/П2 и есть closing. Старые прогнозы без снимка "
+    "в серию диапазона не входят. Дыры без closing/идеала серию отклонения не рвут."
+)
+RANGE_REASON_READY = (
+    "Границы силы серии есть. Кэф на линии — min/max сценариев тем же калькулятором "
+    "и той же маржой, что база."
+)
+
+_MISSING_NOTE = {
+    "missing_closing": "Нет closing",
+    "missing_ideal": "Нет сохранённого прогноза",
+    "missing_our": "Нет сохранённого прогноза",
+}
+
+STATUS_LABEL = {
+    "missing_closing": "Нет closing",
+    "missing_ideal": "Нет сохранённого прогноза",
+    "missing_our": "Нет сохранённого прогноза",
+}
+STATUS_SNAPSHOT_FAILED = "Снимок не прошёл проверку"
+
+
+def win_dev_pp(p_o: Sequence[float], p_m: Sequence[float], *, role: str) -> float:
+    """Наша вероятность победы команды минус closing, в п.п. Без маржи."""
+    idx = 0 if role == "home" else 2
+    return (float(p_o[idx]) - float(p_m[idx])) * 100.0
+
+
+def _is_missing_event(status: str, dev: Any) -> bool:
+    return status != "ok" or dev is None
+
+
+def _ru_locative_matches(n: int) -> str:
+    """в N матче / матчах (упрощённо: 1 → матче, иначе матчах)."""
+    return "матче" if abs(int(n)) == 1 else "матчах"
+
+
+def _ru_dative_matches(n: int) -> str:
+    """По N матчу / матчам."""
+    return "матчу" if abs(int(n)) == 1 else "матчам"
+
+
+def status_label(status: str, *, replay_ok: Optional[bool] = None) -> Optional[str]:
+    """Человекочитаемый статус для UI вместо tech-кодов и прочерков."""
+    key = str(status or "")
+    if key in STATUS_LABEL:
+        return STATUS_LABEL[key]
+    if key == "ok" and replay_ok is False:
+        return STATUS_SNAPSHOT_FAILED
+    return None
+
+
+def _skip_notes(skipped: Sequence[Mapping[str, Any]]) -> List[str]:
+    """Сводка пропусков: «По 1 матчу: Нет closing.»"""
+    if not skipped:
+        return []
+    counts: Dict[str, int] = {}
+    for ev in skipped:
+        key = str(ev.get("status") or "missing")
+        counts[key] = counts.get(key, 0) + 1
+    notes: List[str] = []
+    for status, n in counts.items():
+        label = _MISSING_NOTE.get(status, status.replace("_", " "))
+        notes.append(f"По {n} {_ru_dative_matches(n)}: {label}.")
+    return notes
+
+
+def _win_odds_value(odds: Any, role: str) -> Optional[float]:
+    """Кэф на победу этой команды: дом → П1, гости → П2."""
+    if not isinstance(odds, Mapping):
+        return None
+    key = "away" if role == "away" else "home"
+    try:
+        n = float(odds.get(key))
+    except (TypeError, ValueError):
+        return None
+    return n if n == n else None
+
+
+def signal_summary_text(
+    *,
+    active: bool,
+    direction: int,
+    length: int,
+    skipped: Sequence[Mapping[str, Any]],
+) -> str:
+    """Текст сигнала для UI: рынок vs мы + заметки о дырах."""
+    if not active:
+        return "серии нет"
+    # Δ < 0 → closing выше наших шансов → рынок оценил выше нас
+    market = "выше нас" if direction < 0 else "ниже нас"
+    text = (
+        f"Рынок оценил шансы команды {market} в {length} "
+        f"{_ru_locative_matches(length)}."
+    )
+    notes = _skip_notes(skipped)
+    if notes:
+        text = text + " " + " ".join(notes)
+    return text
+
+
+def active_series(events: Sequence[Mapping[str, Any]], threshold_pp: float = THRESHOLD_PP) -> Dict[str, Any]:
+    """Хвост календаря с конца (newest → older).
+
+    Матч без closing/идеала пропускается и отмечается — серию не рвёт.
+    Обрыв только у матча с данными: |Δ| ≤ порога или смена знака.
+    Сигнал при ≥2 матчах с данными, одном знаке и |Δ| строго > порога.
+    """
+    picked: List[Mapping[str, Any]] = []
+    skipped: List[Mapping[str, Any]] = []
+    direction = 0
+    stopped_by = None
+    for ev in reversed(list(events)):
+        status = str(ev.get("status") or "")
+        dev = ev.get("devPp")
+        if _is_missing_event(status, dev):
+            skipped.append(ev)
+            continue
+        dev_f = float(dev)
+        if abs(dev_f) <= threshold_pp:
+            stopped_by = "within_tolerance"
+            break
+        sign = 1 if dev_f > 0 else -1
+        if direction == 0:
+            direction = sign
+        elif sign != direction:
+            stopped_by = "direction_flip"
+            break
+        picked.append(ev)
+    picked.reverse()
+    active = len(picked) >= 2
+    # Пропуски после обрыва не входят в заметку активной серии — только до break.
+    return {
+        "active": active,
+        "direction": direction if active else 0,
+        "length": len(picked) if active else 0,
+        "matchIds": [int(ev["matchId"]) for ev in picked] if active else [],
+        "stoppedBy": stopped_by,
+        "skipped": [
+            {"matchId": ev.get("matchId"), "status": str(ev.get("status") or "missing")}
+            for ev in skipped
+        ],
+        "signalSummary": signal_summary_text(
+            active=active,
+            direction=direction if active else 0,
+            length=len(picked) if active else 0,
+            skipped=skipped if active else [],
+        ),
+    }
+
+
+def range_series(events: Sequence[Mapping[str, Any]], threshold_pp: float = THRESHOLD_PP) -> Dict[str, Any]:
+    """Как active_series по Δ, но в границы входят только матчи с воспроизводимым снимком.
+
+    Дыра без closing/идеала пропускается. Матч с данными без replayOk обрывает
+    хвост диапазона (правило снимка BT-5).
+    """
+    picked: List[Mapping[str, Any]] = []
+    skipped: List[Mapping[str, Any]] = []
+    direction = 0
+    stopped_by = None
+    for ev in reversed(list(events)):
+        status = str(ev.get("status") or "")
+        dev = ev.get("devPp")
+        if _is_missing_event(status, dev):
+            skipped.append(ev)
+            continue
+        if not ev.get("replayOk"):
+            stopped_by = "no_reproducible_snapshot"
+            break
+        dev_f = float(dev)
+        if abs(dev_f) <= threshold_pp:
+            stopped_by = "within_tolerance"
+            break
+        sign = 1 if dev_f > 0 else -1
+        if direction == 0:
+            direction = sign
+        elif sign != direction:
+            stopped_by = "direction_flip"
+            break
+        picked.append(ev)
+    picked.reverse()
+    active = len(picked) >= 2
+    return {
+        "active": active,
+        "direction": direction if active else 0,
+        "length": len(picked) if active else 0,
+        "matchIds": [int(ev["matchId"]) for ev in picked] if active else [],
+        "stoppedBy": stopped_by,
+        "skipped": [
+            {"matchId": ev.get("matchId"), "status": str(ev.get("status") or "missing")}
+            for ev in skipped
+        ],
+    }
+
+
+def _as_probs(value: Any) -> Optional[List[float]]:
+    if isinstance(value, Mapping):
+        try:
+            return [float(value["home"]), float(value["draw"]), float(value["away"])]
+        except (KeyError, TypeError, ValueError):
+            return None
+    if isinstance(value, (list, tuple)) and len(value) >= 3:
+        try:
+            return [float(value[0]), float(value[1]), float(value[2])]
+        except (TypeError, ValueError):
+            return None
+    return None
+
+
+def _close_probs(a: Sequence[float], b: Sequence[float], tol: float = REPLAY_TOL) -> bool:
+    return max(abs(float(x) - float(y)) for x, y in zip(a, b)) <= tol
+
+
+def _finite(value: Any) -> bool:
+    try:
+        n = float(value)
+    except (TypeError, ValueError):
+        return False
+    return n == n
+
+
+def _curve_at_zero(snap: Mapping[str, Any]) -> Optional[List[float]]:
+    steps = snap.get("steps") or []
+    curve = snap.get("homeCurve") or []
+    for i, step in enumerate(steps):
+        try:
+            if abs(float(step)) > 1e-9:
+                continue
+        except (TypeError, ValueError):
+            continue
+        if i >= len(curve):
+            return None
+        return _as_probs(curve[i])
+    return None
+
+
+def snapshot_replays(snap: Any, saved_probs: Sequence[float]) -> bool:
+    """Нулевая поправка снимка обязана совпасть с сохранёнными вероятностями без маржи.
+
+    Старый идеал без снимка, или снимок, чья кривая в нуле не равна сохранённому 1X2,
+    не считается воспроизводимым. Задним числом силы не собираем.
+    """
+    if not isinstance(snap, Mapping) or not snap.get("replayOk"):
+        return False
+    saved = _as_probs(saved_probs)
+    stored = _as_probs(snap.get("probs"))
+    zero = _curve_at_zero(snap)
+    if saved is None or stored is None or zero is None:
+        return False
+    if not _close_probs(zero, stored) or not _close_probs(zero, saved):
+        return False
+    settings = snap.get("settings") if isinstance(snap.get("settings"), Mapping) else {}
+    if not isinstance(settings.get("neutral"), bool):
+        return False
+    if not _finite(settings.get("ha")) or not _finite(settings.get("hEff")):
+        return False
+    for side in ("home", "away"):
+        club = snap.get(side)
+        if not isinstance(club, Mapping):
+            return False
+        if not all(_finite(club.get(k)) for k in ("rating", "attack", "defense")):
+            return False
+    if not snap.get("savedAt"):
+        return False
+    return True
+
+
+def strength_delta_toward_close(snap: Mapping[str, Any], role: str, target_p: float) -> Optional[float]:
+    """δ силы команды, при которой её вероятность победы на кривой снимка ближе всего к closing.
+
+    Если цель лежит между двумя шагами — линейная интерполяция. Иначе ближайший шаг.
+    """
+    steps = snap.get("steps") or []
+    curve = snap.get("homeCurve") if role == "home" else snap.get("awayCurve")
+    if not isinstance(curve, list):
+        return None
+    idx = 0 if role == "home" else 2
+    pts: List[tuple] = []
+    for step, row in zip(steps, curve):
+        probs = _as_probs(row)
+        if probs is None:
+            continue
+        try:
+            pts.append((float(step), float(probs[idx])))
+        except (TypeError, ValueError):
+            continue
+    if not pts:
+        return None
+    pts.sort(key=lambda item: item[0])
+    target = float(target_p)
+    for (s0, p0), (s1, p1) in zip(pts, pts[1:]):
+        if (p0 - target) * (p1 - target) <= 0 and abs(p1 - p0) > 1e-12:
+            t = (target - p0) / (p1 - p0)
+            return float(s0 + t * (s1 - s0))
+    best_s = pts[0][0]
+    best_err = abs(pts[0][1] - target)
+    for s, p in pts[1:]:
+        err = abs(p - target)
+        if err < best_err:
+            best_s, best_err = s, err
+    return float(best_s)
+
+
+def range_bounds(timeline: Sequence[Mapping[str, Any]]) -> Optional[Dict[str, Any]]:
+    """min/max δ по матчам воспроизводимой серии. None, пока таких матчей меньше двух."""
+    series = range_series(timeline)
+    if not series["active"]:
+        return None
+    wanted = set(series["matchIds"])
+    deltas: List[float] = []
+    for ev in timeline:
+        if int(ev.get("matchId") or 0) not in wanted:
+            continue
+        snap = ev.get("snapshot")
+        if not isinstance(snap, Mapping):
+            return None
+        role = str(ev.get("role") or "")
+        pm = ev.get("pM") or []
+        if role == "home":
+            target = pm[0]
+        elif role == "away":
+            target = pm[2] if len(pm) > 2 else None
+        else:
+            return None
+        if target is None:
+            return None
+        delta = strength_delta_toward_close(snap, role, float(target))
+        if delta is None:
+            return None
+        deltas.append(float(delta))
+    if len(deltas) < 2:
+        return None
+    return {
+        "lo": min(deltas),
+        "hi": max(deltas),
+        "deltas": deltas,
+        "matchIds": series["matchIds"],
+    }
+
+
+def team_timeline(events: Sequence[Mapping[str, Any]], team_id: int) -> List[Dict[str, Any]]:
+    """Лента клуба: дом и гости одним календарём."""
+    tid = int(team_id)
+    out = []
+    for ev in events:
+        hid = int(ev["homeTeamId"])
+        aid = int(ev["awayTeamId"])
+        if hid != tid and aid != tid:
+            continue
+        role = "home" if hid == tid else "away"
+        item = dict(ev)
+        item["role"] = role
+        item["opponent"] = ev.get("awayTeam") if role == "home" else ev.get("homeTeam")
+        if ev.get("status") == "ok" and ev.get("pO") and ev.get("pM"):
+            item["devPp"] = round(win_dev_pp(ev["pO"], ev["pM"], role=role), 2)
+        else:
+            item["devPp"] = None
+        out.append(item)
+    out.sort(key=lambda r: (str(r.get("date") or ""), int(r.get("matchId") or 0)))
+    return out
+
+
+def match_category(
+    home_odds: float,
+    away_odds: float,
+    equal_home_odds: Optional[float],
+    equal_away_odds: Optional[float],
+    *,
+    clear_max: float = CLEAR_FAVORITE_MAX_ODDS,
+) -> Dict[str, Any]:
+    """Категория по базовой линии до поправок.
+
+    Явный фаворит: его кэф ≤ clear_max.
+    Умеренный: длиннее порога, но короче кэфа равных сил с учётом дома.
+    Иначе равные.
+    """
+    home_fav = float(home_odds) <= float(away_odds)
+    fav_side = "home" if home_fav else "away"
+    fav_odds = float(home_odds) if home_fav else float(away_odds)
+    eq = equal_home_odds if home_fav else equal_away_odds
+    if fav_odds <= clear_max + 1e-9:
+        cat = "clear"
+    elif eq is not None and fav_odds < float(eq) - 1e-6:
+        cat = "moderate"
+    else:
+        cat = "equal"
+    return {"category": cat, "favorite": fav_side, "favoriteOdds": fav_odds, "equalStrengthOdds": eq}
+
+
+def _capped_weight(spec: Mapping[str, float]) -> float:
+    dog = float(spec["underdog"])
+    cap = float(spec["underdog_cap"])
+    return max(0.0, min(dog, cap))
+
+
+def blend_deltas(
+    fav_delta: Optional[float],
+    dog_delta: Optional[float],
+    category: str,
+    *,
+    weights: Optional[Mapping[str, Mapping[str, float]]] = None,
+) -> Dict[str, Any]:
+    """Веса фаворит/аутсайдер. Усиливающие сдвиги складываются, разнонаправленные гасятся весами.
+
+    delta > 0 — силу этой стороны надо поднять (мы занижали её победу).
+    """
+    table = weights or WEIGHTS
+    spec = table.get(category) or table["equal"]
+    wf = float(spec["favorite"])
+    wd = _capped_weight(spec)
+    if fav_delta is None and dog_delta is None:
+        return {"delta": None, "relation": "none", "favoriteWeight": wf, "underdogWeight": wd}
+    a = 0.0 if fav_delta is None else float(fav_delta)
+    b = 0.0 if dog_delta is None else float(dog_delta)
+    if fav_delta is not None and dog_delta is not None and a * b < 0:
+        relation = "canceling"
+    elif fav_delta is not None and dog_delta is not None and a * b > 0:
+        relation = "reinforcing"
+    else:
+        relation = "single"
+    return {
+        "delta": wf * a + wd * b,
+        "relation": relation,
+        "favoriteWeight": wf,
+        "underdogWeight": wd,
+    }
+
+
+def side_block(events: Sequence[Mapping[str, Any]], team_id: int, threshold_pp: float = THRESHOLD_PP) -> Dict[str, Any]:
+    timeline = team_timeline(events, team_id)
+    series = active_series(timeline, threshold_pp)
+    bounds = range_bounds(timeline)
+    ids = set(series["matchIds"])
+    range_ids = set(bounds["matchIds"]) if bounds else set()
+    tid = int(team_id)
+    team_name = None
+    for ev in timeline:
+        if int(ev.get("homeTeamId") or 0) == tid:
+            team_name = ev.get("homeTeam")
+            break
+        if int(ev.get("awayTeamId") or 0) == tid:
+            team_name = ev.get("awayTeam")
+            break
+    matches = []
+    for ev in timeline:
+        role = str(ev.get("role") or "")
+        st = str(ev.get("status") or "")
+        replay_ok = bool(ev.get("replayOk")) if "replayOk" in ev else None
+        our_win = _win_odds_value(ev.get("ourOdds"), role)
+        mkt_win = _win_odds_value(ev.get("marketOdds"), role)
+        label = status_label(st, replay_ok=replay_ok if st == "ok" else None)
+        matches.append(
+            {
+                "matchId": ev.get("matchId"),
+                "date": ev.get("date"),
+                "role": role,
+                "opponent": ev.get("opponent"),
+                "homeTeam": ev.get("homeTeam"),
+                "awayTeam": ev.get("awayTeam"),
+                "status": st,
+                "statusLabel": label,
+                "ourOdds": ev.get("ourOdds"),
+                "marketOdds": ev.get("marketOdds"),
+                "ourWinOdds": our_win,
+                "marketWinOdds": mkt_win,
+                "devPp": ev.get("devPp"),
+                "inSeries": int(ev.get("matchId") or 0) in ids,
+                "replayOk": bool(ev.get("replayOk")),
+                "inRangeSeries": int(ev.get("matchId") or 0) in range_ids,
+                "hasWinOdds": our_win is not None and mkt_win is not None and ev.get("devPp") is not None,
+            }
+        )
+    # conclusion: длина серии + рынок vs модель; иначе «серии нет».
+    conclusion = series.get("signalSummary") or "серии нет"
+    return {
+        "teamId": tid,
+        "teamName": team_name or str(tid),
+        "signal": bool(series["active"]),
+        "direction": series["direction"],
+        "length": series["length"],
+        "stoppedBy": series["stoppedBy"],
+        "skipped": series.get("skipped") or [],
+        "signalSummary": series.get("signalSummary") or "серии нет",
+        "conclusion": conclusion,
+        "adjustment": bounds,
+        "matches": matches,
+    }
+
+
+def fresh_block(events: Sequence[Mapping[str, Any]], home_id: int, away_id: int) -> Dict[str, Any]:
+    home = side_block(events, home_id)
+    away = side_block(events, away_id)
+    ready = home.get("adjustment") is not None or away.get("adjustment") is not None
+    return {
+        "thresholdPp": THRESHOLD_PP,
+        "clearFavoriteMaxOdds": CLEAR_FAVORITE_MAX_ODDS,
+        "weights": WEIGHTS,
+        "strengthKnob": "rating += δ, attack += δ, defense -= δ",
+        # Кэфы считает линия на копии текущей модели. Сервер отдаёт только границы δ.
+        "rangeAvailable": False,
+        "range": None,
+        "rangeReady": ready,
+        "rangeReason": RANGE_REASON_READY if ready else RANGE_REASON_WAIT,
+        "canShiftStrengthInCalculator": True,
+        "canReproduceHistory": ready,
+        "adjustments": {"home": home.get("adjustment"), "away": away.get("adjustment")},
+        "home": home,
+        "away": away,
+    }

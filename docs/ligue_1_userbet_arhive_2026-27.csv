@@ -1,0 +1,100 @@
+mt_date,match_id,fid,ps_id,home,away,score,status,fxdate,href,db_home,db_away,date_updated
+2026-08-21,14445,4894904,1632362586,Marseille,R. Strasbourg,4-0,FT,21.08,/tm_fixture/ligue_1-marseille-r._strasbourg/4894904/,Marseille,Strasbourg,no_change
+2026-08-22,14447,4894902,1632358426,Le Mans FC,Stade Brestois,2-2,FT,22.08,/tm_fixture/ligue_1-le_mans_fc-stade_brestois/4894902/,Le Mans,Brest,no_change
+2026-08-22,14448,4894905,1632362585,Nice,FC Lorient,0-0,FT,22.08,/tm_fixture/ligue_1-nice-fc_lorient/4894905/,Nice,Lorient,no_change
+2026-08-22,14449,4894907,1632358428,Toulouse,Lyon,0-2,FT,22.08,/tm_fixture/ligue_1-toulouse-lyon/4894907/,Toulouse,Lyon,no_change
+2026-08-22,14450,4894908,1632358429,Troyes,Paris FC,0-0,FT,22.08,/tm_fixture/ligue_1-troyes-paris_fc/4894908/,Troyes,Paris FC,no_change
+2026-08-22,14446,4894903,1632359458,Lens,AJ Auxerre,5-2,FT,22.08,/tm_fixture/ligue_1-lens-aj_auxerre/4894903/,Lens,Auxerre,no_change
+2026-08-23,14649,4894906,1632358427,Rennes,PSG,2-2,FT,23.08,/tm_fixture/ligue_1-rennes-psg/4894906/,Rennes,Paris SG,yes
+2026-08-23,14452,4894901,1632362584,Le Havre AC,Monaco,0-1,FT,23.08,/tm_fixture/ligue_1-le_havre_ac-monaco/4894901/,Le Havre,Monaco,no_change
+2026-08-23,14451,4894900,1632362583,Angers SCO,Lille,0-2,FT,23.08,/tm_fixture/ligue_1-angers_sco-lille/4894900/,Angers,Lille,no_change
+2026-08-28,14454,4894911,1634031224,Lille,PSG,2-2,FT,28.08,/tm_fixture/ligue_1-lille-psg/4894911/,Lille,Paris SG,no_change
+2026-08-29,14456,4894909,1634112960,AJ Auxerre,Angers SCO,1-3,FT,29.08,/tm_fixture/ligue_1-aj_auxerre-angers_sco/4894909/,Auxerre,Angers,no_change
+2026-08-29,14457,4894910,1634107490,Stade Brestois,Toulouse,2-2,FT,29.08,/tm_fixture/ligue_1-stade_brestois-toulouse/4894910/,Brest,Toulouse,no_change
+2026-08-29,14458,4894912,1634112961,FC Lorient,Troyes,1-2,FT,29.08,/tm_fixture/ligue_1-fc_lorient-troyes/4894912/,Lorient,Troyes,no_change
+2026-08-29,14459,4894913,1634112877,Lyon,Le Havre AC,1-1,FT,29.08,/tm_fixture/ligue_1-lyon-le_havre_ac/4894913/,Lyon,Le Havre,no_change
+2026-08-29,14455,4894917,1634112812,R. Strasbourg,Lens,2-1,FT,29.08,/tm_fixture/ligue_1-r._strasbourg-lens/4894917/,Strasbourg,Lens,no_change
+2026-08-30,14462,4894914,1634172505,Monaco,Marseille,2-0,FT,30.08,/tm_fixture/ligue_1-monaco-marseille/4894914/,Monaco,Marseille,no_change
+2026-08-30,14461,4894916,1634164174,Rennes,Le Mans FC,3-2,FT,30.08,/tm_fixture/ligue_1-rennes-le_mans_fc/4894916/,Rennes,Le Mans,no_change
+2026-08-30,14460,4894915,1634164706,Paris FC,Nice,3-0,FT,30.08,/tm_fixture/ligue_1-paris_fc-nice/4894915/,Paris FC,Nice,no_change
+2026-09-03,14463,4894925,1634388919,Toulouse,Lille,0-1,FT,03.09,/tm_fixture/ligue_1-toulouse-lille/4894925/,Toulouse,Lille,no_change
+2026-09-04,14464,4894924,1634462590,PSG,Monaco,1-2,FT,04.09,/tm_fixture/ligue_1-psg-monaco/4894924/,Paris SG,Monaco,no_change
+2026-09-04,14465,4894921,1634471595,Lyon,AJ Auxerre,3-1,FT,04.09,/tm_fixture/ligue_1-lyon-aj_auxerre/4894921/,Lyon,Auxerre,yes
+2026-09-05,14467,4894919,1635126714,Le Havre AC,Stade Brestois,1-2,FT,05.09,/tm_fixture/ligue_1-le_havre_ac-stade_brestois/4894919/,Le Havre,Brest,no_change
+2026-09-05,14468,4894923,1635126713,Nice,Le Mans FC,1-1,FT,05.09,/tm_fixture/ligue_1-nice-le_mans_fc/4894923/,Nice,Le Mans,no_change
+2026-09-05,14466,4894920,1635113826,Lens,FC Lorient,0-1,FT,05.09,/tm_fixture/ligue_1-lens-fc_lorient/4894920/,Lens,Lorient,no_change
+2026-09-06,14471,4894922,1635196876,Marseille,Paris FC,2-3,FT,06.09,/tm_fixture/ligue_1-marseille-paris_fc/4894922/,Marseille,Paris FC,no_change
+2026-09-06,14470,4894918,1635183231,Angers SCO,Rennes,1-2,FT,06.09,/tm_fixture/ligue_1-angers_sco-rennes/4894918/,Angers,Rennes,no_change
+2026-09-06,14469,4894926,1635193831,Troyes,R. Strasbourg,2-6,FT,06.09,/tm_fixture/ligue_1-troyes-r._strasbourg/4894926/,Troyes,Strasbourg,no_change
+2026-09-11,14472,4894934,1635196877,Rennes,Marseille,1-0,FT,11.09,/tm_fixture/ligue_1-rennes-marseille/4894934/,Rennes,Marseille,no_change
+2026-09-12,14474,4894927,1635197901,AJ Auxerre,Nice,1-0,FT,12.09,/tm_fixture/ligue_1-aj_auxerre-nice/4894927/,Auxerre,Nice,no_change
+2026-09-12,14475,4894929,1635193836,Le Havre AC,Angers SCO,0-0,FT,12.09,/tm_fixture/ligue_1-le_havre_ac-angers_sco/4894929/,Le Havre,Angers,no_change
+2026-09-12,14476,4894932,1635183224,FC Lorient,Toulouse,2-2,FT,12.09,/tm_fixture/ligue_1-fc_lorient-toulouse/4894932/,Lorient,Toulouse,no_change
+2026-09-12,14477,4894933,1635196880,Paris FC,Lyon,0-0,FT,12.09,/tm_fixture/ligue_1-paris_fc-lyon/4894933/,Paris FC,Lyon,no_change
+2026-09-12,14473,4894935,1635197881,R. Strasbourg,Monaco,1-1,FT,12.09,/tm_fixture/ligue_1-r._strasbourg-monaco/4894935/,Strasbourg,Monaco,no_change
+2026-09-13,14480,4894928,1635208796,Stade Brestois,PSG,0-1,FT,13.09,/tm_fixture/ligue_1-stade_brestois-psg/4894928/,Brest,Paris SG,no_change
+2026-09-13,14479,4894930,1635197920,Le Mans FC,Lens,2-2,FT,13.09,/tm_fixture/ligue_1-le_mans_fc-lens/4894930/,Le Mans,Lens,no_change
+2026-09-13,14478,4894931,1635193851,Lille,Troyes,2-0,FT,13.09,/tm_fixture/ligue_1-lille-troyes/4894931/,Lille,Troyes,no_change
+2026-09-18,14486,4894941,1635985151,Monaco,Lens,2-1,FT,18.09,/tm_fixture/ligue_1-monaco-lens/4894941/,Monaco,Lens,yes
+2026-09-19,14481,4894936,1635985152,Angers SCO,Troyes,2-0,FT,19.09,/tm_fixture/ligue_1-angers_sco-troyes/4894936/,Angers,Troyes,no_change
+2026-09-19,14483,4894938,1635980513,Le Mans FC,FC Lorient,2-1,FT,19.09,/tm_fixture/ligue_1-le_mans_fc-fc_lorient/4894938/,Le Mans,Lorient,no_change
+2026-09-19,14484,4894939,1635985153,Lyon,Rennes,4-0,FT,19.09,/tm_fixture/ligue_1-lyon-rennes/4894939/,Lyon,Rennes,no_change
+2026-09-19,14489,4894944,1635980514,Toulouse,Le Havre AC,3-2,FT,19.09,/tm_fixture/ligue_1-toulouse-le_havre_ac/4894944/,Toulouse,Le Havre,no_change
+2026-09-19,14488,4894943,1635980512,Paris FC,R. Strasbourg,2-1,FT,19.09,/tm_fixture/ligue_1-paris_fc-r._strasbourg/4894943/,Paris FC,Strasbourg,no_change
+2026-09-20,14485,4894940,1635985154,Marseille,PSG,1-2,FT,20.09,/tm_fixture/ligue_1-marseille-psg/4894940/,Marseille,Paris SG,yes
+2026-09-20,14487,4894942,1635980516,Nice,Lille,2-1,FT,20.09,/tm_fixture/ligue_1-nice-lille/4894942/,Nice,Lille,yes
+2026-09-20,14482,4894937,1635980515,AJ Auxerre,Stade Brestois,2-1,FT,20.09,/tm_fixture/ligue_1-aj_auxerre-stade_brestois/4894937/,Auxerre,Brest,yes
+2026-10-09,14491,4894946,1636549960,Lens,Lyon,2-1,FT,09.10,/tm_fixture/ligue_1-lens-lyon/4894946/,Lens,Lyon,yes
+2026-10-10,14490,4894945,1636537514,Stade Brestois,Angers SCO,5-1,FT,10.10,/tm_fixture/ligue_1-stade_brestois-angers_sco/4894945/,Brest,Angers,no_change
+2026-10-10,14493,4894948,1636537322,FC Lorient,Paris FC,1-0,FT,10.10,/tm_fixture/ligue_1-fc_lorient-paris_fc/4894948/,Lorient,Paris FC,no_change
+2026-10-10,14494,4894949,1636537513,Monaco,Toulouse,2-2,FT,10.10,/tm_fixture/ligue_1-monaco-toulouse/4894949/,Monaco,Toulouse,no_change
+2026-10-10,14496,4894951,1636549962,PSG,Le Mans FC,3-1,FT,10.10,/tm_fixture/ligue_1-psg-le_mans_fc/4894951/,Paris SG,Le Mans,no_change
+2026-10-10,14492,4894947,1636537321,Lille,Le Havre AC,1-0,FT,10.10,/tm_fixture/ligue_1-lille-le_havre_ac/4894947/,Lille,Le Havre,no_change
+2026-10-11,14498,4894953,1636549963,Troyes,Marseille,0-2,FT,11.10,/tm_fixture/ligue_1-troyes-marseille/4894953/,Troyes,Marseille,yes
+2026-10-11,14497,4894952,1636537515,Rennes,AJ Auxerre,4-1,FT,11.10,/tm_fixture/ligue_1-rennes-aj_auxerre/4894952/,Rennes,Auxerre,yes
+2026-10-11,14495,4894950,1636537516,Nice,R. Strasbourg,2-1,FT,11.10,/tm_fixture/ligue_1-nice-r._strasbourg/4894950/,Nice,Strasbourg,yes
+2026-10-16,14501,4894956,1637155050,Le Mans FC,Toulouse,0-3,FT,16.10,/tm_fixture/ligue_1-le_mans_fc-toulouse/4894956/,Le Mans,Toulouse,yes
+2026-10-17,14502,4894957,1637154820,Lille,Stade Brestois,1-1,FT,17.10,/tm_fixture/ligue_1-lille-stade_brestois/4894957/,Lille,Brest,no_change
+2026-10-17,14507,4894962,1637155049,Troyes,Lens,1-3,FT,17.10,/tm_fixture/ligue_1-troyes-lens/4894962/,Troyes,Lens,no_change
+2026-10-17,14506,4894961,1637154821,R. Strasbourg,PSG,1-3,FT,17.10,/tm_fixture/ligue_1-r._strasbourg-psg/4894961/,Strasbourg,Paris SG,no_change
+2026-10-18,14504,4894959,1637154291,Lyon,Nice,2-1,FT,18.10,/tm_fixture/ligue_1-lyon-nice/4894959/,Lyon,Nice,yes
+2026-10-18,14500,4894955,1637155048,Le Havre AC,AJ Auxerre,1-3,FT,18.10,/tm_fixture/ligue_1-le_havre_ac-aj_auxerre/4894955/,Le Havre,Auxerre,yes
+2026-10-18,14503,4894958,1637154289,FC Lorient,Monaco,1-0,FT,18.10,/tm_fixture/ligue_1-fc_lorient-monaco/4894958/,Lorient,Monaco,yes
+2026-10-18,14505,4894960,1637154290,Paris FC,Rennes,4-3,FT,18.10,/tm_fixture/ligue_1-paris_fc-rennes/4894960/,Paris FC,Rennes,yes
+2026-10-18,14499,4894954,1637154292,Angers SCO,Marseille,2-5,FT,18.10,/tm_fixture/ligue_1-angers_sco-marseille/4894954/,Angers,Marseille,yes
+2026-10-23,14510,4894965,1638073271,Stade Brestois,Nice,1-2,FT,23.10,/tm_fixture/ligue_1-stade_brestois-nice/4894965/,Brest,Nice,yes
+2026-10-24,14511,4894966,1638180860,Lens,Paris FC,2-1,FT,24.10,/tm_fixture/ligue_1-lens-paris_fc/4894966/,Lens,Paris FC,no_change
+2026-10-25,14508,4894963,1638204676,Angers SCO,FC Lorient,0-0,FT,25.10,/tm_fixture/ligue_1-angers_sco-fc_lorient/4894963/,Angers,Lorient,yes
+2026-10-25,14509,4894964,1638204673,AJ Auxerre,Le Mans FC,1-1,FT,25.10,/tm_fixture/ligue_1-aj_auxerre-le_mans_fc/4894964/,Auxerre,Le Mans,yes
+2026-10-25,14512,4894967,1638204674,Marseille,Le Havre AC,4-3,FT,25.10,/tm_fixture/ligue_1-marseille-le_havre_ac/4894967/,Marseille,Le Havre,yes
+2026-10-25,14515,4894970,1638204675,Rennes,R. Strasbourg,3-0,FT,25.10,/tm_fixture/ligue_1-rennes-r._strasbourg/4894970/,Rennes,Strasbourg,yes
+2026-10-25,14516,4894971,1638162050,Toulouse,Troyes,0-0,FT,25.10,/tm_fixture/ligue_1-toulouse-troyes/4894971/,Toulouse,Troyes,yes
+2026-10-25,14513,4894968,1638204448,Monaco,Lille,1-1,FT,25.10,/tm_fixture/ligue_1-monaco-lille/4894968/,Monaco,Lille,yes
+2026-10-26,14514,4894969,1638200337,PSG,Lyon,2-0,FT,26.10,/tm_fixture/ligue_1-psg-lyon/4894969/,Paris SG,Lyon,yes
+2026-10-30,14518,4894973,1638596143,Lille,Lens,1-0,FT,30.10,/tm_fixture/ligue_1-lille-lens/4894973/,Lille,Lens,yes
+2026-10-30,14517,4894972,1638582101,Le Havre AC,PSG,1-5,FT,30.10,/tm_fixture/ligue_1-le_havre_ac-psg/4894972/,Le Havre,Paris SG,yes
+2026-10-30,14522,4894977,1638691793,Nice,Rennes,5-2,FT,30.10,/tm_fixture/ligue_1-nice-rennes/4894977/,Nice,Rennes,yes
+2026-10-31,14525,4894980,1638694279,Troyes,Le Mans FC,2-0,FT,31.10,/tm_fixture/ligue_1-troyes-le_mans_fc/4894980/,Troyes,Le Mans,no_change
+2026-11-01,14521,4894976,1638748121,Marseille,Toulouse,2-0,FT,01.11,/tm_fixture/ligue_1-marseille-toulouse/4894976/,Marseille,Toulouse,yes
+2026-11-01,14520,4894975,1638694278,Lyon,Angers SCO,2-0,FT,01.11,/tm_fixture/ligue_1-lyon-angers_sco/4894975/,Lyon,Angers,yes
+2026-11-01,14523,4894978,1638743385,Paris FC,Monaco,3-1,FT,01.11,/tm_fixture/ligue_1-paris_fc-monaco/4894978/,Paris FC,Monaco,yes
+2026-11-01,14524,4894979,1638734053,R. Strasbourg,AJ Auxerre,5-1,FT,01.11,/tm_fixture/ligue_1-r._strasbourg-aj_auxerre/4894979/,Strasbourg,Auxerre,yes
+2026-11-02,14519,4894974,1638693755,FC Lorient,Stade Brestois,0-2,FT,02.11,/tm_fixture/ligue_1-fc_lorient-stade_brestois/4894974/,Lorient,Brest,yes
+2026-11-06,14534,4894989,1639099896,Toulouse,R. Strasbourg,3-1,FT,06.11,/tm_fixture/ligue_1-toulouse-r._strasbourg/4894989/,Toulouse,Strasbourg,yes
+2026-11-07,14532,4894987,1639222234,PSG,Troyes,1-0,FT,07.11,/tm_fixture/ligue_1-psg-troyes/4894987/,Paris SG,Troyes,no_change
+2026-11-07,14527,4894982,1639202161,AJ Auxerre,Paris FC,0-1,FT,07.11,/tm_fixture/ligue_1-aj_auxerre-paris_fc/4894982/,Auxerre,Paris FC,no_change
+2026-11-08,14531,4894986,1639273759,Lens,Marseille,1-2,FT,08.11,/tm_fixture/ligue_1-lens-marseille/4894986/,Lens,Marseille,yes
+2026-11-08,14526,4894981,1639273712,Angers SCO,Nice,0-2,FT,08.11,/tm_fixture/ligue_1-angers_sco-nice/4894981/,Angers,Nice,yes
+2026-11-08,14528,4894983,1639273713,Stade Brestois,Lyon,2-0,FT,08.11,/tm_fixture/ligue_1-stade_brestois-lyon/4894983/,Brest,Lyon,yes
+2026-11-08,14529,4894984,1639270578,Le Havre AC,FC Lorient,0-2,FT,08.11,/tm_fixture/ligue_1-le_havre_ac-fc_lorient/4894984/,Le Havre,Lorient,yes
+2026-11-08,14530,4894985,1639270577,Le Mans FC,Monaco,1-1,FT,08.11,/tm_fixture/ligue_1-le_mans_fc-monaco/4894985/,Le Mans,Monaco,yes
+2026-11-08,14533,4894988,1639261672,Rennes,Lille,1-2,FT,08.11,/tm_fixture/ligue_1-rennes-lille/4894988/,Rennes,Lille,yes
+2026-11-20,14543,4894998,1639768423,Troyes,Le Havre AC,3-1,FT,20.11,/tm_fixture/ligue_1-troyes-le_havre_ac/4894998/,Troyes,Le Havre,yes
+2026-11-21,14535,4894990,1639768551,Lens,Toulouse,1-1,FT,21.11,/tm_fixture/ligue_1-lens-toulouse/4894990/,Lens,Toulouse,no_change
+2026-11-21,14536,4894991,1639768427,Lille,Lyon,0-1,FT,21.11,/tm_fixture/ligue_1-lille-lyon/4894991/,Lille,Lyon,no_change
+2026-11-21,14539,4894994,1639768425,Monaco,AJ Auxerre,1-1,FT,21.11,/tm_fixture/ligue_1-monaco-aj_auxerre/4894994/,Monaco,Auxerre,no_change
+2026-11-21,14542,4894997,1639768550,R. Strasbourg,Stade Brestois,0-1,FT,21.11,/tm_fixture/ligue_1-r._strasbourg-stade_brestois/4894997/,Strasbourg,Brest,no_change
+2026-11-21,14540,4894995,1639768549,Nice,PSG,2-3,FT,21.11,/tm_fixture/ligue_1-nice-psg/4894995/,Nice,Paris SG,no_change
+2026-11-22,14538,4894993,1639766787,Marseille,Le Mans FC,2-3,FT,22.11,/tm_fixture/ligue_1-marseille-le_mans_fc/4894993/,Marseille,Le Mans,yes
+2026-11-22,14537,4894992,1639766786,FC Lorient,Rennes,1-1,FT,22.11,/tm_fixture/ligue_1-fc_lorient-rennes/4894992/,Lorient,Rennes,yes
+2026-11-22,14541,4894996,1639768426,Paris FC,Angers SCO,4-0,FT,22.11,/tm_fixture/ligue_1-paris_fc-angers_sco/4894996/,Paris FC,Angers,yes

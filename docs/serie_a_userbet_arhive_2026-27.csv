@@ -1,0 +1,120 @@
+mt_date,match_id,fid,ps_id,home,away,score,status,fxdate,href,db_home,db_away,date_updated
+2026-08-22,14753,4893346,1632003656,Genoa,Napoli,0-2,FT,22.08,/tm_fixture/serie_a-genoa-napoli/4893346/,Genoa,Napoli,no_change
+2026-08-22,14754,4893348,1632011607,Parma,Cagliari,0-1,FT,22.08,/tm_fixture/serie_a-parma-cagliari/4893348/,Parma,Cagliari,no_change
+2026-08-22,14751,4893347,1632011608,Inter,Monza,4-1,FT,22.08,/tm_fixture/serie_a-inter-monza/4893347/,Inter,Monza,no_change
+2026-08-22,14752,4893351,1632003657,Udinese,Como,1-1,FT,22.08,/tm_fixture/serie_a-udinese-como/4893351/,Udinese,Como,no_change
+2026-08-23,14757,4893343,1632003658,Atalanta,Sassuolo,2-1,FT,23.08,/tm_fixture/serie_a-atalanta-sassuolo/4893343/,Atalanta,Sassuolo,no_change
+2026-08-23,14758,4893350,1632011700,Torino,AC Milan,1-2,FT,23.08,/tm_fixture/serie_a-torino-ac_milan/4893350/,Torino,Milan,no_change
+2026-08-23,14755,4893345,1632011609,Frosinone,Juventus,0-1,FT,23.08,/tm_fixture/serie_a-frosinone-juventus/4893345/,Frosinone,Juventus,no_change
+2026-08-23,14756,4893352,1632011699,Venezia,Lecce,0-2,FT,23.08,/tm_fixture/serie_a-venezia-lecce/4893352/,Venezia,Lecce,no_change
+2026-08-24,14760,4893349,1632011705,Roma,Fiorentina,4-0,FT,24.08,/tm_fixture/serie_a-roma-fiorentina/4893349/,Roma,Fiorentina,no_change
+2026-08-24,14759,4893344,1632011606,Bologna,Lazio,0-1,FT,24.08,/tm_fixture/serie_a-bologna-lazio/4893344/,Bologna,Lazio,no_change
+2026-08-28,14761,4893359,1634440423,AC Milan,Venezia,2-0,FT,28.08,/tm_fixture/serie_a-ac_milan-venezia/4893359/,Milan,Venezia,no_change
+2026-08-29,14765,4893356,1634444744,Juventus,Parma,2-0,FT,29.08,/tm_fixture/serie_a-juventus-parma/4893356/,Juventus,Parma,no_change
+2026-08-29,14763,4893360,1634425790,Monza,Udinese,2-3,FT,29.08,/tm_fixture/serie_a-monza-udinese/4893360/,Monza,Udinese,no_change
+2026-08-29,14764,4893362,1634440424,Sassuolo,Torino,2-1,FT,29.08,/tm_fixture/serie_a-sassuolo-torino/4893362/,Sassuolo,Torino,no_change
+2026-08-29,14762,4893355,1634444743,Fiorentina,Frosinone,0-3,FT,29.08,/tm_fixture/serie_a-fiorentina-frosinone/4893355/,Fiorentina,Frosinone,no_change
+2026-08-30,14767,4893354,1634440422,Cagliari,Inter,0-1,FT,30.08,/tm_fixture/serie_a-cagliari-inter/4893354/,Cagliari,Inter,no_change
+2026-08-30,14768,4893357,1634444741,Lazio,Genoa,1-0,FT,30.08,/tm_fixture/serie_a-lazio-genoa/4893357/,Lazio,Genoa,no_change
+2026-08-30,14766,4893361,1634440425,Napoli,Como,1-2,FT,30.08,/tm_fixture/serie_a-napoli-como/4893361/,Napoli,Como,no_change
+2026-08-31,14770,4893353,1634425789,Atalanta,Bologna,1-0,FT,31.08,/tm_fixture/serie_a-atalanta-bologna/4893353/,Atalanta,Bologna,no_change
+2026-08-31,14769,4893358,1634444742,Lecce,Roma,0-4,FT,31.08,/tm_fixture/serie_a-lecce-roma/4893358/,Lecce,Roma,no_change
+2026-09-04,14771,4893367,1634694626,Genoa,Como,1-4,FT,04.09,/tm_fixture/serie_a-genoa-como/4893367/,Genoa,Como,no_change
+2026-09-05,14774,4893371,1634698041,Roma,Atalanta,2-1,FT,05.09,/tm_fixture/serie_a-roma-atalanta/4893371/,Roma,Atalanta,no_change
+2026-09-05,14773,4893368,1634697936,Inter,Napoli,3-2,FT,05.09,/tm_fixture/serie_a-inter-napoli/4893368/,Inter,Napoli,no_change
+2026-09-05,14772,4893365,1634697934,Fiorentina,Torino,1-2,FT,05.09,/tm_fixture/serie_a-fiorentina-torino/4893365/,Fiorentina,Torino,no_change
+2026-09-06,14778,4893369,1634697940,Juventus,AC Milan,1-1,FT,06.09,/tm_fixture/serie_a-juventus-ac_milan/4893369/,Juventus,Milan,no_change
+2026-09-06,14777,4893363,1634697939,Bologna,Sassuolo,2-2,FT,06.09,/tm_fixture/serie_a-bologna-sassuolo/4893363/,Bologna,Sassuolo,no_change
+2026-09-06,14775,4893366,1634698039,Frosinone,Venezia,3-2,FT,06.09,/tm_fixture/serie_a-frosinone-venezia/4893366/,Frosinone,Venezia,no_change
+2026-09-06,14776,4893370,1634698040,Parma,Monza,1-1,FT,06.09,/tm_fixture/serie_a-parma-monza/4893370/,Parma,Monza,no_change
+2026-09-07,14780,4893372,1634709922,Udinese,Lazio,1-2,FT,07.09,/tm_fixture/serie_a-udinese-lazio/4893372/,Udinese,Lazio,no_change
+2026-09-07,14779,4893364,1634698042,Cagliari,Lecce,1-0,FT,07.09,/tm_fixture/serie_a-cagliari-lecce/4893364/,Cagliari,Lecce,no_change
+2026-09-11,14781,4893382,1635193888,Venezia,Fiorentina,2-4,FT,11.09,/tm_fixture/serie_a-venezia-fiorentina/4893382/,Venezia,Fiorentina,no_change
+2026-09-12,14784,4893373,1635193885,Atalanta,Cagliari,1-2,FT,12.09,/tm_fixture/serie_a-atalanta-cagliari/4893373/,Atalanta,Cagliari,no_change
+2026-09-12,14789,4893377,1635204964,Lazio,AC Milan,2-2,FT,12.09,/tm_fixture/serie_a-lazio-ac_milan/4893377/,Lazio,Milan,yes
+2026-09-12,14782,4893375,1635197906,Genoa,Frosinone,1-1,FT,12.09,/tm_fixture/serie_a-genoa-frosinone/4893375/,Genoa,Frosinone,no_change
+2026-09-13,14783,4893380,1635204961,Sassuolo,Juventus,3-2,FT,13.09,/tm_fixture/serie_a-sassuolo-juventus/4893380/,Sassuolo,Juventus,yes
+2026-09-13,14788,4893379,1635204963,Napoli,Bologna,1-0,FT,13.09,/tm_fixture/serie_a-napoli-bologna/4893379/,Napoli,Bologna,no_change
+2026-09-13,14787,4893378,1635204962,Lecce,Monza,3-2,FT,13.09,/tm_fixture/serie_a-lecce-monza/4893378/,Lecce,Monza,no_change
+2026-09-14,14790,4893376,1635193893,Inter,Udinese,5-3,FT,14.09,/tm_fixture/serie_a-inter-udinese/4893376/,Inter,Udinese,no_change
+2026-09-14,14785,4893381,1635197921,Torino,Roma,0-2,FT,14.09,/tm_fixture/serie_a-torino-roma/4893381/,Torino,Roma,yes
+2026-09-14,14786,4893374,1635193891,Como,Parma,2-1,FT,14.09,/tm_fixture/serie_a-como-parma/4893374/,Como,Parma,yes
+2026-09-18,14791,4893388,1635985159,Monza,Sassuolo,2-1,FT,18.09,/tm_fixture/serie_a-monza-sassuolo/4893388/,Monza,Sassuolo,no_change
+2026-09-19,14795,4893392,1635980523,Venezia,Lazio,0-2,FT,19.09,/tm_fixture/serie_a-venezia-lazio/4893392/,Venezia,Lazio,no_change
+2026-09-19,14794,4893390,1635980522,Roma,Inter,2-2,FT,19.09,/tm_fixture/serie_a-roma-inter/4893390/,Roma,Inter,no_change
+2026-09-19,14792,4893383,1635984812,Bologna,Torino,1-1,FT,19.09,/tm_fixture/serie_a-bologna-torino/4893383/,Bologna,Torino,no_change
+2026-09-19,14793,4893391,1635984813,Udinese,Cagliari,0-1,FT,19.09,/tm_fixture/serie_a-udinese-cagliari/4893391/,Udinese,Cagliari,no_change
+2026-09-20,14800,4893387,1635984817,AC Milan,Lecce,3-0,FT,20.09,/tm_fixture/serie_a-ac_milan-lecce/4893387/,Milan,Lecce,no_change
+2026-09-20,14799,4893386,1635984816,Juventus,Atalanta,2-0,FT,20.09,/tm_fixture/serie_a-juventus-atalanta/4893386/,Juventus,Atalanta,no_change
+2026-09-20,14797,4893385,1635984815,Frosinone,Como,2-0,FT,20.09,/tm_fixture/serie_a-frosinone-como/4893385/,Frosinone,Como,no_change
+2026-09-20,14798,4893389,1635980524,Parma,Genoa,2-1,FT,20.09,/tm_fixture/serie_a-parma-genoa/4893389/,Parma,Genoa,no_change
+2026-09-20,14796,4893384,1635984814,Fiorentina,Napoli,1-1,FT,20.09,/tm_fixture/serie_a-fiorentina-napoli/4893384/,Fiorentina,Napoli,no_change
+2026-10-10,14808,4893400,1636760044,Napoli,Frosinone,3-0,FT,10.10,/tm_fixture/serie_a-napoli-frosinone/4893400/,Napoli,Frosinone,yes
+2026-10-10,14805,4893397,1636768865,Inter,Parma,3-0,FT,10.10,/tm_fixture/serie_a-inter-parma/4893397/,Inter,Parma,yes
+2026-10-10,14804,4893396,1636768864,Genoa,Fiorentina,2-1,FT,10.10,/tm_fixture/serie_a-genoa-fiorentina/4893396/,Genoa,Fiorentina,yes
+2026-10-11,14802,4893394,1636769012,Cagliari,Juventus,1-1,FT,11.10,/tm_fixture/serie_a-cagliari-juventus/4893394/,Cagliari,Juventus,no_change
+2026-10-11,14809,4893401,1636760046,Sassuolo,AC Milan,1-1,FT,11.10,/tm_fixture/serie_a-sassuolo-ac_milan/4893401/,Sassuolo,Milan,no_change
+2026-10-11,14806,4893398,1636768866,Lazio,Monza,3-1,FT,11.10,/tm_fixture/serie_a-lazio-monza/4893398/,Lazio,Monza,no_change
+2026-10-11,14807,4893399,1636769011,Lecce,Bologna,1-2,FT,11.10,/tm_fixture/serie_a-lecce-bologna/4893399/,Lecce,Bologna,no_change
+2026-10-11,14803,4893395,1636760045,Como,Roma,0-0,FT,11.10,/tm_fixture/serie_a-como-roma/4893395/,Como,Roma,no_change
+2026-10-12,14810,4893402,1636760047,Torino,Udinese,2-1,FT,12.10,/tm_fixture/serie_a-torino-udinese/4893402/,Torino,Udinese,yes
+2026-10-12,14801,4893393,1636769013,Atalanta,Venezia,3-1,FT,12.10,/tm_fixture/serie_a-atalanta-venezia/4893393/,Atalanta,Venezia,yes
+2026-10-16,14813,4893405,1637157225,Frosinone,Sassuolo,4-2,FT,16.10,/tm_fixture/serie_a-frosinone-sassuolo/4893405/,Frosinone,Sassuolo,yes
+2026-10-17,14818,4893410,1637159089,Roma,Genoa,2-0,FT,17.10,/tm_fixture/serie_a-roma-genoa/4893410/,Roma,Genoa,yes
+2026-10-17,14811,4893403,1637157227,Bologna,Inter,1-3,FT,17.10,/tm_fixture/serie_a-bologna-inter/4893403/,Bologna,Inter,yes
+2026-10-17,14820,4893412,1637158386,Venezia,Napoli,1-0,FT,17.10,/tm_fixture/serie_a-venezia-napoli/4893412/,Venezia,Napoli,yes
+2026-10-18,14814,4893406,1637158391,Juventus,Lazio,0-3,FT,18.10,/tm_fixture/serie_a-juventus-lazio/4893406/,Juventus,Lazio,no_change
+2026-10-18,14815,4893407,1637158390,AC Milan,Atalanta,3-2,FT,18.10,/tm_fixture/serie_a-ac_milan-atalanta/4893407/,Milan,Atalanta,no_change
+2026-10-18,14812,4893404,1637158388,Fiorentina,Como,1-3,FT,18.10,/tm_fixture/serie_a-fiorentina-como/4893404/,Fiorentina,Como,no_change
+2026-10-18,14819,4893411,1637159096,Udinese,Lecce,0-3,FT,18.10,/tm_fixture/serie_a-udinese-lecce/4893411/,Udinese,Lecce,no_change
+2026-10-19,14817,4893409,1637159097,Parma,Torino,0-3,FT,19.10,/tm_fixture/serie_a-parma-torino/4893409/,Parma,Torino,yes
+2026-10-19,14816,4893408,1637158393,Monza,Cagliari,4-0,FT,19.10,/tm_fixture/serie_a-monza-cagliari/4893408/,Monza,Cagliari,yes
+2026-10-23,14829,4893421,1638073375,Torino,Monza,3-2,FT,23.10,/tm_fixture/serie_a-torino-monza/4893421/,Torino,Monza,yes
+2026-10-24,14826,4893418,1638177072,Lazio,Parma,2-1,FT,24.10,/tm_fixture/serie_a-lazio-parma/4893418/,Lazio,Parma,yes
+2026-10-24,14828,4893420,1638171976,Napoli,Roma,3-3,FT,24.10,/tm_fixture/serie_a-napoli-roma/4893420/,Napoli,Roma,yes
+2026-10-24,14822,4893414,1638154576,Cagliari,Bologna,0-2,FT,24.10,/tm_fixture/serie_a-cagliari-bologna/4893414/,Cagliari,Bologna,yes
+2026-10-24,14823,4893415,1638145376,Como,Sassuolo,2-0,FT,24.10,/tm_fixture/serie_a-como-sassuolo/4893415/,Como,Sassuolo,yes
+2026-10-25,14830,4893422,1638210553,Udinese,AC Milan,0-2,FT,25.10,/tm_fixture/serie_a-udinese-ac_milan/4893422/,Udinese,Milan,no_change
+2026-10-25,14827,4893419,1638204459,Lecce,Juventus,0-2,FT,25.10,/tm_fixture/serie_a-lecce-juventus/4893419/,Lecce,Juventus,no_change
+2026-10-25,14821,4893413,1638204458,Atalanta,Frosinone,4-4,FT,25.10,/tm_fixture/serie_a-atalanta-frosinone/4893413/,Atalanta,Frosinone,no_change
+2026-10-25,14824,4893416,1638204681,Genoa,Venezia,1-0,FT,25.10,/tm_fixture/serie_a-genoa-venezia/4893416/,Genoa,Venezia,no_change
+2026-10-25,14825,4893417,1638210552,Inter,Fiorentina,2-1,FT,25.10,/tm_fixture/serie_a-inter-fiorentina/4893417/,Inter,Fiorentina,no_change
+2026-10-27,14837,4893429,1638336759,Roma,Cagliari,4-2,FT,27.10,/tm_fixture/serie_a-roma-cagliari/4893429/,Roma,Cagliari,yes
+2026-10-27,14839,4893431,1638336967,Torino,Como,1-3,FT,27.10,/tm_fixture/serie_a-torino-como/4893431/,Torino,Como,yes
+2026-10-27,14838,4893430,1638325416,Sassuolo,Lazio,2-6,FT,27.10,/tm_fixture/serie_a-sassuolo-lazio/4893430/,Sassuolo,Lazio,yes
+2026-10-28,14833,4893425,1638406809,Genoa,Juventus,2-0,FT,28.10,/tm_fixture/serie_a-genoa-juventus/4893425/,Genoa,Juventus,no_change
+2026-10-28,14835,4893427,1638405864,Monza,Napoli,1-4,FT,28.10,/tm_fixture/serie_a-monza-napoli/4893427/,Monza,Napoli,no_change
+2026-10-28,14834,4893426,1638397751,AC Milan,Bologna,2-4,FT,28.10,/tm_fixture/serie_a-ac_milan-bologna/4893426/,Milan,Bologna,no_change
+2026-10-28,14836,4893428,1638394790,Parma,Udinese,0-0,FT,28.10,/tm_fixture/serie_a-parma-udinese/4893428/,Parma,Udinese,no_change
+2026-10-28,14840,4893432,1638397752,Venezia,Inter,0-2,FT,28.10,/tm_fixture/serie_a-venezia-inter/4893432/,Venezia,Inter,no_change
+2026-10-29,14831,4893423,1638466665,Fiorentina,Atalanta,2-2,FT,29.10,/tm_fixture/serie_a-fiorentina-atalanta/4893423/,Fiorentina,Atalanta,yes
+2026-10-29,14832,4893424,1638461221,Frosinone,Lecce,5-1,FT,29.10,/tm_fixture/serie_a-frosinone-lecce/4893424/,Frosinone,Lecce,yes
+2026-10-31,14848,4893440,1638694277,AC Milan,Inter,3-1,FT,31.10,/tm_fixture/serie_a-ac_milan-inter/4893440/,Milan,Inter,yes
+2026-10-31,14850,4893442,1638693702,Udinese,Roma,2-5,FT,31.10,/tm_fixture/serie_a-udinese-roma/4893442/,Udinese,Roma,yes
+2026-10-31,14842,4893434,1638667014,Bologna,Monza,2-1,FT,31.10,/tm_fixture/serie_a-bologna-monza/4893434/,Bologna,Monza,yes
+2026-11-01,14845,4893437,1638748167,Juventus,Napoli,2-0,FT,01.11,/tm_fixture/serie_a-juventus-napoli/4893437/,Juventus,Napoli,no_change
+2026-11-01,14847,4893439,1638745634,Lecce,Genoa,1-2,FT,01.11,/tm_fixture/serie_a-lecce-genoa/4893439/,Lecce,Genoa,no_change
+2026-11-01,14846,4893438,1638738292,Lazio,Cagliari,2-1,FT,01.11,/tm_fixture/serie_a-lazio-cagliari/4893438/,Lazio,Cagliari,no_change
+2026-11-01,14844,4893436,1638738291,Frosinone,Torino,2-0,FT,01.11,/tm_fixture/serie_a-frosinone-torino/4893436/,Frosinone,Torino,no_change
+2026-11-01,14843,4893435,1638721281,Como,Venezia,1-0,FT,01.11,/tm_fixture/serie_a-como-venezia/4893435/,Como,Venezia,no_change
+2026-11-02,14841,4893433,1638781212,Atalanta,Parma,0-3,FT,02.11,/tm_fixture/serie_a-atalanta-parma/4893433/,Atalanta,Parma,yes
+2026-11-02,14849,4893441,1638771049,Sassuolo,Fiorentina,2-4,FT,02.11,/tm_fixture/serie_a-sassuolo-fiorentina/4893441/,Sassuolo,Fiorentina,yes
+2026-11-06,14860,4893452,1639104528,Venezia,Udinese,2-1,FT,06.11,/tm_fixture/serie_a-venezia-udinese/4893452/,Venezia,Udinese,yes
+2026-11-07,14858,4893450,1639222235,Roma,Sassuolo,3-0,FT,07.11,/tm_fixture/serie_a-roma-sassuolo/4893450/,Roma,Sassuolo,yes
+2026-11-07,14857,4893449,1639212069,Parma,Bologna,1-2,FT,07.11,/tm_fixture/serie_a-parma-bologna/4893449/,Parma,Bologna,yes
+2026-11-07,14851,4893443,1639179840,Cagliari,Frosinone,1-0,FT,07.11,/tm_fixture/serie_a-cagliari-frosinone/4893443/,Cagliari,Frosinone,yes
+2026-11-07,14859,4893451,1639183612,Torino,Lecce,1-1,FT,07.11,/tm_fixture/serie_a-torino-lecce/4893451/,Torino,Lecce,yes
+2026-11-08,14852,4893444,1639273758,Fiorentina,Juventus,2-2,FT,08.11,/tm_fixture/serie_a-fiorentina-juventus/4893444/,Fiorentina,Juventus,no_change
+2026-11-08,14854,4893446,1639275269,Inter,Como,2-0,FT,08.11,/tm_fixture/serie_a-inter-como/4893446/,Inter,Como,no_change
+2026-11-08,14853,4893445,1639261670,Genoa,AC Milan,1-2,FT,08.11,/tm_fixture/serie_a-genoa-ac_milan/4893445/,Genoa,Milan,no_change
+2026-11-08,14855,4893447,1639261671,Monza,Atalanta,0-1,FT,08.11,/tm_fixture/serie_a-monza-atalanta/4893447/,Monza,Atalanta,no_change
+2026-11-08,14856,4893448,1639256584,Napoli,Lazio,1-1,FT,08.11,/tm_fixture/serie_a-napoli-lazio/4893448/,Napoli,Lazio,no_change
+2026-11-21,14868,4893460,1639796564,Napoli,Torino,1-0,FT,21.11,/tm_fixture/serie_a-napoli-torino/4893460/,Napoli,Torino,yes
+2026-11-21,14869,4893461,1639791232,Parma,Roma,1-5,FT,21.11,/tm_fixture/serie_a-parma-roma/4893461/,Parma,Roma,yes
+2026-11-21,14863,4893455,1639795958,Como,Cagliari,2-0,FT,21.11,/tm_fixture/serie_a-como-cagliari/4893455/,Como,Cagliari,yes
+2026-11-21,14865,4893457,1639791231,Lazio,Lecce,3-0,FT,21.11,/tm_fixture/serie_a-lazio-lecce/4893457/,Lazio,Lecce,yes
+2026-11-22,14861,4893453,1639795959,Atalanta,Inter,4-4,FT,22.11,/tm_fixture/serie_a-atalanta-inter/4893453/,Atalanta,Inter,no_change
+2026-11-22,14866,4893458,1639796547,AC Milan,Frosinone,5-1,FT,22.11,/tm_fixture/serie_a-ac_milan-frosinone/4893458/,Milan,Frosinone,no_change
+2026-11-22,14862,4893454,1639796546,Bologna,Udinese,1-1,FT,22.11,/tm_fixture/serie_a-bologna-udinese/4893454/,Bologna,Udinese,no_change
+2026-11-22,14870,4893462,1639791234,Sassuolo,Genoa,0-2,FT,22.11,/tm_fixture/serie_a-sassuolo-genoa/4893462/,Sassuolo,Genoa,no_change
+2026-11-22,14864,4893456,1639791229,Juventus,Venezia,4-0,FT,22.11,/tm_fixture/serie_a-juventus-venezia/4893456/,Juventus,Venezia,no_change
