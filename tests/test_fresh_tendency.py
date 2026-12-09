@@ -183,16 +183,23 @@ def _attach_snapshot(ev):
     return ev
 
 
-def test_block_without_snapshot_keeps_base_odds_only():
+def test_block_without_snapshot_uses_deviation_fallback():
+    # Сигнал есть; снимков нет → fallback «По отклонениям серии», не пустой хвост.
     events = [_ok(1, "2026-09-01", 3.0), _ok(2, "2026-09-08", 4.0)]
     block = ft.fresh_block(events, 1, 2)
     assert block["home"]["signal"] is True
-    assert block["rangeReady"] is False
+    assert block["rangeReady"] is True
     assert block["rangeAvailable"] is False
     assert block["range"] is None
-    assert block["home"]["adjustment"] is None
+    adj = block["home"]["adjustment"]
+    assert adj is not None
+    assert adj["method"] == ft.RANGE_METHOD_DEVIATION
+    assert adj["label"] == ft.RANGE_LABEL_DEVIATION
+    # closing−our = −dev: −3 … −4
+    assert abs(adj["lo"] - (-4.0)) < 1e-9
+    assert abs(adj["hi"] - (-3.0)) < 1e-9
     assert block["canReproduceHistory"] is False
-    assert "базовый кэф" in block["rangeReason"]
+    assert "отклонениям" in block["rangeReason"]
     assert any(m["inSeries"] for m in block["home"]["matches"])
 
 
@@ -213,6 +220,7 @@ def test_two_reproducible_snapshots_give_strength_bounds():
     assert block["rangeReady"] is True
     adj = block["home"]["adjustment"]
     assert adj is not None
+    assert adj["method"] == ft.RANGE_METHOD_STRENGTH
     # dev 3 → p=0.43, target 0.40, δ=-0.12; dev 4 → p=0.44, δ=-0.16
     assert abs(adj["lo"] - (-0.16)) < 1e-9
     assert abs(adj["hi"] - (-0.12)) < 1e-9
@@ -232,18 +240,172 @@ def test_missing_closing_skipped_for_range_when_snapshots_ok():
     assert block["home"]["adjustment"]["matchIds"] == [1, 3]
 
 
-def test_snapshot_gap_cannot_be_skipped_for_the_range():
-    # newest match has ideal+closing but no reproducible snapshot → range series dies
+def test_snapshot_gap_skipped_for_strength_keeps_signal():
+    # newest without snapshot: остаётся в сигнале; strength берёт два старых снимка
     old = _attach_snapshot(_ok(1, "2026-09-01", 4.0))
     mid = _attach_snapshot(_ok(2, "2026-09-08", 4.0))
     newest = _ok(3, "2026-09-15", 4.0)
     block = ft.fresh_block([old, mid, newest], 1, 2)
     assert block["home"]["signal"] is True
-    assert block["rangeReady"] is False
-    assert block["home"]["adjustment"] is None
-    # hole is older bare ideal: the fresh two snapshots still bound the range
+    assert block["home"]["length"] == 3
+    assert block["rangeReady"] is True
+    adj = block["home"]["adjustment"]
+    assert adj["method"] == ft.RANGE_METHOD_STRENGTH
+    assert adj["matchIds"] == [1, 2]
+    # один снимок + один без → strength нет, fallback по всей серии сигнала
+    only_one = _attach_snapshot(_ok(1, "2026-09-01", 4.0))
+    bare = _ok(2, "2026-09-08", 4.0)
+    block2 = ft.fresh_block([only_one, bare], 1, 2)
+    assert block2["home"]["signal"] is True
+    assert block2["home"]["adjustment"]["method"] == ft.RANGE_METHOD_DEVIATION
+    assert set(block2["home"]["adjustment"]["matchIds"]) == {1, 2}
+    # older bare + two fresh snapshots → strength на двух свежих
     newest_ok = _attach_snapshot(_ok(3, "2026-09-15", 4.0))
-    bare = _ok(1, "2026-09-01", 4.0)
-    block2 = ft.fresh_block([bare, mid, newest_ok], 1, 2)
-    assert block2["rangeReady"] is True
-    assert block2["home"]["adjustment"]["matchIds"] == [2, 3]
+    bare_old = _ok(1, "2026-09-01", 4.0)
+    mid_ok = _attach_snapshot(_ok(2, "2026-09-08", 4.0))
+    block3 = ft.fresh_block([bare_old, mid_ok, newest_ok], 1, 2)
+    assert block3["rangeReady"] is True
+    assert block3["home"]["adjustment"]["method"] == ft.RANGE_METHOD_STRENGTH
+    assert block3["home"]["adjustment"]["matchIds"] == [2, 3]
+
+
+def test_madrid_fallback_deviation_example():
+    """Anna: Δ −4.14…−6.05, base П2 71.7% → 75.84–77.75% → 1.25–1.28 @ 3%."""
+    # Real Madrid away/home mix; our−closing negative → рынок выше нас
+    rows = [
+        ("2026-10-01", -6.05),
+        ("2026-10-08", -4.32),
+        ("2026-10-15", -5.51),
+        ("2026-10-22", -4.14),
+    ]
+    events = []
+    for i, (date, dev) in enumerate(rows, start=1):
+        # team 35 always away so win uses p2
+        ev = _ok(i, date, 0.0, home=99, away=35)
+        # rebuild p so away-win Δ = dev
+        p_m = [0.20, 0.20, 0.60]
+        p_o = [0.20, 0.20, 0.60 + dev / 100.0]
+        s = sum(p_o)
+        p_o = [x / s for x in p_o]
+        # exact win_dev on away
+        target_po2 = p_m[2] + dev / 100.0
+        rest = 1.0 - target_po2
+        p_o = [rest * 0.5, rest * 0.5, target_po2]
+        ev["pO"] = p_o
+        ev["pM"] = p_m
+        ev["homeTeam"] = "Opp"
+        ev["awayTeam"] = "Real Madrid"
+        events.append(ev)
+    # hole at the end — skip, series keeps four
+    events.append(_gap(99, "2026-10-29", "missing_closing"))
+    events[-1]["homeTeamId"] = 99
+    events[-1]["awayTeamId"] = 35
+    events[-1]["awayTeam"] = "Real Madrid"
+
+    block = ft.fresh_block(events, 21, 35)
+    side = block["away"]
+    assert side["signal"] is True
+    assert side["direction"] == -1
+    assert side["length"] == 4
+    adj = side["adjustment"]
+    assert adj["method"] == ft.RANGE_METHOD_DEVIATION
+    assert adj["label"] == "По отклонениям серии"
+    # closing−our = −dev → +4.14 … +6.05
+    assert abs(adj["lo"] - 4.14) < 1e-9
+    assert abs(adj["hi"] - 6.05) < 1e-9
+
+    base_p2 = 0.717
+    p_lo, p_hi = ft.apply_deviation_pp(base_p2, adj["lo"], adj["hi"])
+    assert abs(p_lo - 0.7584) < 1e-9
+    assert abs(p_hi - 0.7775) < 1e-9
+    k_lo = ft.odds_from_prob(p_hi, 0.03)  # higher p → lower odds
+    k_hi = ft.odds_from_prob(p_lo, 0.03)
+    assert abs(k_lo - 1.25) < 0.01
+    assert abs(k_hi - 1.28) < 0.01
+
+
+def test_signal_ignores_replay_ok_gate():
+    # Два идеала без снимка — сигнал есть; snapshot не гейтит.
+    events = [_ok(1, "2026-09-01", -2.5), _ok(2, "2026-09-08", -3.0)]
+    for ev in events:
+        ev["replayOk"] = False
+    series = ft.active_series(ft.team_timeline(events, 1))
+    assert series["active"] is True
+    assert series["length"] == 2
+
+
+def test_history_both_directions_beats_season_bias():
+    # Серия +, затем серия − → пояснение «в разные стороны», без сезонной доли.
+    events = [
+        _ok(1, "2026-09-01", 3.0),
+        _ok(2, "2026-09-08", 3.2),
+        _ok(3, "2026-09-15", -3.5),
+        _ok(4, "2026-09-22", -3.1),
+        _ok(5, "2026-09-29", -3.0),
+        _ok(6, "2026-10-06", -2.5),
+        _ok(7, "2026-10-13", -2.2),
+        _ok(8, "2026-10-20", -2.1),
+        _ok(9, "2026-10-27", -2.4),
+        _ok(10, "2026-11-03", -2.0),
+    ]
+    block = ft.fresh_block(events, 1, 2)
+    note = block["home"]["historyNote"]
+    assert note is not None
+    assert note["kind"] == ft.HISTORY_BOTH
+    assert "разные стороны" in note["text"]
+    assert "Показать матчи" in note["text"]
+    assert len(note["series"]) >= 2
+    # newest series first
+    assert note["series"][0]["direction"] == -1
+    assert block["historyNotes"]
+    # нет сезонной доли рядом
+    assert note["kind"] != ft.HISTORY_BIAS
+
+
+def test_history_season_bias_not_a_series():
+    # 9/10 |Δ|>1 в одну сторону, один в допуске — доля есть, активной серии нет.
+    events = [_ok(i, f"2026-09-{i:02d}", -3.0) for i in range(1, 10)]
+    events.append(_ok(10, "2026-09-10", -0.5))  # tolerance ends series + counts in denom
+    block = ft.fresh_block(events, 1, 2)
+    assert block["home"]["signal"] is False
+    assert block["home"]["adjustment"] is None
+    note = block["home"]["historyNote"]
+    assert note["kind"] == ft.HISTORY_BIAS
+    assert "9 из 10" in note["text"]
+    assert "выше нас" in note["text"]
+    assert block["rangeReady"] is False
+
+
+def test_history_interrupted_series_alaves_style():
+    # +3.20, +2.34, затем −2.69 → серия из 2 прервалась; новый сигнал не набирает 2.
+    events = [
+        _ok(1, "2026-09-01", 0.33),
+        _ok(2, "2026-09-08", 3.20),
+        _ok(3, "2026-09-15", 2.34),
+        _ok(4, "2026-09-22", -2.69),
+    ]
+    events[0]["awayTeam"] = "Sevilla"
+    events[1]["awayTeam"] = "Deportivo"
+    events[2]["awayTeam"] = "Real Madrid"
+    events[3]["awayTeam"] = "Espanyol"
+    for ev in events:
+        ev["homeTeam"] = "Alaves"
+    block = ft.fresh_block(events, 1, 2)
+    assert block["home"]["signal"] is False
+    note = block["home"]["historyNote"]
+    assert note is not None
+    assert note["kind"] == ft.HISTORY_INTERRUPT
+    assert "Серия из 2 матчей прервалась против Espanyol" in note["text"]
+    assert "Alaves" in note["text"]
+    assert "2,69" in note["text"]
+    assert "выше нас" in note["text"]
+
+
+def test_tendency_odds_only_when_active_series_and_fork():
+    # Нет активной серии → нет adjustment / rangeReady, даже если история есть.
+    events = [_ok(1, "2026-09-01", 3.0), _ok(2, "2026-09-08", -3.0)]
+    block = ft.fresh_block(events, 1, 2)
+    assert block["home"]["signal"] is False
+    assert block["home"]["adjustment"] is None
+    assert block["rangeReady"] is False
+    assert block["adjustments"]["home"] is None

@@ -10844,7 +10844,7 @@ bash scripts/update_and_serve.sh --start</div>
       }
       return `<span class="trends-rec" title="${title}"><span class="trends-rec-lbl">${label}</span>н/д</span>`;
     }
-    /** 2.08 (R 2.15 · B 2.20) и, отдельно, свежая тенденция, если есть диапазон. */
+    /** 2.08 (R 2.15 · B 2.20). Свежая тенденция — отдельная 3-я строка таблицы, не суффикс. */
     function trendsLineOddsHtml(baseOdds, both, outcome){
       const base = (baseOdds > 1) ? Number(baseOdds).toFixed(2) : '—';
       const have = trendsLastResult && (trendsLastResult.ridge || trendsLastResult.bayesian);
@@ -10854,9 +10854,7 @@ bash scripts/update_and_serve.sh --start</div>
         const b = trendsPointBit('B', both && both.bayes, baseOdds, 'Байес: точка по ê (не края intervalPred), та же маржа.');
         core = `${base} <span class="trends-rec-wrap">(${r} · ${b})</span>`;
       }
-      const ft = trendsLastResult && trendsLastResult.freshTendency;
-      const band = ft && ft.rangeAvailable && ft.range ? ft.range[outcome] : null;
-      return core + bt5OddsSuffix(baseOdds, band);
+      return core;
     }
     function bt5ScenarioOdds(p, useM, mg){
       if (!(p > 0) || !isFinite(Number(p))) return null;
@@ -10871,14 +10869,32 @@ bash scripts/update_and_serve.sh --start</div>
         ? { hw: Number(w.favorite), aw: dog }
         : { hw: dog, aw: Number(w.favorite) };
     }
-    /** min/max δ серии → сценарии на копии текущей модели, кэф с маржой базовой линии. */
-    function bt5EnsureOddsRange(ft, useM, mg, baseHomeOdds, baseAwayOdds){
-      if (!ft || !ft.rangeReady || !gmModelLegacy || !gmModelLegacy.st) {
+    function bt5AdjMethod(adj){
+      return adj && adj.method ? String(adj.method) : '';
+    }
+    function bt5DeviationWinBand(adj, baseP, useM, mg){
+      if (!adj || bt5AdjMethod(adj) !== 'deviation') return null;
+      const base = Number(baseP);
+      const loPp = Number(adj.lo), hiPp = Number(adj.hi);
+      if (![base, loPp, hiPp].every(Number.isFinite) || !(base > 0)) return null;
+      const pLo = base + loPp / 100;
+      const pHi = base + hiPp / 100;
+      const o1 = bt5ScenarioOdds(pLo, useM, mg);
+      const o2 = bt5ScenarioOdds(pHi, useM, mg);
+      const vals = [o1, o2].filter(x => x > 1 && isFinite(x));
+      if (!vals.length) return null;
+      return { lo: Math.min.apply(null, vals), hi: Math.max.apply(null, vals), method: 'deviation', label: adj.label || 'По отклонениям серии' };
+    }
+    /** Primary: min/max δ → сценарии на копии модели. Fallback: Δп.п. только в колонку победы команды. */
+    function bt5EnsureOddsRange(ft, useM, mg, baseHomeOdds, baseAwayOdds, baseP1, baseP2){
+      if (!ft || !ft.rangeReady) {
         if (ft) { ft.range = null; ft.rangeAvailable = false; }
         return;
       }
       const picked = (typeof goalPredSelectedTeams === 'function') ? goalPredSelectedTeams() : null;
-      if (!picked) {
+      const hAdj = ft.adjustments && ft.adjustments.home;
+      const aAdj = ft.adjustments && ft.adjustments.away;
+      if (!hAdj && !aAdj) {
         ft.range = null;
         ft.rangeAvailable = false;
         return;
@@ -10887,86 +10903,129 @@ bash scripts/update_and_serve.sh --start</div>
         neutral: !!(document.getElementById('goalNeutral') && document.getElementById('goalNeutral').checked),
         derby: !!(document.getElementById('goalDerby') && document.getElementById('goalDerby').checked),
       };
-      const sig = [picked.homeId, picked.awayId, useM ? 1 : 0, Number(mg) || 0, opt.neutral ? 1 : 0, opt.derby ? 1 : 0].join('|');
+      const p1 = (baseP1 != null && isFinite(Number(baseP1))) ? Number(baseP1) : (lastLine1x2Snap && lastLine1x2Snap.p1);
+      const p2 = (baseP2 != null && isFinite(Number(baseP2))) ? Number(baseP2) : (lastLine1x2Snap && lastLine1x2Snap.p2);
+      const sig = [
+        picked ? picked.homeId : '',
+        picked ? picked.awayId : '',
+        useM ? 1 : 0, Number(mg) || 0,
+        opt.neutral ? 1 : 0, opt.derby ? 1 : 0,
+        p1, p2,
+        hAdj ? [hAdj.method, hAdj.lo, hAdj.hi].join(':') : '',
+        aAdj ? [aAdj.method, aAdj.lo, aAdj.hi].join(':') : '',
+      ].join('|');
       if (ft._rangeSig === sig && ft.range) return;
-      const hAdj = ft.adjustments && ft.adjustments.home;
-      const aAdj = ft.adjustments && ft.adjustments.away;
-      if (!hAdj && !aAdj) {
-        ft.range = null;
-        ft.rangeAvailable = false;
-        return;
-      }
+
       ft.range = null;
       ft.rangeAvailable = false;
-      const homeIsFav = Number(baseHomeOdds) <= Number(baseAwayOdds);
-      const favOdds = homeIsFav ? Number(baseHomeOdds) : Number(baseAwayOdds);
-      const clearMax = Number(ft.clearFavoriteMaxOdds) || 1.50;
-      let eqOdds = null;
-      try {
-        const ratings = gmModelLegacy.st.ratings || {};
-        const ids = Object.keys(ratings);
-        if (ids.length >= 2 && favOdds > clearMax + 1e-9){
-          const mean = ids.reduce((s, k) => s + Number(ratings[k]), 0) / ids.length;
-          const shifts = {};
-          const hk = bt5MapKey(ratings, picked.homeId);
-          const ak = bt5MapKey(ratings, picked.awayId);
-          if (hk != null) shifts[hk] = mean - Number(ratings[hk]);
-          if (ak != null) shifts[ak] = mean - Number(ratings[ak]);
-          const eq = gmPredictShifted(gmModelLegacy, picked.homeId, picked.awayId, { neutral: opt.neutral, derby: false }, shifts);
-          eqOdds = homeIsFav ? bt5ScenarioOdds(eq.markets.p1, useM, mg) : bt5ScenarioOdds(eq.markets.p2, useM, mg);
-        }
-      } catch (_e) { eqOdds = null; }
-      let cat = 'equal';
-      if (favOdds <= clearMax + 1e-9) cat = 'clear';
-      else if (eqOdds != null && isFinite(eqOdds) && favOdds < eqOdds - 1e-6) cat = 'moderate';
-      const w = bt5WeightsFor(ft, cat, homeIsFav);
-      const hVals = hAdj ? [Number(hAdj.lo), Number(hAdj.hi)] : [0];
-      const aVals = aAdj ? [Number(aAdj.lo), Number(aAdj.hi)] : [0];
-      const bag = { home: [], draw: [], away: [] };
-      const seen = {};
-      try {
-        hVals.forEach(hd => {
-          aVals.forEach(ad => {
-            const key = hd.toFixed(6) + '|' + ad.toFixed(6);
-            if (seen[key]) return;
-            seen[key] = true;
-            const pred = gmPredictStrengthShift(
-              gmModelLegacy, picked.homeId, picked.awayId, opt, hd * w.hw, ad * w.aw
-            );
-            bag.home.push(bt5ScenarioOdds(pred.markets.p1, useM, mg));
-            bag.draw.push(bt5ScenarioOdds(pred.markets.px, useM, mg));
-            bag.away.push(bt5ScenarioOdds(pred.markets.p2, useM, mg));
+      ft.rangeCategory = null;
+      const range = { home: null, draw: null, away: null };
+      const hMethod = bt5AdjMethod(hAdj);
+      const aMethod = bt5AdjMethod(aAdj);
+      const strengthH = hMethod === 'strength' ? hAdj : null;
+      const strengthA = aMethod === 'strength' ? aAdj : null;
+
+      if ((strengthH || strengthA) && picked && gmModelLegacy && gmModelLegacy.st) {
+        const homeIsFav = Number(baseHomeOdds) <= Number(baseAwayOdds);
+        const favOdds = homeIsFav ? Number(baseHomeOdds) : Number(baseAwayOdds);
+        const clearMax = Number(ft.clearFavoriteMaxOdds) || 1.50;
+        let eqOdds = null;
+        try {
+          const ratings = gmModelLegacy.st.ratings || {};
+          const ids = Object.keys(ratings);
+          if (ids.length >= 2 && favOdds > clearMax + 1e-9){
+            const mean = ids.reduce((s, k) => s + Number(ratings[k]), 0) / ids.length;
+            const shifts = {};
+            const hk = bt5MapKey(ratings, picked.homeId);
+            const ak = bt5MapKey(ratings, picked.awayId);
+            if (hk != null) shifts[hk] = mean - Number(ratings[hk]);
+            if (ak != null) shifts[ak] = mean - Number(ratings[ak]);
+            const eq = gmPredictShifted(gmModelLegacy, picked.homeId, picked.awayId, { neutral: opt.neutral, derby: false }, shifts);
+            eqOdds = homeIsFav ? bt5ScenarioOdds(eq.markets.p1, useM, mg) : bt5ScenarioOdds(eq.markets.p2, useM, mg);
+          }
+        } catch (_e) { eqOdds = null; }
+        let cat = 'equal';
+        if (favOdds <= clearMax + 1e-9) cat = 'clear';
+        else if (eqOdds != null && isFinite(eqOdds) && favOdds < eqOdds - 1e-6) cat = 'moderate';
+        const w = bt5WeightsFor(ft, cat, homeIsFav);
+        const hVals = strengthH ? [Number(strengthH.lo), Number(strengthH.hi)] : [0];
+        const aVals = strengthA ? [Number(strengthA.lo), Number(strengthA.hi)] : [0];
+        const bag = { home: [], draw: [], away: [] };
+        const seen = {};
+        try {
+          hVals.forEach(hd => {
+            aVals.forEach(ad => {
+              const key = hd.toFixed(6) + '|' + ad.toFixed(6);
+              if (seen[key]) return;
+              seen[key] = true;
+              const pred = gmPredictStrengthShift(
+                gmModelLegacy, picked.homeId, picked.awayId, opt, hd * w.hw, ad * w.aw
+              );
+              bag.home.push(bt5ScenarioOdds(pred.markets.p1, useM, mg));
+              bag.draw.push(bt5ScenarioOdds(pred.markets.px, useM, mg));
+              bag.away.push(bt5ScenarioOdds(pred.markets.p2, useM, mg));
+            });
           });
-        });
-      } catch (_e) {
-        ft.range = null;
-        ft.rangeAvailable = false;
+          const span = (xs) => {
+            const v = xs.filter(x => x > 1 && isFinite(x));
+            if (!v.length) return null;
+            return { lo: Math.min.apply(null, v), hi: Math.max.apply(null, v), method: 'strength' };
+          };
+          range.home = span(bag.home);
+          range.draw = span(bag.draw);
+          range.away = span(bag.away);
+          ft.rangeCategory = cat;
+        } catch (_e) { /* strength path failed; may still have deviation */ }
+      }
+
+      // Fallback Δ: только колонка победы этой команды.
+      if (hMethod === 'deviation') {
+        const band = bt5DeviationWinBand(hAdj, p1, useM, mg);
+        if (band) range.home = band;
+      }
+      if (aMethod === 'deviation') {
+        const band = bt5DeviationWinBand(aAdj, p2, useM, mg);
+        if (band) range.away = band;
+      }
+
+      const any = !!(range.home || range.draw || range.away);
+      if (!any) {
         ft._rangeSig = sig;
         return;
       }
-      const span = (xs) => {
-        const v = xs.filter(x => x > 1 && isFinite(x));
-        if (!v.length) return null;
-        return { lo: Math.min.apply(null, v), hi: Math.max.apply(null, v) };
-      };
-      const range = { home: span(bag.home), draw: span(bag.draw), away: span(bag.away) };
-      if (!range.home || !range.draw || !range.away) return;
       ft.range = range;
       ft.rangeAvailable = true;
       ft._rangeSig = sig;
-      ft.rangeCategory = cat;
     }
-    function bt5OddsSuffix(baseOdds, band){
-      if (!band || band.lo == null || band.hi == null) return '';
+    function bt5RangeArrow(baseOdds, band){
+      if (!band || band.lo == null || band.hi == null) return { arrow: '—', cls: '', text: '—' };
       const lo = Number(band.lo), hi = Number(band.hi), base = Number(baseOdds);
-      if (![lo, hi, base].every(Number.isFinite)) return '';
+      if (![lo, hi, base].every(Number.isFinite)) return { arrow: '—', cls: '', text: '—' };
       let arrow = '';
       let cls = '';
-      if (hi < base - 0.005){ arrow = '↓ '; cls = 'trends-bias-up'; }
-      else if (lo > base + 0.005){ arrow = '↑ '; cls = 'trends-bias-down'; }
+      if (hi < base - 0.005){ arrow = '↓'; cls = 'trends-bias-up'; }
+      else if (lo > base + 0.005){ arrow = '↑'; cls = 'trends-bias-down'; }
       const a = Math.min(lo, hi).toFixed(2);
       const b = Math.max(lo, hi).toFixed(2);
-      return ` <span class="trends-rec ${cls}" title="Свежая тенденция отдельно от R/B. Весь диапазон ниже базы — зелёная стрелка вниз, весь выше — красная вверх.">(свежая тенденция: ${arrow}${a}–${b})</span>`;
+      return { arrow, cls, text: `${arrow ? arrow + ' ' : ''}${a}–${b}` };
+    }
+    function bt5TendencyCellHtml(baseOdds, band){
+      const info = bt5RangeArrow(baseOdds, band);
+      if (info.text === '—') return '<span class="trends-rec" title="Нет диапазона свежей тенденции">—</span>';
+      const title = (band && band.label)
+        ? String(band.label)
+        : 'Свежая тенденция отдельно от R/B. Весь диапазон ниже базы — ↓, весь выше — ↑.';
+      return `<span class="trends-rec ${info.cls}" title="${escapeHtml(title)}">${escapeHtml(info.text)}</span>`;
+    }
+    function bt5TendencyRowHtml(ft, snap){
+      const kk1 = snap && snap.kk1, kkx = snap && snap.kkx, kk2 = snap && snap.kk2;
+      const range = ft && ft.rangeAvailable && ft.range ? ft.range : null;
+      return `<tr class="bt5-tendency-row">
+        <td class="lbl">Кэфы по свежей тенденции</td>
+        <td class="odds">${bt5TendencyCellHtml(kk1, range && range.home)}</td>
+        <td class="odds">${bt5TendencyCellHtml(kkx, range && range.draw)}</td>
+        <td class="odds">${bt5TendencyCellHtml(kk2, range && range.away)}</td>
+      </tr>`;
     }
     function bt5FmtOdds(o){
       if (!o) return '';
@@ -11053,6 +11112,36 @@ bash scripts/update_and_serve.sh --start</div>
       }
       return 'серии нет';
     }
+    function bt5DirectionLabel(direction){
+      if (direction < 0) return 'рынок выше нас (↓ шансы у нас)';
+      if (direction > 0) return 'рынок ниже нас (↑ шансы у нас)';
+      return 'нет направления';
+    }
+    function bt5RangeMethodLabel(side){
+      if (!side) return 'диапазона нет';
+      if (side.rangeMethodLabel) return String(side.rangeMethodLabel);
+      const adj = side.adjustment;
+      if (adj && adj.label) return String(adj.label);
+      if (adj && adj.method === 'strength') return 'по снимку силы';
+      if (adj && adj.method === 'deviation') return 'По отклонениям серии';
+      if (side.rangeMethod === 'strength') return 'по снимку силы';
+      if (side.rangeMethod === 'deviation') return 'По отклонениям серии';
+      return 'диапазона нет';
+    }
+    function bt5ShowMatchesSummary(ft){
+      const bits = [];
+      ['home', 'away'].forEach(key => {
+        const side = ft && ft[key];
+        if (!side || !side.signal) return;
+        const team = bt5SideTeamName(side, key);
+        const n = Number(side.length) || 0;
+        const dir = bt5DirectionLabel(side.direction);
+        const method = bt5RangeMethodLabel(side);
+        bits.push(`${team}: ${dir}, ${n} матч., ${method}`);
+      });
+      if (!bits.length) return 'Серии нет ни у одной стороны.';
+      return bits.join(' · ');
+    }
     function bt5SideTable(side, roleLabel, roleKey){
       const all = ((side && side.matches) || []).slice();
       // newest → oldest
@@ -11069,6 +11158,9 @@ bash scripts/update_and_serve.sh --start</div>
       const historyRows = withOdds.filter(m => !signalIds.has(Number(m.matchId || 0)));
       const team = bt5SideTeamName(side, roleKey);
       const conclusion = bt5SideConclusion(side);
+      const meta = side && side.signal
+        ? `${escapeHtml(team)} · ${escapeHtml(bt5DirectionLabel(side.direction))} · ${Number(side.length) || 0} · ${escapeHtml(bt5RangeMethodLabel(side))}`
+        : `${escapeHtml(team)} · серии нет`;
       const signalBlock = side && side.signal && signalRows.length
         ? bt5MatchTable(signalRows, 'Нет матчей серии')
         : (side && side.signal
@@ -11080,6 +11172,7 @@ bash scripts/update_and_serve.sh --start</div>
       return `<div class="bt5-side">
         <div class="bt5-side-head">${escapeHtml(team)} <span class="bt5-side-role">(${escapeHtml(roleLabel)})</span></div>
         <p class="bt5-side-conclusion">${escapeHtml(conclusion)}</p>
+        <p class="hint" style="margin:0 0 6px">${meta}</p>
         ${signalBlock}
         ${histBlock}
       </div>`;
@@ -11089,8 +11182,72 @@ bash scripts/update_and_serve.sh --start</div>
       const hSig = !!(ft.home && ft.home.signal);
       const aSig = !!(ft.away && ft.away.signal);
       if (ft.rangeAvailable && ft.range) return 'диапазон на линии';
+      if (ft.rangeReady) return 'диапазон готов (нужна линия)';
       if (hSig || aSig) return 'сигнал есть, диапазона нет';
       return 'серии нет';
+    }
+    function bt5HistoryMarket(dir){
+      if (dir < 0) return 'выше нас';
+      if (dir > 0) return 'ниже нас';
+      return '';
+    }
+    function bt5HistorySeriesDetails(note){
+      const series = (note && note.series) || [];
+      if (!series.length) return '';
+      const items = series.map((s, idx) => {
+        const n = Number(s.length) || 0;
+        const market = bt5HistoryMarket(s.direction);
+        const ids = (s.matches || []).map(m => {
+          const d = m.devPp != null && isFinite(Number(m.devPp))
+            ? `${Number(m.devPp) > 0 ? '+' : ''}${Number(m.devPp).toFixed(2)}`
+            : '';
+          return `${escapeHtml(m.date || '')} vs ${escapeHtml(m.opponent || '')}${d ? ' (Δ ' + d + ')' : ''}`;
+        }).join('; ');
+        let br = '';
+        if (s.breaker){
+          const b = s.breaker;
+          const bd = b.devPp != null && isFinite(Number(b.devPp))
+            ? `${Number(b.devPp) > 0 ? '+' : ''}${Number(b.devPp).toFixed(2)}`
+            : '';
+          br = ` · обрыв: ${escapeHtml(b.date || '')} vs ${escapeHtml(b.opponent || '')}${bd ? ' (Δ ' + bd + ')' : ''}`;
+        } else if (s.activeTail){
+          br = ' · активный хвост';
+        }
+        return `<li><b>Серия ${idx + 1}</b> (${n}, рынок ${escapeHtml(market)}): ${ids}${br}</li>`;
+      }).join('');
+      return `<div class="bt5-hist-series"><div class="bt5-hist-title">Серии (новые → старые)</div><ol style="margin:4px 0 8px 18px;padding:0">${items}</ol></div>`;
+    }
+    function bt5CollectHistoryNotes(ft){
+      const notes = (ft && ft.historyNotes) || [];
+      if (notes.length) return notes;
+      const fromSides = [];
+      ['home', 'away'].forEach(key => {
+        const side = ft && ft[key];
+        if (side && side.historyNote) fromSides.push(side.historyNote);
+      });
+      return fromSides;
+    }
+    function bt5HistoryNotesHtml(ft){
+      const list = bt5CollectHistoryNotes(ft);
+      if (!list.length) return '';
+      const blocks = list.map(note => {
+        const team = escapeHtml((note && note.teamName) || '');
+        const text = escapeHtml((note && note.text) || '');
+        // Для both_directions полный список серий — внутри «Показать матчи».
+        return `<div class="bt5-history-item"><p class="bt5-side-conclusion" style="margin:0 0 4px">${team ? '<b>' + team + '</b> · ' : ''}${text}</p></div>`;
+      }).join('');
+      return `<div class="bt5-history-notes">
+        <div class="bt5-hist-title">Пояснения к истории тенденций</div>
+        ${blocks}
+      </div>`;
+    }
+    function bt5HistoryInsideMatchesHtml(ft){
+      const list = bt5CollectHistoryNotes(ft).filter(n => n && n.kind === 'both_directions');
+      if (!list.length) return '';
+      return list.map(note => {
+        const team = escapeHtml((note && note.teamName) || '');
+        return `<div class="bt5-history-series-block">${team ? `<div class="bt5-side-head">${team}</div>` : ''}${bt5HistorySeriesDetails(note)}</div>`;
+      }).join('');
     }
     function bt5DetailsHtml(ft, probe){
       if (!ft) return '<p class="hint">Свежая тенденция появится после «Рассчитать тенденции».</p>';
@@ -11098,10 +11255,16 @@ bash scripts/update_and_serve.sh --start</div>
       const probeTxt = !probe ? '' : (probe.canShift
         ? `Калькулятор временно сдвигает силу команды (проба ΔП1=${Number(probe.deltaP1).toFixed(4)}). `
         : `Сдвиг силы не подтвердился${probe.reason ? ': ' + probe.reason : ''}. `);
+      const summary = bt5ShowMatchesSummary(ft);
+      const history = bt5HistoryNotesHtml(ft);
+      const seriesInDetails = bt5HistoryInsideMatchesHtml(ft);
       return `<p class="hint">Свежая тенденция: ${escapeHtml(status)}.</p>
+      ${history}
       <details class="trends-matches">
         <summary>Показать матчи</summary>
+        <p class="hint" style="margin:6px 0">${escapeHtml(summary)}</p>
         <p class="hint" style="margin:6px 0">${probeTxt}${escapeHtml(ft.rangeReason || '')}</p>
+        ${seriesInDetails}
         <div class="bt5-sides">
           ${bt5SideTable(ft.home, 'хозяева', 'home')}
           ${bt5SideTable(ft.away, 'гости', 'away')}
@@ -11113,7 +11276,7 @@ bash scripts/update_and_serve.sh --start</div>
       if (!el) return;
       const ft = trendsLastResult && trendsLastResult.freshTendency;
       const snap = lastLine1x2Snap;
-      if (snap && ft) bt5EnsureOddsRange(ft, snap.useM, snap.mg, snap.kk1, snap.kk2);
+      if (snap && ft) bt5EnsureOddsRange(ft, snap.useM, snap.mg, snap.kk1, snap.kk2, snap.p1, snap.p2);
       const picked = (typeof goalPredSelectedTeams === 'function') ? goalPredSelectedTeams() : null;
       const opt = {
         neutral: !!(document.getElementById('goalNeutral') && document.getElementById('goalNeutral').checked),
@@ -11121,6 +11284,21 @@ bash scripts/update_and_serve.sh --start</div>
       };
       const probe = (picked && gmModelLegacy) ? bt5ShiftProbe(gmModelLegacy, picked.homeId, picked.awayId, opt) : null;
       el.innerHTML = bt5DetailsHtml(ft, probe);
+      bt5PatchTendencyRow();
+    }
+    function bt5PatchTendencyRow(){
+      const table = document.querySelector('#goalOut .goal-predict-table--1x2');
+      if (!table || !table.tBodies || !table.tBodies[0]) return;
+      const snap = lastLine1x2Snap;
+      const ft = trendsLastResult && trendsLastResult.freshTendency;
+      if (snap && ft) bt5EnsureOddsRange(ft, snap.useM, snap.mg, snap.kk1, snap.kk2, snap.p1, snap.p2);
+      let row = table.querySelector('tr.bt5-tendency-row');
+      const html = bt5TendencyRowHtml(ft, snap || {});
+      if (row) {
+        row.outerHTML = html;
+      } else {
+        table.tBodies[0].insertAdjacentHTML('beforeend', html);
+      }
     }
     function trendsPatchLineOddsRanges(){
       if (!lastLine1x2Snap) return;
@@ -11132,7 +11310,7 @@ bash scripts/update_and_serve.sh --start</div>
       if (cells.length < 3) return;
       const snap = lastLine1x2Snap;
       const ft = trendsLastResult && trendsLastResult.freshTendency;
-      bt5EnsureOddsRange(ft, snap.useM, snap.mg, snap.kk1, snap.kk2);
+      bt5EnsureOddsRange(ft, snap.useM, snap.mg, snap.kk1, snap.kk2, snap.p1, snap.p2);
       const r1 = trendsRecOddsBoth(snap.p1, 'HOME', snap.useM, snap.mg);
       const rx = trendsRecOddsBoth(snap.px, 'DRAW', snap.useM, snap.mg);
       const r2 = trendsRecOddsBoth(snap.p2, 'AWAY', snap.useM, snap.mg);
@@ -13923,7 +14101,7 @@ bash scripts/update_and_serve.sh --start</div>
       const r2 = trendsRecOddsBoth(mk.p2, 'AWAY', useM, mg);
       const hasRec = [r1, rx, r2].some(x => x && (x.ridge || x.bayes));
       const ft = trendsLastResult && trendsLastResult.freshTendency;
-      bt5EnsureOddsRange(ft, useM, mg, kk1, kk2);
+      bt5EnsureOddsRange(ft, useM, mg, kk1, kk2, mk.p1, mk.p2);
       const picked = (typeof goalPredSelectedTeams === 'function') ? goalPredSelectedTeams() : null;
       const opt = {
         neutral: !!(document.getElementById('goalNeutral') && document.getElementById('goalNeutral').checked),
@@ -13971,6 +14149,8 @@ bash scripts/update_and_serve.sh --start</div>
             rangeCategory: ft.rangeCategory || null,
             range: ft.range || null,
             adjustments: ft.adjustments || null,
+            homeMethod: ft.home && ft.home.rangeMethod,
+            awayMethod: ft.away && ft.away.rangeMethod,
           } : null,
           probe,
         });
@@ -13987,9 +14167,10 @@ bash scripts/update_and_serve.sh --start</div>
                 <td class="odds">${trendsLineOddsHtml(kk2, r2, 'away')}</td>
               </tr>
               <tr><td class="lbl">Вероятность</td><td class="prob">${(mk.p1*100).toFixed(1)}%</td><td class="prob">${(mk.px*100).toFixed(1)}%</td><td class="prob">${(mk.p2*100).toFixed(1)}%</td></tr>
+              ${bt5TendencyRowHtml(ft, { kk1, kkx, kk2 })}
             </tbody>
           </table>
-          ${hasRec ? '<div class="hint" style="margin-top:4px">В скобках R/B — точечный кэф (куда двигать). Зелёный — поднять, красный — опустить. Свежая тенденция, если есть серия и диапазон, пишется отдельно. Маржа как у числа слева. Линию не меняет.</div>' : ''}
+          ${hasRec ? '<div class="hint" style="margin-top:4px">В скобках R/B — точечный кэф (куда двигать). Зелёный — поднять, красный — опустить. Свежая тенденция — третья строка таблицы. Маржа как у базы. Линию не меняет.</div>' : ''}
           <div id="bt5FreshBlock">${bt5DetailsHtml(ft, probe).replace('</p>', escapeHtml(catNote) + '</p>')}</div>
         </div>`,
         kk1, kkx, kk2,
