@@ -1,8 +1,8 @@
-"""БТ-5 «Свежая тенденция»: серия отклонений и границы силы по снимку расчёта.
+"""БТ-5 «Свежая тенденция»: серия отклонений и диапазон кэфа.
 
-Диапазон кэфа на линии строится только из подтверждённых матчей серии
-с воспроизводимым calculation_snapshot и closing. Старые идеалы без снимка
-в границы δ не входят.
+Сигнал — по финальной сохранённой вероятности победы vs closing (без маржи);
+snapshot/replayOk сигнал не гейтят. Диапазон: сначала δ из воспроизводимых
+снимков (BT-5 веса); если таких <2 — fallback min/max (closing−our) Δп.п.
 """
 
 from __future__ import annotations
@@ -19,15 +19,23 @@ WEIGHTS: Dict[str, Dict[str, float]] = {
 }
 
 REPLAY_TOL = 1e-3
+RANGE_METHOD_STRENGTH = "strength"
+RANGE_METHOD_DEVIATION = "deviation"
+RANGE_LABEL_DEVIATION = "По отклонениям серии"
 RANGE_REASON_WAIT = (
-    "На линии только базовый кэф: нет двух матчей серии, у которых снимок силы "
-    "воспроизводит сохранённые П1/X/П2 и есть closing. Старые прогнозы без снимка "
-    "в серию диапазона не входят. Дыры без closing/идеала серию отклонения не рвут."
+    "На линии только базовый кэф: нет серии отклонения (≥2 матча с |Δ|>1 п.п.). "
+    "Дыры без closing/идеала серию не рвут. Снимок/replayOk сигнал не гейтят."
 )
-RANGE_REASON_READY = (
+RANGE_REASON_STRENGTH = (
     "Границы силы серии есть. Кэф на линии — min/max сценариев тем же калькулятором "
     "и той же маржой, что база."
 )
+RANGE_REASON_DEVIATION = (
+    "Меньше двух воспроизводимых снимков — диапазон по min/max (closing−our) Δ п.п. "
+    "серии, к базовой вероятности победы команды, та же маржа. "
+    f"Метка: «{RANGE_LABEL_DEVIATION}»."
+)
+RANGE_REASON_READY = RANGE_REASON_STRENGTH
 
 _MISSING_NOTE = {
     "missing_closing": "Нет closing",
@@ -172,48 +180,49 @@ def active_series(events: Sequence[Mapping[str, Any]], threshold_pp: float = THR
     }
 
 
-def range_series(events: Sequence[Mapping[str, Any]], threshold_pp: float = THRESHOLD_PP) -> Dict[str, Any]:
-    """Как active_series по Δ, но в границы входят только матчи с воспроизводимым снимком.
+def range_series(
+    events: Sequence[Mapping[str, Any]],
+    threshold_pp: float = THRESHOLD_PP,
+    *,
+    signal: Optional[Mapping[str, Any]] = None,
+) -> Dict[str, Any]:
+    """Силовые матчи = подтверждённая серия сигнала, у которых replayOk.
 
-    Дыра без closing/идеала пропускается. Матч с данными без replayOk обрывает
-    хвост диапазона (правило снимка BT-5).
+    Без снимка / ручная правка: матч остаётся в сигнале, из strength-fork выпадает
+    (не обрывает хвост). Нужно ≥2 воспроизводимых для primary-диапазона.
     """
-    picked: List[Mapping[str, Any]] = []
-    skipped: List[Mapping[str, Any]] = []
-    direction = 0
-    stopped_by = None
-    for ev in reversed(list(events)):
-        status = str(ev.get("status") or "")
-        dev = ev.get("devPp")
-        if _is_missing_event(status, dev):
-            skipped.append(ev)
-            continue
-        if not ev.get("replayOk"):
-            stopped_by = "no_reproducible_snapshot"
-            break
-        dev_f = float(dev)
-        if abs(dev_f) <= threshold_pp:
-            stopped_by = "within_tolerance"
-            break
-        sign = 1 if dev_f > 0 else -1
-        if direction == 0:
-            direction = sign
-        elif sign != direction:
-            stopped_by = "direction_flip"
-            break
-        picked.append(ev)
-    picked.reverse()
+    series = signal if signal is not None else active_series(events, threshold_pp)
+    if not series.get("active"):
+        return {
+            "active": False,
+            "direction": 0,
+            "length": 0,
+            "matchIds": [],
+            "stoppedBy": series.get("stoppedBy"),
+            "skipped": list(series.get("skipped") or []),
+            "skippedStrength": [],
+        }
+    wanted = set(int(x) for x in (series.get("matchIds") or []))
+    by_id = {int(ev.get("matchId") or 0): ev for ev in events}
+    picked: List[int] = []
+    skipped_strength: List[Dict[str, Any]] = []
+    for mid in series.get("matchIds") or []:
+        mid_i = int(mid)
+        ev = by_id.get(mid_i)
+        if ev is not None and ev.get("replayOk"):
+            picked.append(mid_i)
+        else:
+            skipped_strength.append({"matchId": mid_i, "status": "no_reproducible_snapshot"})
     active = len(picked) >= 2
     return {
         "active": active,
-        "direction": direction if active else 0,
+        "direction": int(series.get("direction") or 0) if active else 0,
         "length": len(picked) if active else 0,
-        "matchIds": [int(ev["matchId"]) for ev in picked] if active else [],
-        "stoppedBy": stopped_by,
-        "skipped": [
-            {"matchId": ev.get("matchId"), "status": str(ev.get("status") or "missing")}
-            for ev in skipped
-        ],
+        "matchIds": picked if active else [],
+        "stoppedBy": None if active else "need_two_snapshots",
+        "skipped": list(series.get("skipped") or []),
+        "skippedStrength": skipped_strength,
+        "_signalMatchIds": list(wanted),
     }
 
 
@@ -325,9 +334,66 @@ def strength_delta_toward_close(snap: Mapping[str, Any], role: str, target_p: fl
     return float(best_s)
 
 
-def range_bounds(timeline: Sequence[Mapping[str, Any]]) -> Optional[Dict[str, Any]]:
-    """min/max δ по матчам воспроизводимой серии. None, пока таких матчей меньше двух."""
-    series = range_series(timeline)
+def odds_from_prob(p: float, margin: float = 0.0) -> Optional[float]:
+    """Кэф из вероятности с той же маржой, что база: 1/(p·(1+m))."""
+    try:
+        prob = float(p)
+        mg = float(margin or 0.0)
+    except (TypeError, ValueError):
+        return None
+    if not (prob > 0) or prob != prob:
+        return None
+    if mg > 0:
+        return 1.0 / (prob * (1.0 + mg))
+    return 1.0 / prob
+
+
+def apply_deviation_pp(base_p: float, lo_pp: float, hi_pp: float) -> tuple:
+    """Базовая вероятность победы + (closing−our) Δп.п. → (p_lo, p_hi)."""
+    return float(base_p) + float(lo_pp) / 100.0, float(base_p) + float(hi_pp) / 100.0
+
+
+def deviation_range_bounds(
+    timeline: Sequence[Mapping[str, Any]],
+    signal_match_ids: Sequence[int],
+) -> Optional[Dict[str, Any]]:
+    """Fallback: min/max (closing−our) Δп.п. по матчам подтверждённой серии сигнала."""
+    wanted = set(int(x) for x in signal_match_ids)
+    if len(wanted) < 2:
+        return None
+    deltas: List[float] = []
+    ids: List[int] = []
+    for ev in timeline:
+        mid = int(ev.get("matchId") or 0)
+        if mid not in wanted:
+            continue
+        if str(ev.get("status") or "") != "ok":
+            continue
+        dev = ev.get("devPp")
+        if dev is None:
+            continue
+        # win_dev_pp = (our − closing)·100 → closing−our = −dev
+        deltas.append(-float(dev))
+        ids.append(mid)
+    if len(deltas) < 2:
+        return None
+    return {
+        "method": RANGE_METHOD_DEVIATION,
+        "label": RANGE_LABEL_DEVIATION,
+        "lo": min(deltas),
+        "hi": max(deltas),
+        "deltas": deltas,
+        "matchIds": ids,
+    }
+
+
+def range_bounds(
+    timeline: Sequence[Mapping[str, Any]],
+    *,
+    signal: Optional[Mapping[str, Any]] = None,
+) -> Optional[Dict[str, Any]]:
+    """min/max δ по воспроизводимым матчам серии. None, пока таких меньше двух."""
+    series = range_series(timeline, signal=signal)
     if not series["active"]:
         return None
     wanted = set(series["matchIds"])
@@ -355,11 +421,26 @@ def range_bounds(timeline: Sequence[Mapping[str, Any]]) -> Optional[Dict[str, An
     if len(deltas) < 2:
         return None
     return {
+        "method": RANGE_METHOD_STRENGTH,
+        "label": None,
         "lo": min(deltas),
         "hi": max(deltas),
         "deltas": deltas,
         "matchIds": series["matchIds"],
     }
+
+
+def side_adjustment(
+    timeline: Sequence[Mapping[str, Any]],
+    signal: Mapping[str, Any],
+) -> Optional[Dict[str, Any]]:
+    """Primary strength δ; иначе fallback по отклонениям серии."""
+    strength = range_bounds(timeline, signal=signal)
+    if strength is not None:
+        return strength
+    if not signal.get("active"):
+        return None
+    return deviation_range_bounds(timeline, signal.get("matchIds") or [])
 
 
 def team_timeline(events: Sequence[Mapping[str, Any]], team_id: int) -> List[Dict[str, Any]]:
@@ -450,10 +531,25 @@ def blend_deltas(
     }
 
 
+def _range_reason(home_adj: Any, away_adj: Any) -> str:
+    methods = {
+        (home_adj or {}).get("method") if isinstance(home_adj, Mapping) else None,
+        (away_adj or {}).get("method") if isinstance(away_adj, Mapping) else None,
+    }
+    methods.discard(None)
+    if not methods:
+        return RANGE_REASON_WAIT
+    if RANGE_METHOD_STRENGTH in methods and RANGE_METHOD_DEVIATION not in methods:
+        return RANGE_REASON_STRENGTH
+    if RANGE_METHOD_DEVIATION in methods and RANGE_METHOD_STRENGTH not in methods:
+        return RANGE_REASON_DEVIATION
+    return RANGE_REASON_STRENGTH + " " + RANGE_REASON_DEVIATION
+
+
 def side_block(events: Sequence[Mapping[str, Any]], team_id: int, threshold_pp: float = THRESHOLD_PP) -> Dict[str, Any]:
     timeline = team_timeline(events, team_id)
     series = active_series(timeline, threshold_pp)
-    bounds = range_bounds(timeline)
+    bounds = side_adjustment(timeline, series)
     ids = set(series["matchIds"])
     range_ids = set(bounds["matchIds"]) if bounds else set()
     tid = int(team_id)
@@ -496,6 +592,8 @@ def side_block(events: Sequence[Mapping[str, Any]], team_id: int, threshold_pp: 
         )
     # conclusion: длина серии + рынок vs модель; иначе «серии нет».
     conclusion = series.get("signalSummary") or "серии нет"
+    method = (bounds or {}).get("method") if bounds else None
+    method_label = (bounds or {}).get("label") if bounds else None
     return {
         "teamId": tid,
         "teamName": team_name or str(tid),
@@ -507,6 +605,8 @@ def side_block(events: Sequence[Mapping[str, Any]], team_id: int, threshold_pp: 
         "signalSummary": series.get("signalSummary") or "серии нет",
         "conclusion": conclusion,
         "adjustment": bounds,
+        "rangeMethod": method,
+        "rangeMethodLabel": method_label,
         "matches": matches,
     }
 
@@ -514,20 +614,26 @@ def side_block(events: Sequence[Mapping[str, Any]], team_id: int, threshold_pp: 
 def fresh_block(events: Sequence[Mapping[str, Any]], home_id: int, away_id: int) -> Dict[str, Any]:
     home = side_block(events, home_id)
     away = side_block(events, away_id)
-    ready = home.get("adjustment") is not None or away.get("adjustment") is not None
+    h_adj = home.get("adjustment")
+    a_adj = away.get("adjustment")
+    ready = h_adj is not None or a_adj is not None
+    can_reproduce = (
+        (isinstance(h_adj, Mapping) and h_adj.get("method") == RANGE_METHOD_STRENGTH)
+        or (isinstance(a_adj, Mapping) and a_adj.get("method") == RANGE_METHOD_STRENGTH)
+    )
     return {
         "thresholdPp": THRESHOLD_PP,
         "clearFavoriteMaxOdds": CLEAR_FAVORITE_MAX_ODDS,
         "weights": WEIGHTS,
         "strengthKnob": "rating += δ, attack += δ, defense -= δ",
-        # Кэфы считает линия на копии текущей модели. Сервер отдаёт только границы δ.
+        # Кэфы считает линия (сила на копии / fallback Δ). Сервер отдаёт границы.
         "rangeAvailable": False,
         "range": None,
         "rangeReady": ready,
-        "rangeReason": RANGE_REASON_READY if ready else RANGE_REASON_WAIT,
+        "rangeReason": _range_reason(h_adj, a_adj),
         "canShiftStrengthInCalculator": True,
-        "canReproduceHistory": ready,
-        "adjustments": {"home": home.get("adjustment"), "away": away.get("adjustment")},
+        "canReproduceHistory": can_reproduce,
+        "adjustments": {"home": h_adj, "away": a_adj},
         "home": home,
         "away": away,
     }

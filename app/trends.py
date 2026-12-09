@@ -64,8 +64,17 @@ def proportional_probs(k1: float, kx: float, k2: float) -> Tuple[float, float, f
     return i1 / s, ix / s, i2 / s
 
 
+# Absolute gap between stored fair probs and proportional(odds) → treat probs as stale
+# (manual odds edit left old probability fields). ~0.5 п.п.
+_STALE_PROB_TOL = 0.005
+
+
 def extract_our_1x2(prediction_data: Mapping[str, Any]) -> Optional[Tuple[float, float, float, float, float, float]]:
-    """Return (p1,px,p2,k1,kx,k2) or None. Prefers stored probability."""
+    """Return (p1,px,p2,k1,kx,k2) or None.
+
+    Prefers saved fair probability when it matches П1/X/П2. After a manual odds edit
+    the probability fields can lag — then derive fair probs from saved odds (no margin).
+    """
     markets = prediction_data.get("markets") if isinstance(prediction_data, Mapping) else None
     if not isinstance(markets, list):
         return None
@@ -91,21 +100,30 @@ def extract_our_1x2(prediction_data: Mapping[str, Any]) -> Optional[Tuple[float,
             k = _num(o.get("odds"))
             probs.append(p)
             odds.append(k)
-        if all(p is not None and 0 < p < 1 for p in probs):
+        have_odds = all(k is not None and k > 1 for k in odds)
+        have_probs = all(p is not None and 0 < p < 1 for p in probs)
+        derived = None
+        if have_odds:
+            derived = proportional_probs(float(odds[0]), float(odds[1]), float(odds[2]))
+        if have_probs:
             p1, px, p2 = float(probs[0]), float(probs[1]), float(probs[2])
             s = p1 + px + p2
             if s <= 0:
                 return None
             p1, px, p2 = p1 / s, px / s, p2 / s
-            k1 = float(odds[0]) if odds[0] and odds[0] > 1 else (1.0 / p1 if p1 > 0 else None)
-            kx = float(odds[1]) if odds[1] and odds[1] > 1 else (1.0 / px if px > 0 else None)
-            k2 = float(odds[2]) if odds[2] and odds[2] > 1 else (1.0 / p2 if p2 > 0 else None)
+            if derived is not None:
+                gap = max(abs(a - b) for a, b in zip((p1, px, p2), derived))
+                if gap > _STALE_PROB_TOL:
+                    # Manual П1/X/П2 edit: odds are source of truth for the signal.
+                    p1, px, p2 = derived
+            k1 = float(odds[0]) if have_odds else (1.0 / p1 if p1 > 0 else None)
+            kx = float(odds[1]) if have_odds else (1.0 / px if px > 0 else None)
+            k2 = float(odds[2]) if have_odds else (1.0 / p2 if p2 > 0 else None)
             if k1 is None or kx is None or k2 is None:
                 return None
             return p1, px, p2, k1, kx, k2
-        if all(k is not None and k > 1 for k in odds):
-            p1, px, p2 = proportional_probs(float(odds[0]), float(odds[1]), float(odds[2]))
-            return p1, px, p2, float(odds[0]), float(odds[1]), float(odds[2])
+        if derived is not None:
+            return derived[0], derived[1], derived[2], float(odds[0]), float(odds[1]), float(odds[2])
         return None
     return None
 
