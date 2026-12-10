@@ -551,7 +551,7 @@ HISTORY_BOTH = "both_directions"
 HISTORY_BIAS = "season_bias"
 HISTORY_INTERRUPT = "interrupted_series"
 HISTORY_BOTH_TEXT = (
-    "У команды были серии в разные стороны. Подробнее — «Показать матчи»."
+    "У команды были серии в разные стороны. Серии перечислены ниже."
 )
 
 
