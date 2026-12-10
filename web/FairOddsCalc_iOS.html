@@ -590,10 +590,10 @@
     .trends-matches{ margin-top:10px; font-size:12px; }
     .trends-matches summary{ cursor:pointer; font-weight:600; color:#334155; }
     .bt5-sides{
-      display:flex; flex-wrap:wrap; gap:12px; align-items:flex-start;
+      display:flex; flex-direction:column; gap:14px; align-items:stretch;
     }
     .bt5-side{
-      flex:1 1 320px; min-width:min(100%, 280px); max-width:100%;
+      flex:0 0 auto; width:100%; max-width:100%; min-width:0;
     }
     .bt5-side-head{
       font-weight:700; font-size:13px; color:#10204a; margin:0 0 4px;
@@ -628,8 +628,6 @@
     .bt5-form-tendency__stats{ margin-top:4px; }
     @media (max-width:860px){
       .goal-results-split{ flex-direction:column; }
-      .bt5-sides{ flex-direction:column; }
-      .bt5-side{ flex:1 1 auto; min-width:0; }
     }
     .goal-predict-block h5{
       margin:0 0 6px; font-size:12px; font-weight:600; color:#334155;
