@@ -76,8 +76,7 @@ def status_label(status: str, *, replay_ok: Optional[bool] = None) -> Optional[s
     key = str(status or "")
     if key in STATUS_LABEL:
         return STATUS_LABEL[key]
-    if key == "ok" and replay_ok is False:
-        return STATUS_SNAPSHOT_FAILED
+    # replay_ok=False: no UI label («Снимок не прошёл проверку» removed — Anna).
     return None
 
 

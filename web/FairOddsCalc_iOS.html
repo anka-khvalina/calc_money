@@ -11020,7 +11020,7 @@ bash scripts/update_and_serve.sh --start</div>
       const st = m && m.status ? String(m.status) : '';
       if (st === 'missing_ideal' || st === 'missing_our') return 'Нет сохранённого прогноза';
       if (st === 'missing_closing') return 'Нет closing';
-      if (st === 'ok' && m && m.replayOk === false) return 'Снимок не прошёл проверку';
+      // replayOk=false: do not show «Снимок не прошёл проверку» in the UI (Anna).
       return '';
     }
     function bt5HasWinOdds(m){
@@ -11047,9 +11047,6 @@ bash scripts/update_and_serve.sh --start</div>
       const dev = Number(m.devPp);
       const devTxt = `${dev > 0 ? '+' : ''}${dev.toFixed(2)}`;
       const venue = m.role === 'away' ? 'в гостях' : 'дома';
-      const note = (m.status === 'ok' && m.replayOk === false)
-        ? `<span class="bt5-row-note">${escapeHtml(bt5StatusLabel(m) || 'Снимок не прошёл проверку')}</span>`
-        : '';
       const fullOur = bt5FmtOdds(m.ourOdds);
       const fullMkt = bt5FmtOdds(m.marketOdds);
       const details = (fullOur && fullMkt)
@@ -11058,7 +11055,7 @@ bash scripts/update_and_serve.sh --start</div>
       const bg = highlight ? ' style="background:#f0fdf4"' : '';
       return `<tr${bg}>
         <td>${escapeHtml(m.date || '')}</td>
-        <td>${escapeHtml((m.opponent || '') + ' · ' + venue)}${note}${details}</td>
+        <td>${escapeHtml((m.opponent || '') + ' · ' + venue)}${details}</td>
         <td class="num">${escapeHtml(odds.our)}</td>
         <td class="num">${escapeHtml(odds.mkt)}</td>
         <td class="num ${trendsBiasClass(dev)}">${devTxt}</td>
