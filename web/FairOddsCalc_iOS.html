@@ -626,6 +626,10 @@
       margin:0 0 6px; font-size:12px; font-weight:700; color:#1e3a5f; letter-spacing:.02em;
     }
     .bt5-form-tendency__stats{ margin-top:4px; }
+    .bt5-odds-legend{
+      margin:6px 0 8px; font-size:12px; font-weight:600; line-height:1.35; color:#15803d;
+    }
+    .bt5-dev-ref{ color:#64748b; font-weight:500; }
     @media (max-width:860px){
       .goal-results-split{ flex-direction:column; }
     }
@@ -11037,13 +11041,17 @@ bash scripts/update_and_serve.sh --start</div>
       const roleKey = m.role === 'away' ? 'away' : 'home';
       const our = m.ourWinOdds != null ? m.ourWinOdds : (m.ourOdds && m.ourOdds[roleKey]);
       const mkt = m.marketWinOdds != null ? m.marketWinOdds : (m.marketOdds && m.marketOdds[roleKey]);
-      return { our: bt5FmtOneOdds(our), mkt: bt5FmtOneOdds(mkt) };
+      return { ourRaw: our, mktRaw: mkt, our: bt5FmtOneOdds(our), mkt: bt5FmtOneOdds(mkt) };
     }
     function bt5MatchRow(m, { highlight } = {}){
       // Нет строк с прочерками: без пары кэфов на победу — не рисуем.
       if (!bt5HasWinOdds(m)) return '';
       const odds = bt5WinOddsPair(m);
       if (!odds.our || !odds.mkt) return '';
+      // Our − Closing: плюс = кэф упал = сыграли лучше → зелёный; минус → красный.
+      const oddsDiff = Number(odds.ourRaw) - Number(odds.mktRaw);
+      const oddsDiffTxt = `${oddsDiff > 0 ? '+' : ''}${oddsDiff.toFixed(2)}`;
+      const oddsDiffCls = trendsBiasClass(oddsDiff);
       const dev = Number(m.devPp);
       const devTxt = `${dev > 0 ? '+' : ''}${dev.toFixed(2)}`;
       const venue = m.role === 'away' ? 'в гостях' : 'дома';
@@ -11058,14 +11066,15 @@ bash scripts/update_and_serve.sh --start</div>
         <td>${escapeHtml((m.opponent || '') + ' · ' + venue)}${details}</td>
         <td class="num">${escapeHtml(odds.our)}</td>
         <td class="num">${escapeHtml(odds.mkt)}</td>
-        <td class="num ${trendsBiasClass(dev)}">${devTxt}</td>
+        <td class="num ${oddsDiffCls}" title="Наши − Closing">${escapeHtml(oddsDiffTxt)}</td>
+        <td class="num bt5-dev-ref" title="Справочно: Δ вероятности, п.п.">${devTxt}</td>
       </tr>`;
     }
     function bt5MatchTable(rows, emptyText){
       const body = (rows || []).map(m => bt5MatchRow(m, { highlight: !!(m.inSeries || m.inRangeSeries) })).join('');
       return `<div class="table-wrap"><table class="trends-table">
-        <thead><tr><th>Дата</th><th>Соперник</th><th class="num">Наши (победа)</th><th class="num">Closing</th><th class="num">Δ, п.п.</th></tr></thead>
-        <tbody>${body || `<tr><td colspan="5">${escapeHtml(emptyText || 'Нет матчей')}</td></tr>`}</tbody>
+        <thead><tr><th>Дата</th><th>Соперник</th><th class="num">Наши (победа)</th><th class="num">Closing</th><th class="num" title="Наши − Closing">Δ кэф</th><th class="num">Δ, п.п.</th></tr></thead>
+        <tbody>${body || `<tr><td colspan="6">${escapeHtml(emptyText || 'Нет матчей')}</td></tr>`}</tbody>
       </table></div>`;
     }
     function bt5SideTeamName(side, fallbackRole){
@@ -11240,6 +11249,7 @@ bash scripts/update_and_serve.sh --start</div>
         <div class="bt5-form-tendency__stats">
           <p class="hint" style="margin:6px 0">${escapeHtml(summary)}</p>
           <p class="hint" style="margin:6px 0">${probeTxt}${escapeHtml(ft.rangeReason || '')}</p>
+          <p class="bt5-odds-legend">Δ кэф = Наши − Closing: плюс (зелёный) — кэф упал, сыграли лучше; минус (красный) — хуже. Δ п.п. — справочно.</p>
           ${seriesInDetails}
           <div class="bt5-sides">
             ${bt5SideTable(ft.home, 'хозяева', 'home')}
