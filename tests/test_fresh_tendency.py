@@ -353,7 +353,7 @@ def test_history_both_directions_beats_season_bias():
     assert note is not None
     assert note["kind"] == ft.HISTORY_BOTH
     assert "разные стороны" in note["text"]
-    assert "Показать матчи" in note["text"]
+    assert "ниже" in note["text"]
     assert len(note["series"]) >= 2
     # newest series first
     assert note["series"][0]["direction"] == -1

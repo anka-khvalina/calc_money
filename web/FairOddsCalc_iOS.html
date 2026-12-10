@@ -590,10 +590,10 @@
     .trends-matches{ margin-top:10px; font-size:12px; }
     .trends-matches summary{ cursor:pointer; font-weight:600; color:#334155; }
     .bt5-sides{
-      display:flex; flex-wrap:wrap; gap:12px; align-items:flex-start;
+      display:flex; flex-direction:column; gap:14px; align-items:stretch;
     }
     .bt5-side{
-      flex:1 1 320px; min-width:min(100%, 280px); max-width:100%;
+      flex:0 0 auto; width:100%; max-width:100%; min-width:0;
     }
     .bt5-side-head{
       font-weight:700; font-size:13px; color:#10204a; margin:0 0 4px;
@@ -619,10 +619,19 @@
     }
     .bt5-match-1x2 summary{ font-weight:500; color:#64748b; }
     .bt5-row-note{ display:block; margin-top:2px; font-size:11px; color:#92400e; }
+    .bt5-form-tendency{
+      margin-top:0; padding-top:0; border-top:none;
+    }
+    .bt5-form-tendency__label{
+      margin:0 0 6px; font-size:12px; font-weight:700; color:#1e3a5f; letter-spacing:.02em;
+    }
+    .bt5-form-tendency__stats{ margin-top:4px; }
+    .bt5-odds-legend{
+      margin:6px 0 8px; font-size:12px; font-weight:600; line-height:1.35; color:#15803d;
+    }
+    .bt5-dev-ref{ color:#64748b; font-weight:500; }
     @media (max-width:860px){
       .goal-results-split{ flex-direction:column; }
-      .bt5-sides{ flex-direction:column; }
-      .bt5-side{ flex:1 1 auto; min-width:0; }
     }
     .goal-predict-block h5{
       margin:0 0 6px; font-size:12px; font-weight:600; color:#334155;
@@ -645,6 +654,20 @@
     }
     .goal-predict-table--1x2 td.odds{
       font-weight:700; font-size:15px; color:#0f172a;
+    }
+    .goal-predict-table--1x2 tr.bt5-tendency-row td.odds{
+      font-size:20px; line-height:1.25;
+    }
+    .goal-predict-table--1x2 tr.bt5-tendency-row td.lbl{
+      font-size:13px; font-weight:600; color:#334155;
+    }
+    .goal-predict-table--1x2 tr.bt5-tendency-row .trends-rec{
+      font-size:18px; font-weight:700; margin-left:0;
+    }
+    .bt5-no-tendency-banner{
+      margin-top:8px; padding:10px 12px; border-radius:8px;
+      border:2px solid #f59e0b; background:#fffbeb; color:#92400e;
+      font-size:16px; font-weight:800; text-align:center; letter-spacing:.03em;
     }
     .goal-predict-table--1x2 td.prob{
       font-size:12px; color:#64748b;
@@ -1428,10 +1451,13 @@ Osasuna,Leganes,2.40,3.25,3.10</textarea>
         <div class="goal-results-col goal-results-col--trends">
           <div class="goal-results-col__label">Тенденции</div>
           <div id="trendsPanel" class="trends-panel" aria-live="polite">
-            <p class="hint" style="margin:0">Сравнение наших прогнозов с рынком за текущий сезон. Не меняет расчёт линии.</p>
-            <p class="hint" id="trendsHint">Выберите лигу и команды, затем нажмите «Рассчитать тенденции».</p>
             <div id="trendsStatus" class="trends-status" style="display:none"></div>
-            <div id="trendsBody" style="display:none"></div>
+            <!-- Old Ridge/Bayesian trendsBody kept hidden; fresh tendency lives in #bt5FreshBlock. -->
+            <div id="trendsBody" style="display:none" aria-hidden="true"></div>
+            <p class="hint" id="trendsHint" style="display:none">Выберите лигу и команды, затем нажмите «Рассчитать тенденции».</p>
+            <div id="bt5FreshBlock">
+              <p class="hint" style="margin:0">Свежая тенденция появится после «Рассчитать тенденции».</p>
+            </div>
           </div>
         </div>
       </div>
@@ -10605,57 +10631,15 @@ bash scripts/update_and_serve.sh --start</div>
         + (warn ? `<ul class="hint">${warn}</ul>` : '');
     }
     function trendsRenderResult(data){
+      // Right column shows only fresh tendency (#bt5FreshBlock). Ridge/Bayesian UI stays hidden.
       const body = document.getElementById('trendsBody');
       const hint = document.getElementById('trendsHint');
-      if (!body) return;
       if (hint) hint.style.display = 'none';
-      body.style.display = '';
-      const sample = data.sample || {};
-      const home = trendsTeamLabel(data.homeTeam);
-      const away = trendsTeamLabel(data.awayTeam);
-      const head = `<h4>${escapeHtml(home)} — ${escapeHtml(away)}</h4>`
-        + `<div class="small" style="margin:0 0 6px">${escapeHtml(data.leagueName || '')} · ${escapeHtml(data.seasonLabel || '')}</div>`
-        + `<p class="hint" style="margin:0 0 8px">${escapeHtml(data.disclaimer || '')}</p>`
-        + `<div class="small">Выборка лиги: ${escapeHtml(String(sample.leagueTrainRows ?? '—'))} пар`
-        + ` · ${escapeHtml(home)}: ${escapeHtml(String(sample.homePlayed ?? '—'))}/${escapeHtml(String(sample.homePairs ?? '—'))}`
-        + ` · ${escapeHtml(away)}: ${escapeHtml(String(sample.awayPlayed ?? '—'))}/${escapeHtml(String(sample.awayPairs ?? '—'))}`
-        + `</div>`;
-      const tabs = `<div class="trends-tabs">
-        <button type="button" class="trends-tab${trendsActiveTab==='ridge'?' active':''}" data-trends-tab="ridge">Ridge</button>
-        <button type="button" class="trends-tab${trendsActiveTab==='bayesian'?' active':''}" data-trends-tab="bayesian">Байесовская модель</button>
-      </div>`;
-      const pane = trendsActiveTab === 'bayesian'
-        ? trendsRenderModel(data.bayesian, 'Байесовская', data)
-        : trendsRenderModel(data.ridge, 'Ridge', data);
-      const matches = (data.matches || []);
-      const biasTd = (pp) => {
-        const n = pp != null ? Number(pp) : null;
-        if (n == null || !isFinite(n)) return '<td class="num">—</td>';
-        const sign = n > 0 ? '+' : '';
-        return `<td class="num ${trendsBiasClass(n)}">${sign}${n}</td>`;
-      };
-      const matchRows = matches.slice(0, 80).map(m => `<tr>
-        <td>${escapeHtml(m.date || '')}</td>
-        <td>${escapeHtml((m.homeTeam||'') + ' — ' + (m.awayTeam||''))}</td>
-        <td class="num">${escapeHtml([m.ourOdds?.home, m.ourOdds?.draw, m.ourOdds?.away].map(x => x!=null?Number(x).toFixed(2):'—').join(' / '))}</td>
-        <td class="num">${escapeHtml([m.marketOdds?.home, m.marketOdds?.draw, m.marketOdds?.away].map(x => x!=null?Number(x).toFixed(2):'—').join(' / '))}</td>
-        ${biasTd(m.biasPp?.home)}${biasTd(m.biasPp?.draw)}${biasTd(m.biasPp?.away)}
-      </tr>`).join('');
-      const details = `<details class="trends-matches"><summary>Показать матчи (${matches.length})</summary>
-        <div class="table-wrap" style="margin-top:8px"><table class="trends-table">
-          <thead><tr><th>Дата</th><th>Матч</th><th class="num">Наши</th><th class="num">Рынок</th><th class="num">ΔП1</th><th class="num">ΔX</th><th class="num">ΔП2</th></tr></thead>
-          <tbody>${matchRows || '<tr><td colspan="7">Нет строк</td></tr>'}</tbody>
-        </table></div></details>`;
-      body.innerHTML = head + tabs + `<div id="trendsPane">${pane}</div>` + details;
-      body.querySelectorAll('[data-trends-tab]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          trendsActiveTab = btn.getAttribute('data-trends-tab') || 'ridge';
-          trendsRenderResult(trendsLastResult);
-        });
-      });
+      if (body){ body.style.display = 'none'; body.innerHTML = ''; body.setAttribute('aria-hidden', 'true'); }
       document.getElementById('trendsRetry')?.addEventListener('click', () => {
         document.getElementById('goalTrends')?.click();
       });
+      bt5RefreshFreshBlock();
     }
     async function trendsResolveCutoff(picked){
       // Prefer upcoming calendar match date; else today.
@@ -11017,6 +11001,13 @@ bash scripts/update_and_serve.sh --start</div>
         : 'Свежая тенденция отдельно от R/B. Весь диапазон ниже базы — ↓, весь выше — ↑.';
       return `<span class="trends-rec ${info.cls}" title="${escapeHtml(title)}">${escapeHtml(info.text)}</span>`;
     }
+    function bt5HasActiveTendency(ft){
+      return !!(ft && ((ft.home && ft.home.signal) || (ft.away && ft.away.signal)));
+    }
+    function bt5NoTendencyBannerHtml(ft){
+      if (bt5HasActiveTendency(ft)) return '';
+      return `<div class="bt5-no-tendency-banner" id="bt5NoTendencyBanner" role="status">Нет тенденции</div>`;
+    }
     function bt5TendencyRowHtml(ft, snap){
       const kk1 = snap && snap.kk1, kkx = snap && snap.kkx, kk2 = snap && snap.kk2;
       const range = ft && ft.rangeAvailable && ft.range ? ft.range : null;
@@ -11043,7 +11034,7 @@ bash scripts/update_and_serve.sh --start</div>
       const st = m && m.status ? String(m.status) : '';
       if (st === 'missing_ideal' || st === 'missing_our') return 'Нет сохранённого прогноза';
       if (st === 'missing_closing') return 'Нет closing';
-      if (st === 'ok' && m && m.replayOk === false) return 'Снимок не прошёл проверку';
+      // replayOk=false: do not show «Снимок не прошёл проверку» in the UI (Anna).
       return '';
     }
     function bt5HasWinOdds(m){
@@ -11060,19 +11051,20 @@ bash scripts/update_and_serve.sh --start</div>
       const roleKey = m.role === 'away' ? 'away' : 'home';
       const our = m.ourWinOdds != null ? m.ourWinOdds : (m.ourOdds && m.ourOdds[roleKey]);
       const mkt = m.marketWinOdds != null ? m.marketWinOdds : (m.marketOdds && m.marketOdds[roleKey]);
-      return { our: bt5FmtOneOdds(our), mkt: bt5FmtOneOdds(mkt) };
+      return { ourRaw: our, mktRaw: mkt, our: bt5FmtOneOdds(our), mkt: bt5FmtOneOdds(mkt) };
     }
     function bt5MatchRow(m, { highlight } = {}){
       // Нет строк с прочерками: без пары кэфов на победу — не рисуем.
       if (!bt5HasWinOdds(m)) return '';
       const odds = bt5WinOddsPair(m);
       if (!odds.our || !odds.mkt) return '';
+      // Our − Closing: плюс = кэф упал = сыграли лучше → зелёный; минус → красный.
+      const oddsDiff = Number(odds.ourRaw) - Number(odds.mktRaw);
+      const oddsDiffTxt = `${oddsDiff > 0 ? '+' : ''}${oddsDiff.toFixed(2)}`;
+      const oddsDiffCls = trendsBiasClass(oddsDiff);
       const dev = Number(m.devPp);
       const devTxt = `${dev > 0 ? '+' : ''}${dev.toFixed(2)}`;
       const venue = m.role === 'away' ? 'в гостях' : 'дома';
-      const note = (m.status === 'ok' && m.replayOk === false)
-        ? `<span class="bt5-row-note">${escapeHtml(bt5StatusLabel(m) || 'Снимок не прошёл проверку')}</span>`
-        : '';
       const fullOur = bt5FmtOdds(m.ourOdds);
       const fullMkt = bt5FmtOdds(m.marketOdds);
       const details = (fullOur && fullMkt)
@@ -11081,17 +11073,18 @@ bash scripts/update_and_serve.sh --start</div>
       const bg = highlight ? ' style="background:#f0fdf4"' : '';
       return `<tr${bg}>
         <td>${escapeHtml(m.date || '')}</td>
-        <td>${escapeHtml((m.opponent || '') + ' · ' + venue)}${note}${details}</td>
+        <td>${escapeHtml((m.opponent || '') + ' · ' + venue)}${details}</td>
         <td class="num">${escapeHtml(odds.our)}</td>
         <td class="num">${escapeHtml(odds.mkt)}</td>
-        <td class="num ${trendsBiasClass(dev)}">${devTxt}</td>
+        <td class="num ${oddsDiffCls}" title="Наши − Closing">${escapeHtml(oddsDiffTxt)}</td>
+        <td class="num bt5-dev-ref" title="Справочно: Δ вероятности, п.п.">${devTxt}</td>
       </tr>`;
     }
     function bt5MatchTable(rows, emptyText){
       const body = (rows || []).map(m => bt5MatchRow(m, { highlight: !!(m.inSeries || m.inRangeSeries) })).join('');
       return `<div class="table-wrap"><table class="trends-table">
-        <thead><tr><th>Дата</th><th>Соперник</th><th class="num">Наши (победа)</th><th class="num">Closing</th><th class="num">Δ, п.п.</th></tr></thead>
-        <tbody>${body || `<tr><td colspan="5">${escapeHtml(emptyText || 'Нет матчей')}</td></tr>`}</tbody>
+        <thead><tr><th>Дата</th><th>Соперник</th><th class="num">Наши (победа)</th><th class="num">Closing</th><th class="num" title="Наши − Closing">Δ кэф</th><th class="num">Δ, п.п.</th></tr></thead>
+        <tbody>${body || `<tr><td colspan="6">${escapeHtml(emptyText || 'Нет матчей')}</td></tr>`}</tbody>
       </table></div>`;
     }
     function bt5SideTeamName(side, fallbackRole){
@@ -11233,7 +11226,7 @@ bash scripts/update_and_serve.sh --start</div>
       const blocks = list.map(note => {
         const team = escapeHtml((note && note.teamName) || '');
         const text = escapeHtml((note && note.text) || '');
-        // Для both_directions полный список серий — внутри «Показать матчи».
+        // Для both_directions полный список серий — ниже в блоке формы (раньше — «Показать матчи»).
         return `<div class="bt5-history-item"><p class="bt5-side-conclusion" style="margin:0 0 4px">${team ? '<b>' + team + '</b> · ' : ''}${text}</p></div>`;
       }).join('');
       return `<div class="bt5-history-notes">
@@ -11249,27 +11242,33 @@ bash scripts/update_and_serve.sh --start</div>
         return `<div class="bt5-history-series-block">${team ? `<div class="bt5-side-head">${team}</div>` : ''}${bt5HistorySeriesDetails(note)}</div>`;
       }).join('');
     }
-    function bt5DetailsHtml(ft, probe){
-      if (!ft) return '<p class="hint">Свежая тенденция появится после «Рассчитать тенденции».</p>';
+    let bt5LastCatNote = '';
+    function bt5DetailsHtml(ft, probe, catNote){
+      if (!ft) return '<p class="hint" style="margin:0">Свежая тенденция появится после «Рассчитать тенденции».</p>';
       const status = bt5FreshStatusText(ft);
+      const note = catNote != null ? String(catNote) : '';
       const probeTxt = !probe ? '' : (probe.canShift
         ? `Калькулятор временно сдвигает силу команды (проба ΔП1=${Number(probe.deltaP1).toFixed(4)}). `
         : `Сдвиг силы не подтвердился${probe.reason ? ': ' + probe.reason : ''}. `);
       const summary = bt5ShowMatchesSummary(ft);
       const history = bt5HistoryNotesHtml(ft);
       const seriesInDetails = bt5HistoryInsideMatchesHtml(ft);
-      return `<p class="hint">Свежая тенденция: ${escapeHtml(status)}.</p>
-      ${history}
-      <details class="trends-matches">
-        <summary>Показать матчи</summary>
-        <p class="hint" style="margin:6px 0">${escapeHtml(summary)}</p>
-        <p class="hint" style="margin:6px 0">${probeTxt}${escapeHtml(ft.rangeReason || '')}</p>
-        ${seriesInDetails}
-        <div class="bt5-sides">
-          ${bt5SideTable(ft.home, 'хозяева', 'home')}
-          ${bt5SideTable(ft.away, 'гости', 'away')}
+      // Form tendency lives in the right «Тенденции» column (#bt5FreshBlock).
+      return `<div class="bt5-form-tendency">
+        <div class="bt5-form-tendency__label">Форма · свежая тенденция</div>
+        <p class="hint">Свежая тенденция: ${escapeHtml(status)}.${escapeHtml(note)}</p>
+        ${history}
+        <div class="bt5-form-tendency__stats">
+          <p class="hint" style="margin:6px 0">${escapeHtml(summary)}</p>
+          <p class="hint" style="margin:6px 0">${probeTxt}${escapeHtml(ft.rangeReason || '')}</p>
+          <p class="bt5-odds-legend">Δ кэф = Наши − Closing: плюс (зелёный) — кэф упал, сыграли лучше; минус (красный) — хуже. Δ п.п. — справочно.</p>
+          ${seriesInDetails}
+          <div class="bt5-sides">
+            ${bt5SideTable(ft.home, 'хозяева', 'home')}
+            ${bt5SideTable(ft.away, 'гости', 'away')}
+          </div>
         </div>
-      </details>`;
+      </div>`;
     }
     function bt5RefreshFreshBlock(){
       const el = document.getElementById('bt5FreshBlock');
@@ -11283,7 +11282,7 @@ bash scripts/update_and_serve.sh --start</div>
         derby: !!(document.getElementById('goalDerby') && document.getElementById('goalDerby').checked),
       };
       const probe = (picked && gmModelLegacy) ? bt5ShiftProbe(gmModelLegacy, picked.homeId, picked.awayId, opt) : null;
-      el.innerHTML = bt5DetailsHtml(ft, probe);
+      el.innerHTML = bt5DetailsHtml(ft, probe, bt5LastCatNote);
       bt5PatchTendencyRow();
     }
     function bt5PatchTendencyRow(){
@@ -11298,6 +11297,17 @@ bash scripts/update_and_serve.sh --start</div>
         row.outerHTML = html;
       } else {
         table.tBodies[0].insertAdjacentHTML('beforeend', html);
+      }
+      const block = table.closest('.goal-predict-block');
+      if (!block) return;
+      let banner = block.querySelector('#bt5NoTendencyBanner');
+      const want = bt5NoTendencyBannerHtml(ft);
+      if (!want) {
+        if (banner) banner.remove();
+      } else if (banner) {
+        banner.outerHTML = want;
+      } else {
+        table.insertAdjacentHTML('afterend', want);
       }
     }
     function trendsPatchLineOddsRanges(){
@@ -14155,6 +14165,9 @@ bash scripts/update_and_serve.sh --start</div>
           probe,
         });
       } catch (_e) {}
+      bt5LastCatNote = catNote || '';
+      // Fresh tendency renders in the right column (#bt5FreshBlock), not under 1X2.
+      try { bt5RefreshFreshBlock(); } catch (_e) {}
       return {
         html: `<div class="goal-predict-block">
           <h5>1X2 — Legacy · ${tag}</h5>
@@ -14170,8 +14183,8 @@ bash scripts/update_and_serve.sh --start</div>
               ${bt5TendencyRowHtml(ft, { kk1, kkx, kk2 })}
             </tbody>
           </table>
+          ${bt5NoTendencyBannerHtml(ft)}
           ${hasRec ? '<div class="hint" style="margin-top:4px">В скобках R/B — точечный кэф (куда двигать). Зелёный — поднять, красный — опустить. Свежая тенденция — третья строка таблицы. Маржа как у базы. Линию не меняет.</div>' : ''}
-          <div id="bt5FreshBlock">${bt5DetailsHtml(ft, probe).replace('</p>', escapeHtml(catNote) + '</p>')}</div>
         </div>`,
         kk1, kkx, kk2,
       };
