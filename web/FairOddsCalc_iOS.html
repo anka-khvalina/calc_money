@@ -655,6 +655,20 @@
     .goal-predict-table--1x2 td.odds{
       font-weight:700; font-size:15px; color:#0f172a;
     }
+    .goal-predict-table--1x2 tr.bt5-tendency-row td.odds{
+      font-size:20px; line-height:1.25;
+    }
+    .goal-predict-table--1x2 tr.bt5-tendency-row td.lbl{
+      font-size:13px; font-weight:600; color:#334155;
+    }
+    .goal-predict-table--1x2 tr.bt5-tendency-row .trends-rec{
+      font-size:18px; font-weight:700; margin-left:0;
+    }
+    .bt5-no-tendency-banner{
+      margin-top:8px; padding:10px 12px; border-radius:8px;
+      border:2px solid #f59e0b; background:#fffbeb; color:#92400e;
+      font-size:16px; font-weight:800; text-align:center; letter-spacing:.03em;
+    }
     .goal-predict-table--1x2 td.prob{
       font-size:12px; color:#64748b;
     }
@@ -10987,6 +11001,13 @@ bash scripts/update_and_serve.sh --start</div>
         : 'Свежая тенденция отдельно от R/B. Весь диапазон ниже базы — ↓, весь выше — ↑.';
       return `<span class="trends-rec ${info.cls}" title="${escapeHtml(title)}">${escapeHtml(info.text)}</span>`;
     }
+    function bt5HasActiveTendency(ft){
+      return !!(ft && ((ft.home && ft.home.signal) || (ft.away && ft.away.signal)));
+    }
+    function bt5NoTendencyBannerHtml(ft){
+      if (bt5HasActiveTendency(ft)) return '';
+      return `<div class="bt5-no-tendency-banner" id="bt5NoTendencyBanner" role="status">Нет тенденции</div>`;
+    }
     function bt5TendencyRowHtml(ft, snap){
       const kk1 = snap && snap.kk1, kkx = snap && snap.kkx, kk2 = snap && snap.kk2;
       const range = ft && ft.rangeAvailable && ft.range ? ft.range : null;
@@ -11276,6 +11297,17 @@ bash scripts/update_and_serve.sh --start</div>
         row.outerHTML = html;
       } else {
         table.tBodies[0].insertAdjacentHTML('beforeend', html);
+      }
+      const block = table.closest('.goal-predict-block');
+      if (!block) return;
+      let banner = block.querySelector('#bt5NoTendencyBanner');
+      const want = bt5NoTendencyBannerHtml(ft);
+      if (!want) {
+        if (banner) banner.remove();
+      } else if (banner) {
+        banner.outerHTML = want;
+      } else {
+        table.insertAdjacentHTML('afterend', want);
       }
     }
     function trendsPatchLineOddsRanges(){
@@ -14151,6 +14183,7 @@ bash scripts/update_and_serve.sh --start</div>
               ${bt5TendencyRowHtml(ft, { kk1, kkx, kk2 })}
             </tbody>
           </table>
+          ${bt5NoTendencyBannerHtml(ft)}
           ${hasRec ? '<div class="hint" style="margin-top:4px">В скобках R/B — точечный кэф (куда двигать). Зелёный — поднять, красный — опустить. Свежая тенденция — третья строка таблицы. Маржа как у базы. Линию не меняет.</div>' : ''}
         </div>`,
         kk1, kkx, kk2,
