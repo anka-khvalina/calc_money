@@ -9,6 +9,7 @@
 # Переменные:
 #   FAIR_ODDS_BRANCH   ветка для git pull (default: cursor/docs-train-calc-epl-fixes-17b5)
 #   FAIR_ODDS_WEB_PORT порт веб+прокси (default: 8080)
+#   FAIR_ODDS_LAN_IP   явный LAN IP (иначе auto-detect; домашний Mac: 192.168.1.35)
 #   HISTORY_API_PORT   порт History API на localhost (default: 8765)
 
 set -euo pipefail
@@ -20,6 +21,8 @@ RUN_DIR="$ROOT/.run"
 BRANCH="${FAIR_ODDS_BRANCH:-cursor/bulk-match-weight-17b5}"
 WEB_PORT="${FAIR_ODDS_WEB_PORT:-8080}"
 API_PORT="${HISTORY_API_PORT:-8765}"
+# Optional override when auto-detect picks the wrong iface (current home LAN: 192.168.1.35).
+LAN_IP_OVERRIDE="${FAIR_ODDS_LAN_IP:-}"
 DO_PULL=1
 DO_START=0
 
@@ -40,6 +43,10 @@ done
 
 detect_lan_ip() {
   local ip=""
+  if [[ -n "${LAN_IP_OVERRIDE}" ]]; then
+    echo "$LAN_IP_OVERRIDE"
+    return 0
+  fi
   if [[ "$(uname -s)" == "Darwin" ]]; then
     for iface in en0 en1 en2; do
       ip="$(ipconfig getifaddr "$iface" 2>/dev/null || true)"
@@ -53,7 +60,7 @@ detect_lan_ip() {
     ip="$(ip -4 route get 1.1.1.1 2>/dev/null | awk '{for(i=1;i<=NF;i++) if($i=="src"){print $(i+1); exit}}' || true)"
   fi
   if [[ -z "$ip" ]]; then
-    echo "Не удалось определить IP в локальной сети." >&2
+    echo "Не удалось определить IP в локальной сети. Задайте FAIR_ODDS_LAN_IP=192.168.1.35" >&2
     exit 1
   fi
   echo "$ip"

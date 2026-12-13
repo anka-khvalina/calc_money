@@ -57,12 +57,18 @@ bash scripts/update_and_serve.sh --start
 
 **Важно:** не используйте `python3 -m http.server` для доступа с другого ПК — API не проксируется.
 
-**На втором устройстве:** `http://192.168.1.195:8080/FairOddsCalc_iOS.html`
+**На втором устройстве (текущий домашний LAN):** `http://192.168.1.35:8080/FairOddsCalc_iOS.html`
+
+Если auto-detect берёт не тот интерфейс:
+
+```bash
+FAIR_ODDS_LAN_IP=192.168.1.35 bash scripts/update_and_serve.sh --start
+```
 
 Проверка с ПК мужа (PowerShell):
 
 ```powershell
-curl http://192.168.1.195:8080/health
+curl http://192.168.1.35:8080/health
 ```
 
 Должно вернуть `{"ok":true}`.

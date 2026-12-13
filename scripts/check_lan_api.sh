@@ -4,9 +4,14 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 WEB_PORT="${FAIR_ODDS_WEB_PORT:-8080}"
 API_PORT="${HISTORY_API_PORT:-8765}"
+LAN_IP_OVERRIDE="${FAIR_ODDS_LAN_IP:-}"
 
 detect_lan_ip() {
   local ip=""
+  if [[ -n "${LAN_IP_OVERRIDE}" ]]; then
+    echo "$LAN_IP_OVERRIDE"
+    return 0
+  fi
   if [[ "$(uname -s)" == "Darwin" ]]; then
     for iface in en0 en1 en2; do
       ip="$(ipconfig getifaddr "$iface" 2>/dev/null || true)"
