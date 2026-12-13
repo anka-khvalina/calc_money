@@ -9,7 +9,7 @@
 | **Desktop** (Tkinter) | `python3 app/fair_odds_calc.py` |
 | **Web / iOS** | `cd web && python3 -m http.server 8080` → [FairOddsCalc_iOS.html](web/FairOddsCalc_iOS.html) |
 | **History API** | `bash scripts/run_history_api.sh` |
-| **LAN (Mac + второй ПК)** | `bash scripts/update_and_serve.sh --start` |
+| **LAN (Mac + второй ПК)** | `FAIR_ODDS_LAN_IP=192.168.1.35 bash scripts/update_and_serve.sh --start` → `http://192.168.1.35:8080/FairOddsCalc_iOS.html` |
 
 Подробнее: [app/README.md](app/README.md), [docs/ios-preview.md](docs/ios-preview.md), [docs/scripts.md](docs/scripts.md).
 

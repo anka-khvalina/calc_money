@@ -16,7 +16,9 @@ bash scripts/update_and_serve.sh --start
 3. запустит History API на `127.0.0.1:8765`;
 4. запустит `scripts/serve_lan.py` на порту **8080** — статика + прокси `/api/*` и `/health`.
 
-На втором устройстве откройте: `http://<IP-Mac>:8080/FairOddsCalc_iOS.html`
+На втором устройстве откройте (текущий домашний LAN): `http://192.168.1.35:8080/FairOddsCalc_iOS.html`
+
+При необходимости зафиксируйте IP: `FAIR_ODDS_LAN_IP=192.168.1.35 bash scripts/update_and_serve.sh --start`
 
 > Не используйте `python3 -m http.server` для доступа с другого ПК — API не проксируется.
 
@@ -44,6 +46,9 @@ bash scripts/update_and_serve.sh --no-pull
 # другая ветка
 FAIR_ODDS_BRANCH=cursor/bulk-match-weight-17b5 bash scripts/update_and_serve.sh --start
 
+# явный LAN IP (домашний Mac)
+FAIR_ODDS_LAN_IP=192.168.1.35 bash scripts/update_and_serve.sh --start
+
 # логи
 bash scripts/logs.sh
 bash scripts/logs.sh -f          # follow
@@ -53,7 +58,7 @@ bash scripts/logs.sh -f --api    # только API
 bash scripts/stop_servers.sh
 
 # проверка с другого ПК
-curl http://192.168.x.x:8080/health
+curl http://192.168.1.35:8080/health
 
 # сброс дерби: все матчи → не дерби (derby_weight=0)
 python3 scripts/reset_derby_flags.py --dry-run
@@ -66,6 +71,7 @@ python3 scripts/reset_derby_flags.py
 |------------|---------|--------|
 | `FAIR_ODDS_BRANCH` | см. скрипт | ветка для `git pull` |
 | `FAIR_ODDS_WEB_PORT` | `8080` | порт веб+прокси |
+| `FAIR_ODDS_LAN_IP` | auto-detect | явный LAN IP (дома: `192.168.1.35`) |
 | `HISTORY_API_PORT` | `8765` | порт History API (localhost) |
 
 ## Файлы состояния
