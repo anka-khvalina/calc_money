@@ -860,11 +860,6 @@
     .goal-train-results.has-model{
       grid-template-columns:1fr;
     }
-    /* Anna: hide training-data / model-coef panels on the line form (calc unchanged). */
-    #goalTrainDataCard,
-    #goalTrainCoefCard{
-      display:none !important;
-    }
     .goal-train-results .goal-train-card{
       margin-top:0; height:100%;
       max-height:min(70vh, 720px); overflow:auto;
@@ -1363,14 +1358,7 @@ Osasuna,Leganes,2.40,3.25,3.10</textarea>
         <div id="goalTrainChips" class="goal-train-chips" aria-live="polite"></div>
       </div>
       <div id="goalTrainResults" class="goal-train-results">
-        <div id="goalTrainDataCard" class="goal-train-card" style="display:none" hidden aria-hidden="true">
-          <h4><span aria-hidden="true">📊</span> Данные обучения</h4>
-          <div id="goalTrainDataBody"></div>
-        </div>
-        <div id="goalTrainCoefCard" class="goal-train-card" style="display:none" hidden aria-hidden="true">
-          <h4><span aria-hidden="true">⚙️</span> Коэффициенты модели</h4>
-          <div id="goalTrainCoefBody"></div>
-        </div>
+        <!-- «Данные обучения» / «Коэффициенты модели» removed from line form (Anna). -->
         <div id="goalTrainRatingsCard" class="goal-train-card" style="display:none">
           <h4><span aria-hidden="true">🏆</span> Рейтинги команд</h4>
           <div id="goalTrainRatingsBody"></div>
@@ -9472,164 +9460,12 @@ bash scripts/update_and_serve.sh --start</div>
         + '</tbody></table>';
     }
     function goalRenderTrainDataPanel(){
-      const box = document.getElementById('goalTrainDataBody');
-      const card = document.getElementById('goalTrainDataCard');
-      if (!box || !card) return;
-      // Hidden on the line form (Anna); keep DOM/render path for possible later restore.
-      card.style.display = 'none';
-      card.hidden = true;
-      if (!goalLoadedRaw || !goalLoadedRaw.length || !goalLoadedMeta){
-        return;
-      }
-      goalReadSeasonWeightsFromUI();
-      const meta = goalLoadedMeta;
-      const cfg = gmCfg();
-      const seasonRows = (meta.seasonIds || []).map(sid => {
-        const s = goalLineSeasons.find(x => x.season_id === sid);
-        const w = goalSeasonWeightById[sid] != null ? goalSeasonWeightById[sid] : 1;
-        const label = s ? s.season_label : String(sid);
-        const cnt = goalLoadedRaw.filter(r => r.seasonId === sid).length;
-        return [label, `${cnt} матч., вес <b>${goalFmtTrainNum(w, 2)}</b>`, ''];
-      });
-      const derbyN = goalLoadedRaw.filter(r => r.der).length;
-      const neuN = goalLoadedRaw.filter(r => r.neu).length;
-      const rotSum = gmSummarizeRotationTraining(goalLoadedRaw, cfg);
-      const mwVals = goalLoadedRaw.map(r => Number(r.mw)).filter(n => isFinite(n));
-      const mwAvg = mwVals.length ? mwVals.reduce((a,b)=>a+b,0)/mwVals.length : null;
-      const mwNonOne = mwVals.filter(n => Math.abs(n - 1) > 1e-9).length;
-      const effWBase = goalLoadedRaw.reduce((s,r)=>s+gmMatchWeight(r,cfg),0);
-      const rows = [
-        ['Лига', escapeHtml(meta.leagueName || ''), ''],
-        ['Сезоны', escapeHtml((meta.seasonLabels || []).join(', ')), ''],
-        ['Матчей в обучении', `<b>${goalLoadedRaw.length}</b>${meta.excluded ? ` <span class="small">(исключено ${meta.excluded} без полной линии)</span>` : ''}${meta.motivationExcluded ? ` <span class="small">(+${meta.motivationExcluded} motivation=нет)</span>` : ''}`, 'num'],
-        ['Период матчей', escapeHtml(goalTrainDateRange(goalLoadedRaw)), ''],
-        ['Загружено из БД', escapeHtml(goalFmtTrainDt(goalTrainState.loadedAt)), ''],
-        ['Дерби в выборке', String(derbyN), 'num'],
-        ['Нейтральных матчей', String(neuN), 'num'],
-        ['match_weight (средн.)', `${goalFmtTrainNum(mwAvg, 3)}${mwNonOne ? ` <span class="small">(${mwNonOne} ≠ 1)</span>` : ''}`, 'num'],
-        ['Ротация: полный вес', String(rotSum.full), 'num'],
-        ['Ротация: пониженный вес', String(rotSum.reduced), 'num'],
-        ['Ротация: исключено (вес 0)', String(rotSum.excluded), 'num'],
-        ['Σ training_weight (ротация)', `<b>${goalFmtTrainNum(rotSum.effective, 1)}</b>`, 'num'],
-        ['Σ w_base (сезон×mw×нейтр×рот.)', `<b>${goalFmtTrainNum(effWBase, 1)}</b>`, 'num'],
-        ['Inactive для контроля', `${meta.inactiveValid || 0}${meta.inactiveTotal ? ` из ${meta.inactiveTotal}` : ''}`, 'num'],
-        ['Подпись данных', `<code>${escapeHtml(goalComputeDataSignature(goalLoadedRaw))}</code>`, ''],
-      ];
-      const marginDiag = gmTrainMargin1x2Diagnostics(goalLoadedRaw, cfg);
-      if (marginDiag.nMatches > 0){
-        rows.push(['Маржа 1X2 (выборка)', `${goalFmtTrainNum(marginDiag.avgPct, 1)}% <span class="small">(${marginDiag.nMatches} матч., ${goalFmtTrainNum(marginDiag.minPct, 1)}–${goalFmtTrainNum(marginDiag.maxPct, 1)}%)</span>`, 'num']);
-      }
-      let html = goalRenderTrainTable(rows);
-      if (seasonRows.length){
-        html += '<div class="small" style="margin-top:8px;font-weight:600">Веса сезонов</div>'
-          + goalRenderTrainTable(seasonRows.map(([a,b]) => [a, b, 'num']));
-      }
-      const rr = rotSum.reasons || {};
-      html += '<div class="small" style="margin-top:8px;font-weight:600">Ротация составов (training_weight)</div>'
-        + goalRenderTrainTable([
-          ['Сильная хоз / гост / обе', `${rr.high_home||0} / ${rr.high_away||0} / ${rr.high_both||0}`, 'num'],
-          ['Умеренная хоз / гост / обе', `${rr.middle_home||0} / ${rr.middle_away||0} / ${rr.middle_both||0}`, 'num'],
-          ['Без ротации', String(rr.none||0), 'num'],
-          ['Веса из конфига', `none=${goalFmtTrainNum(gmRotationTrainingWeights(cfg).none,2)}, middle=${goalFmtTrainNum(gmRotationTrainingWeights(cfg).middle,2)}, high=${goalFmtTrainNum(gmRotationTrainingWeights(cfg).high,2)}`, ''],
-        ]);
-      html += '<div class="small" style="margin-top:8px;font-weight:600">Параметры обучения</div>'
-        + goalRenderTrainTable([
-          ['Режим модели', 'Auto', ''],
-          ['Матрица', 'Auto Marginals + Gaussian Copula', ''],
-          ['Ничья', 'сумма диагонали матрицы', ''],
-        ]);
-      box.innerHTML = html;
-      // Panel stays hidden on the line form.
-      card.style.display = 'none';
-      card.hidden = true;
+      // «Данные обучения» removed from line form (Anna).
+      return;
     }
     function goalRenderTrainCoefPanel(){
-      const box = document.getElementById('goalTrainCoefBody');
-      const card = document.getElementById('goalTrainCoefCard');
-      if (!box || !card) return;
-      // Hidden on the line form (Anna); keep DOM/render path for possible later restore.
-      card.style.display = 'none';
-      card.hidden = true;
-      if (!gmModel){
-        return;
-      }
-      const { st, gl, cal, dClamp, calDiag, sdDiag, inactiveDiag } = gmModel;
-      const dist = gmModel.selectedDistribution || 'poisson_like';
-      const alphaFin = gmModel.alphaFinal != null ? gmModel.alphaFinal : 0;
-      const rhoFin = gmModel.rhoFinal != null ? gmModel.rhoFinal : 0;
-      const nbImprPct = gmModel.nbImprovementPct != null ? gmModel.nbImprovementPct : 0;
-      const rows = [
-        ['Обучено', escapeHtml(goalFmtTrainDt(goalTrainState.trainedAt)), ''],
-        ['Команд в модели', String(Object.keys(st.ratings).length), 'num'],
-        ['Режим модели', 'Auto', ''],
-        ['Распределение', dist === 'negbin' ? 'Negative Binomial' : 'Poisson-like', ''],
-        ['Alpha final', goalFmtTrainNum(alphaFin, 4), 'num'],
-        ['Rho final', goalFmtTrainNum(rhoFin, 4), 'num'],
-        ['NB improvement %', `${goalFmtTrainNum(nbImprPct, 2)}%`, nbImprPct >= 1 ? 'ok' : ''],
-        ['H (лига)', goalFmtTrainNum(st.H, 3), 'num'],
-        ['δ_derby', goalFmtTrainNum(st.deltaDerby, 3), 'num'],
-        ['RMSE (сила D)', goalFmtTrainNum(st.rmse, 3), 'num'],
-        ['μ (голы)', goalFmtTrainNum(gl.mu, 3), 'num'],
-        ['H_g (голы)', goalFmtTrainNum(gl.hg, 3), 'num'],
-        ['Калибр. D (dA, dB)', `${goalFmtTrainNum(gmNormalizeCal(cal).dA, 3)}, ${goalFmtTrainNum(gmNormalizeCal(cal).dB, 3)}`, 'num'],
-        ['Калибр. S (sA, sB)', `${goalFmtTrainNum(gmNormalizeCal(cal).sA, 3)}, ${goalFmtTrainNum(gmNormalizeCal(cal).sB, 3)}`, 'num'],
-        ['Калибровка 1X2', escapeHtml(calDiag ? calDiag.summary : '—'), calDiag && !calDiag.stable ? 'warn' : ''],
-      ];
-      if (gmModel.matrixCalib && gmModel.matrixCalib.status){
-        rows.push(['Статус калибровки матрицы', escapeHtml(gmModel.matrixCalib.status), '']);
-        if (gmModel.matrixCalib.nMatches != null){
-          rows.push(['Матчей калибровки', String(gmModel.matrixCalib.nMatches), 'num']);
-        }
-      }
-      if (gmModel.trainMargin1x2 && gmModel.trainMargin1x2.nMatches > 0){
-        const tm = gmModel.trainMargin1x2;
-        rows.push(['Маржа 1X2 для линии', `${goalFmtTrainNum(tm.avgPct, 1)}% <span class="small">(${tm.nMatches} матч.)</span>`, 'num']);
-      }
-      if (sdDiag && sdDiag.nEval > 0){
-        rows.push(['1X2 / PX', escapeHtml(sdDiag.summary), sdDiag.stable ? '' : 'warn']);
-        rows.push(['Средн. S рынок/модель/калибр.', `${goalFmtTrainNum(sdDiag.avgSMarket, 2)} / ${goalFmtTrainNum(sdDiag.avgSModel, 2)} / ${goalFmtTrainNum(sdDiag.avgSCal, 2)}`, 'num']);
-      }
-      const a1 = gmModel.auto1x2Calib;
-      const q = (a1 && a1.quality) || gmModel.autoMarketQuality;
-      if (a1){
-        const stLabel = a1.status === 'accepted' ? 'принята (1X2↑)'
-          : a1.status === 'rejected_keep_baseline' ? 'отклонена → baseline'
-          : (a1.status || '—');
-        rows.push(['Auto 1X2 калибровка', escapeHtml(stLabel), a1.status === 'accepted' ? 'ok' : (a1.status === 'rejected_keep_baseline' ? 'warn' : '')]);
-      }
-      if (q && q.n1x2 > 0){
-        rows.push(['1X2 MAE / RMSE (матрица)', `${goalFmtTrainNum(q.mae1x2, 4)} / ${goalFmtTrainNum(q.rmse1x2, 4)}`, 'num']);
-        rows.push(['Bias P1 / PX / P2', `${goalFmtTrainNum(q.biasP1, 4)} / ${goalFmtTrainNum(q.biasPX, 4)} / ${goalFmtTrainNum(q.biasP2, 4)}`, 'num']);
-        rows.push(['Доля завыш./заниж. PX', `${goalFmtTrainNum(q.pctOverPX, 0)}% / ${goalFmtTrainNum(q.pctUnderPX, 0)}%`, 'num']);
-        if (q.nAh > 0){
-          rows.push(['AH MAE линия / кэфы@mkt', `${goalFmtTrainNum(q.maeAhLine, 3)} / ${goalFmtTrainNum(q.maeAhOdds, 3)}`, 'num']);
-        }
-        if (q.nOu > 0){
-          rows.push(['OU MAE линия / кэфы@mkt', `${goalFmtTrainNum(q.maeOuLine, 3)} / ${goalFmtTrainNum(q.maeOuOdds, 3)}`, 'num']);
-        }
-        if (a1 && a1.before && a1.after && a1.status === 'accepted'){
-          rows.push(['1X2 MAE до → после', `${goalFmtTrainNum(a1.before.mae1x2, 4)} → ${goalFmtTrainNum(a1.after.mae1x2, 4)}`, 'ok']);
-        }
-      }
-      const lwDiag = (gmModelAuto||gmModel||{}).lineWeightDiag;
-      if (lwDiag && lwDiag.nMatches > 0){
-        rows.push(['lineWeightMode', String(lwDiag.mode||'').toUpperCase(), '']);
-        rows.push(['Avg w_line_AH / affected', `${goalFmtTrainNum(lwDiag.avg, 2)} / ${lwDiag.nAffected}`, 'num']);
-      }
-      if (inactiveDiag && inactiveDiag.nEval > 0){
-        rows.push(['Inactive D vs эталон', escapeHtml(inactiveDiag.summary), inactiveDiag.pctOverGap > 55 ? 'warn' : '']);
-      }
-      if (dClamp){
-        const clampCls = (dClamp.pct > 2 || dClamp.nSensitive > 0) ? 'warn' : '';
-        const clampDetail = dClamp.nHit
-          ? `${dClamp.nHit} из ${dClamp.nTotal} (${goalFmtTrainNum(dClamp.pct, 1)}%)`
-          : `0 из ${dClamp.nTotal}`;
-        rows.push(['D clamp', clampDetail, clampCls]);
-      }
-      box.innerHTML = goalRenderTrainTable(rows);
-      // Panel stays hidden on the line form.
-      card.style.display = 'none';
-      card.hidden = true;
+      // «Коэффициенты модели» removed from line form (Anna).
+      return;
     }
     function goalTrainQuality(n){
       if (n < 2) return { tier: 'error', short: 'Слишком мало матчей', detail: 'Нужно минимум 2 матча с полной линией.' };
