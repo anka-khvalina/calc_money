@@ -654,14 +654,13 @@
     .goal-predict-table--1x2 td.odds{
       font-weight:700; font-size:15px; color:#0f172a;
     }
-    .goal-predict-table--1x2 tr.bt5-tendency-row td.odds{
-      font-size:20px; line-height:1.25;
+    .goal-predict-table--1x2 td.odds .odds-stack{
+      display:flex; flex-direction:column; align-items:center; gap:2px;
     }
-    .goal-predict-table--1x2 tr.bt5-tendency-row td.lbl{
-      font-size:13px; font-weight:600; color:#334155;
-    }
-    .goal-predict-table--1x2 tr.bt5-tendency-row .trends-rec{
-      font-size:18px; font-weight:700; margin-left:0;
+    .goal-predict-table--1x2 td.odds .odds-main{ line-height:1.2; }
+    .goal-predict-table--1x2 td.odds .bt5-under-odds{
+      display:block; font-size:12px; font-weight:700; line-height:1.2; margin-top:1px;
+      white-space:nowrap;
     }
     .bt5-no-tendency-banner{
       margin-top:8px; padding:10px 12px; border-radius:8px;
@@ -10824,17 +10823,22 @@ bash scripts/update_and_serve.sh --start</div>
       }
       return `<span class="trends-rec" title="${title}"><span class="trends-rec-lbl">${label}</span>н/д</span>`;
     }
-    /** 2.08 (R 2.15 · B 2.20). Свежая тенденция — отдельная 3-я строка таблицы, не суффикс. */
+    /** 2.08 (R 2.15); свежая тенденция — строкой ниже в той же ячейке (меньше шрифт). Совет только R. */
     function trendsLineOddsHtml(baseOdds, both, outcome){
       const base = (baseOdds > 1) ? Number(baseOdds).toFixed(2) : '—';
-      const have = trendsLastResult && (trendsLastResult.ridge || trendsLastResult.bayesian);
-      let core = base;
-      if (have){
+      const haveR = !!(trendsLastResult && trendsLastResult.ridge);
+      let main = base;
+      if (haveR){
         const r = trendsPointBit('R', both && both.ridge, baseOdds, 'Ridge: точка K=1/(p−ê), та же маржа. Зелёный — поднять кэф, красный — опустить.');
-        const b = trendsPointBit('B', both && both.bayes, baseOdds, 'Байес: точка по ê (не края intervalPred), та же маржа.');
-        core = `${base} <span class="trends-rec-wrap">(${r} · ${b})</span>`;
+        main = `${base} <span class="trends-rec-wrap">(${r})</span>`;
       }
-      return core;
+      const ft = trendsLastResult && trendsLastResult.freshTendency;
+      const range = ft && ft.rangeAvailable && ft.range ? ft.range : null;
+      const key = String(outcome || '').toLowerCase();
+      const band = range && (key === 'home' || key === 'draw' || key === 'away') ? range[key] : null;
+      const under = bt5UnderOddsHtml(baseOdds, band);
+      if (!under) return `<div class="odds-stack"><div class="odds-main">${main}</div></div>`;
+      return `<div class="odds-stack"><div class="odds-main">${main}</div>${under}</div>`;
     }
     function bt5ScenarioOdds(p, useM, mg){
       if (!(p > 0) || !isFinite(Number(p))) return null;
@@ -10989,13 +10993,14 @@ bash scripts/update_and_serve.sh --start</div>
       const b = Math.max(lo, hi).toFixed(2);
       return { arrow, cls, text: `${arrow ? arrow + ' ' : ''}${a}–${b}` };
     }
-    function bt5TendencyCellHtml(baseOdds, band){
+    function bt5UnderOddsHtml(baseOdds, band){
+      if (!band || band.lo == null || band.hi == null) return '';
       const info = bt5RangeArrow(baseOdds, band);
-      if (info.text === '—') return '<span class="trends-rec" title="Нет диапазона свежей тенденции">—</span>';
+      if (!info || info.text === '—') return '';
       const title = (band && band.label)
         ? String(band.label)
-        : 'Свежая тенденция отдельно от R/B. Весь диапазон ниже базы — ↓, весь выше — ↑.';
-      return `<span class="trends-rec ${info.cls}" title="${escapeHtml(title)}">${escapeHtml(info.text)}</span>`;
+        : 'Свежая тенденция. Весь диапазон ниже базы — ↓ (зелёный), весь выше — ↑ (красный).';
+      return `<span class="bt5-under-odds ${info.cls}" title="${escapeHtml(title)}">${escapeHtml(info.text)}</span>`;
     }
     function bt5HasActiveTendency(ft){
       return !!(ft && ((ft.home && ft.home.signal) || (ft.away && ft.away.signal)));
@@ -11003,16 +11008,6 @@ bash scripts/update_and_serve.sh --start</div>
     function bt5NoTendencyBannerHtml(ft){
       if (bt5HasActiveTendency(ft)) return '';
       return `<div class="bt5-no-tendency-banner" id="bt5NoTendencyBanner" role="status">Нет тенденции</div>`;
-    }
-    function bt5TendencyRowHtml(ft, snap){
-      const kk1 = snap && snap.kk1, kkx = snap && snap.kkx, kk2 = snap && snap.kk2;
-      const range = ft && ft.rangeAvailable && ft.range ? ft.range : null;
-      return `<tr class="bt5-tendency-row">
-        <td class="lbl">Кэфы по свежей тенденции</td>
-        <td class="odds">${bt5TendencyCellHtml(kk1, range && range.home)}</td>
-        <td class="odds">${bt5TendencyCellHtml(kkx, range && range.draw)}</td>
-        <td class="odds">${bt5TendencyCellHtml(kk2, range && range.away)}</td>
-      </tr>`;
     }
     function bt5FmtOdds(o){
       if (!o) return '';
@@ -11287,12 +11282,19 @@ bash scripts/update_and_serve.sh --start</div>
       const snap = lastLine1x2Snap;
       const ft = trendsLastResult && trendsLastResult.freshTendency;
       if (snap && ft) bt5EnsureOddsRange(ft, snap.useM, snap.mg, snap.kk1, snap.kk2, snap.p1, snap.p2);
-      let row = table.querySelector('tr.bt5-tendency-row');
-      const html = bt5TendencyRowHtml(ft, snap || {});
-      if (row) {
-        row.outerHTML = html;
-      } else {
-        table.tBodies[0].insertAdjacentHTML('beforeend', html);
+      // Drop legacy third row if still present from an older render.
+      table.querySelectorAll('tr.bt5-tendency-row').forEach(r => r.remove());
+      if (snap){
+        const row = table.querySelector('tbody tr');
+        const cells = row ? row.querySelectorAll('td.odds') : [];
+        if (cells.length >= 3){
+          const r1 = trendsRecOddsBoth(snap.p1, 'HOME', snap.useM, snap.mg);
+          const rx = trendsRecOddsBoth(snap.px, 'DRAW', snap.useM, snap.mg);
+          const r2 = trendsRecOddsBoth(snap.p2, 'AWAY', snap.useM, snap.mg);
+          cells[0].innerHTML = trendsLineOddsHtml(snap.kk1, r1, 'home');
+          cells[1].innerHTML = trendsLineOddsHtml(snap.kkx, rx, 'draw');
+          cells[2].innerHTML = trendsLineOddsHtml(snap.kk2, r2, 'away');
+        }
       }
       const block = table.closest('.goal-predict-block');
       if (!block) return;
@@ -14105,7 +14107,7 @@ bash scripts/update_and_serve.sh --start</div>
       const r1 = trendsRecOddsBoth(mk.p1, 'HOME', useM, mg);
       const rx = trendsRecOddsBoth(mk.px, 'DRAW', useM, mg);
       const r2 = trendsRecOddsBoth(mk.p2, 'AWAY', useM, mg);
-      const hasRec = [r1, rx, r2].some(x => x && (x.ridge || x.bayes));
+      const hasRec = [r1, rx, r2].some(x => x && x.ridge);
       const ft = trendsLastResult && trendsLastResult.freshTendency;
       bt5EnsureOddsRange(ft, useM, mg, kk1, kk2, mk.p1, mk.p2);
       const picked = (typeof goalPredSelectedTeams === 'function') ? goalPredSelectedTeams() : null;
@@ -14174,11 +14176,10 @@ bash scripts/update_and_serve.sh --start</div>
                 <td class="odds">${trendsLineOddsHtml(kk2, r2, 'away')}</td>
               </tr>
               <tr><td class="lbl">Вероятность</td><td class="prob">${(mk.p1*100).toFixed(1)}%</td><td class="prob">${(mk.px*100).toFixed(1)}%</td><td class="prob">${(mk.p2*100).toFixed(1)}%</td></tr>
-              ${bt5TendencyRowHtml(ft, { kk1, kkx, kk2 })}
             </tbody>
           </table>
           ${bt5NoTendencyBannerHtml(ft)}
-          ${hasRec ? '<div class="hint" style="margin-top:4px">В скобках R/B — точечный кэф (куда двигать). Зелёный — поднять, красный — опустить. Свежая тенденция — третья строка таблицы. Маржа как у базы. Линию не меняет.</div>' : ''}
+          ${hasRec ? '<div class="hint" style="margin-top:4px">В скобках R — точечный кэф (куда двигать). Зелёный — поднять, красный — опустить. Свежая тенденция — строкой под кэфом (↓/↑). Маржа как у базы. Линию не меняет.</div>' : ''}
           <div id="bt5FreshBlock">${bt5DetailsHtml(ft, probe, catNote)}</div>
         </div>`,
         kk1, kkx, kk2,
