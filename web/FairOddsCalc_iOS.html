@@ -663,6 +663,7 @@
       text-align:left; background:#f8fafc; color:#64748b; font-weight:500;
       width:auto; padding-right:10px;
     }
+    /* 1X2 + Total share the same coeff / tendency hierarchy */
     .goal-predict-table--1x2 td.odds,
     .goal-predict-table--total td.odds{
       font-weight:700; font-size:15px; color:#0f172a;
@@ -678,6 +679,7 @@
       display:block; font-size:12px; font-weight:700; line-height:1.2; margin-top:1px;
       white-space:nowrap;
     }
+    .goal-predict-table--1x2 td.prob,
     .goal-predict-table--total td.prob{
       font-size:12px; color:#64748b;
     }
@@ -689,9 +691,6 @@
     .bt5-no-tendency-why{
       margin-top:4px; font-size:12px; font-weight:500; letter-spacing:0; line-height:1.35;
       opacity:.92;
-    }
-    .goal-predict-table--1x2 td.prob{
-      font-size:12px; color:#64748b;
     }
     .goal-predict-table--compare{
       width:100%;
@@ -11381,8 +11380,9 @@ bash scripts/update_and_serve.sh --start</div>
       </div>`;
     }
     function bt5OuDetailsHtml(ft){
+      // Same shell as 1X2 bt5DetailsHtml — injected into #bt5OuFreshBlock.
       if (!ft){
-        return `<div class="bt5-form-tendency" id="bt5OuFreshBlock">
+        return `<div class="bt5-form-tendency">
           <p class="hint" style="margin:0 0 8px">Свежая тенденция Total появится после «Рассчитать тенденции».</p>
           <details class="trends-matches">
             <summary>Показать матчи</summary>
@@ -11401,11 +11401,11 @@ bash scripts/update_and_serve.sh --start</div>
       const hasSeries = bt5OuHasActiveTendency(ft);
       const emptySeries = hasSeries
         ? ''
-        : '<p class="hint" style="margin:0 0 8px">Серии Total нет ни у одной стороны — внутри только доступная история (если есть).</p>';
-      return `<div class="bt5-form-tendency" id="bt5OuFreshBlock">
-        <p class="hint">Свежая тенденция Total (Δ по Over): ${escapeHtml(status)}.</p>
+        : '<p class="hint" style="margin:0 0 8px">Серии Total нет ни у одной стороны — внутри только доступная история матчей (если есть).</p>';
+      return `<div class="bt5-form-tendency">
+        <p class="hint">Свежая тенденция Total: ${escapeHtml(status)}.</p>
         ${history}
-        <p class="bt5-odds-legend">Δ кэф = Наши − Closing по Over. Δ п.п. — our P(Over) − closing. Under зеркалит знак.</p>
+        <p class="bt5-odds-legend">Δ кэф = Наши − Closing (Over): плюс (зелёный) — кэф упал; минус (красный) — хуже. Δ п.п. — справочно. Under зеркалит знак.</p>
         <details class="trends-matches">
           <summary>Показать матчи</summary>
           <div class="trends-matches-body">
@@ -11454,11 +11454,7 @@ bash scripts/update_and_serve.sh --start</div>
       const ft = trendsLastResult && trendsLastResult.freshTendencyTotal;
       const snap = lastLineOuSnap;
       if (snap && ft) bt5EnsureOuOddsRange(ft, snap.useM, snap.mg, snap.pOver, snap.pUnder);
-      if (el){
-        const html = bt5OuDetailsHtml(ft);
-        if (el.parentElement) el.outerHTML = html;
-        else el.innerHTML = html;
-      }
+      if (el) el.innerHTML = bt5OuDetailsHtml(ft);
       bt5PatchTotalTendencyRow();
     }
     bindClick('goalTrends', () => { trendsRun().catch(e => console.error(e)); });
@@ -14334,25 +14330,23 @@ bash scripts/update_and_serve.sh --start</div>
           </table>
         </div>
         <div class="goal-predict-block" id="goalTotalBlock">
-          <h5>Total — Auto · ${tag}</h5>
+          <h5>Total ${t.line} — Auto · ${tag}</h5>
           <table class="goal-predict-table goal-predict-table--total">
-            <thead><tr><th class="lbl"></th><th>Линия</th><th>Over</th><th>Under</th></tr></thead>
+            <thead><tr><th class="lbl"></th><th>Over</th><th>Under</th></tr></thead>
             <tbody>
               <tr><td class="lbl">Коэффициент</td>
-                <td class="num">${t.line}</td>
                 <td class="odds">${bt5OuLineOddsHtml(ot, bandO)}</td>
                 <td class="odds">${bt5OuLineOddsHtml(ut, bandU)}</td>
               </tr>
               <tr><td class="lbl">Вероятность</td>
-                <td></td>
                 <td class="prob">${(pOver*100).toFixed(1)}%</td>
                 <td class="prob">${(pUnder*100).toFixed(1)}%</td>
               </tr>
             </tbody>
           </table>
           ${bt5OuNoTendencyBannerHtml(ftOu)}
-          <div class="hint" style="margin-top:4px">Свежая тенденция Total — строкой под кэфом Over/Under (↓/↑). Δ по P(Over); Under зеркалит. Маржа как у базы. Линию не меняет.</div>
-          ${bt5OuDetailsHtml(ftOu)}
+          <div class="hint" style="margin-top:4px">Свежая тенденция — строкой под кэфом (↓/↑). Зелёный — опустить кэф, красный — поднять. Маржа как у базы. Линию не меняет.</div>
+          <div id="bt5OuFreshBlock">${bt5OuDetailsHtml(ftOu)}</div>
         </div>`,
         t, a, ot, ut, ah, aa, ahLine,
       };
