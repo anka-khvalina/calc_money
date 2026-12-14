@@ -663,6 +663,36 @@
       text-align:left; background:#f8fafc; color:#64748b; font-weight:500;
       width:auto; padding-right:10px;
     }
+    /* Shared market-table shell: same label width → first data columns on one vertical line */
+    .goal-predict-block--mkt{
+      width:100%; max-width:560px;
+    }
+    .goal-predict-table--1x2,
+    .goal-predict-table--ah,
+    .goal-predict-table--total{
+      table-layout:fixed;
+      width:100%;
+    }
+    .goal-predict-table--1x2 th.lbl,
+    .goal-predict-table--1x2 td.lbl,
+    .goal-predict-table--ah th.lbl,
+    .goal-predict-table--ah td.lbl,
+    .goal-predict-table--total th.lbl,
+    .goal-predict-table--total td.lbl{
+      width:118px;
+      min-width:118px;
+      max-width:118px;
+      box-sizing:border-box;
+    }
+    .goal-predict-table--1x2 th:not(.lbl),
+    .goal-predict-table--1x2 td:not(.lbl),
+    .goal-predict-table--ah th:not(.lbl),
+    .goal-predict-table--ah td:not(.lbl),
+    .goal-predict-table--total th:not(.lbl),
+    .goal-predict-table--total td:not(.lbl){
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
     /* 1X2 + AH + Total: same coefficient font size */
     .goal-predict-table--1x2 td.odds,
     .goal-predict-table--ah td.odds,
@@ -681,6 +711,7 @@
       white-space:nowrap;
     }
     .goal-predict-table--1x2 td.prob,
+    .goal-predict-table--ah td.prob,
     .goal-predict-table--total td.prob{
       font-size:12px; color:#64748b;
     }
@@ -14288,7 +14319,7 @@ bash scripts/update_and_serve.sh --start</div>
       } catch (_e) {}
       bt5LastCatNote = catNote || '';
       return {
-        html: `<div class="goal-predict-block" id="goal1x2Block">
+        html: `<div class="goal-predict-block goal-predict-block--mkt" id="goal1x2Block">
           <h5>1X2 — Legacy · ${tag}</h5>
           <table class="goal-predict-table goal-predict-table--1x2">
             <thead><tr><th class="lbl"></th><th>П1 (${escapeHtml(home)})</th><th>X</th><th>П2 (${escapeHtml(away)})</th></tr></thead>
@@ -14313,7 +14344,8 @@ bash scripts/update_and_serve.sh --start</div>
       const t=mk.mainTotal, [ot,ut]=k2(1/t.over,1/t.under,t.over,t.under);
       const a=mk.mainAh, [ah,aa]=k2(1/a.home,1/a.away,a.home,a.away);
       const ahLine=`${a.line>=0?'+':''}${a.line}`;
-      // mainTotal.over/under are fair odds (same as 1/p); convert to fair probs for Δ bands.
+      // mainAh/mainTotal .home/.away/.over/.under are fair odds → fair probs = 1/odds.
+      const pAhHome = 1 / Number(a.home), pAhAway = 1 / Number(a.away);
       const pOver = 1 / Number(t.over), pUnder = 1 / Number(t.under);
       lastLineOuSnap = {
         line: t.line, pOver, pUnder, ot, ut, useM: !!useM, mg: mg || 0, tag,
@@ -14323,14 +14355,23 @@ bash scripts/update_and_serve.sh --start</div>
       const bandO = ftOu && ftOu.range ? ftOu.range.over : null;
       const bandU = ftOu && ftOu.range ? ftOu.range.under : null;
       return {
-        html: `<div class="goal-predict-block">
-          <h5>Asian Handicap — Auto · ${tag}</h5>
+        html: `<div class="goal-predict-block goal-predict-block--mkt" id="goalAhBlock">
+          <h5>Asian Handicap ${ahLine} — Auto · ${tag}</h5>
           <table class="goal-predict-table goal-predict-table--ah">
-            <thead><tr><th class="lbl">Линия</th><th>Хозяева</th><th>Гости</th></tr></thead>
-            <tbody><tr><td>${ahLine}</td><td class="odds">${ah.toFixed(2)}</td><td class="odds">${aa.toFixed(2)}</td></tr></tbody>
+            <thead><tr><th class="lbl"></th><th>Хозяева</th><th>Гости</th></tr></thead>
+            <tbody>
+              <tr><td class="lbl">Коэффициент</td>
+                <td class="odds">${ah.toFixed(2)}</td>
+                <td class="odds">${aa.toFixed(2)}</td>
+              </tr>
+              <tr><td class="lbl">Вероятность</td>
+                <td class="prob">${(pAhHome*100).toFixed(1)}%</td>
+                <td class="prob">${(pAhAway*100).toFixed(1)}%</td>
+              </tr>
+            </tbody>
           </table>
         </div>
-        <div class="goal-predict-block" id="goalTotalBlock">
+        <div class="goal-predict-block goal-predict-block--mkt" id="goalTotalBlock">
           <h5>Total ${t.line} — Auto · ${tag}</h5>
           <table class="goal-predict-table goal-predict-table--total">
             <thead><tr><th class="lbl"></th><th>Over</th><th>Under</th></tr></thead>
