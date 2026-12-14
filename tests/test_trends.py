@@ -25,15 +25,18 @@ def test_proportional_probs_sum_one():
     assert abs(p1 + px + p2 - 1.0) < 1e-12
 
 
-def test_extract_our_prefers_probability():
+def test_extract_our_prefers_probability_when_consistent_with_odds():
+    p1, px, p2 = 0.5, 0.3, 0.2
+    mg = 0.03
+    k1, kx, k2 = 1 / (p1 * (1 + mg)), 1 / (px * (1 + mg)), 1 / (p2 * (1 + mg))
     data = {
         "markets": [
             {
                 "market": "1X2",
                 "outcomes": [
-                    {"outcome": "HOME", "odds": 2.5, "probability": 0.5},
-                    {"outcome": "DRAW", "odds": 4.0, "probability": 0.3},
-                    {"outcome": "AWAY", "odds": 5.0, "probability": 0.2},
+                    {"outcome": "HOME", "odds": k1, "probability": p1},
+                    {"outcome": "DRAW", "odds": kx, "probability": px},
+                    {"outcome": "AWAY", "odds": k2, "probability": p2},
                 ],
             }
         ]
@@ -43,6 +46,28 @@ def test_extract_our_prefers_probability():
     assert abs(out[0] - 0.5) < 1e-9
     assert abs(out[1] - 0.3) < 1e-9
     assert abs(out[2] - 0.2) < 1e-9
+
+
+def test_extract_our_derives_from_odds_when_probs_stale():
+    # Manual odds edit left old probability fields → fair probs from П1/X/П2.
+    data = {
+        "markets": [
+            {
+                "market": "1X2",
+                "outcomes": [
+                    {"outcome": "HOME", "odds": 2.0, "probability": 0.9},
+                    {"outcome": "DRAW", "odds": 3.5, "probability": 0.05},
+                    {"outcome": "AWAY", "odds": 4.0, "probability": 0.05},
+                ],
+            }
+        ]
+    }
+    out = tr.extract_our_1x2(data)
+    assert out is not None
+    expect = tr.proportional_probs(2.0, 3.5, 4.0)
+    assert abs(out[0] - expect[0]) < 1e-12
+    assert abs(out[1] - expect[1]) < 1e-12
+    assert abs(out[2] - expect[2]) < 1e-12
 
 
 def test_derby_flag_null_unknown():
