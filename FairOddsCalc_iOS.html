@@ -406,7 +406,7 @@
     .goal-predict-out{
       margin-top:12px; padding:12px 14px; background:#f8fafc;
       border:1px solid var(--line); border-radius:10px;
-      font-size:13px; line-height:1.4; max-height:520px; overflow:auto; color:#1a1a1a;
+      font-size:13px; line-height:1.4; max-height:min(85vh, 960px); overflow:auto; color:#1a1a1a;
       position:relative;
     }
     .goal-predict-out--empty{ color:var(--muted); }
@@ -533,6 +533,9 @@
       display:flex; flex-wrap:wrap; gap:14px; align-items:stretch; margin-top:12px;
     }
     .goal-results-col{ flex:1 1 340px; min-width:0; display:flex; flex-direction:column; }
+    /* Anna: hide right tendencies panel; line calc uses full page width. */
+    .goal-results-col--line{ flex:1 1 100%; width:100%; max-width:100%; }
+    .goal-results-col--trends{ display:none !important; }
     .goal-results-col--line .goal-predict-out,
     .goal-results-col--trends .trends-panel{
       flex:1; margin-top:0; max-height:none;
@@ -587,13 +590,25 @@
     .trends-rec-lbl{ font-size:11px; font-weight:700; margin-right:2px; }
     .trends-verdict{ font-size:12px; color:#475569; line-height:1.3; max-width:140px; white-space:normal; }
     .trends-stale{ margin:8px 0; padding:8px 10px; border-radius:8px; border:1px solid #fde68a; background:#fffbeb; color:#92400e; font-size:13px; }
-    .trends-matches{ margin-top:10px; font-size:12px; }
-    .trends-matches summary{ cursor:pointer; font-weight:600; color:#334155; }
+    .trends-matches{
+      margin-top:10px; font-size:13px;
+      border:1px solid #cbd5e1; border-radius:8px; background:#fff;
+      padding:0;
+    }
+    .trends-matches > summary{
+      cursor:pointer; font-weight:700; color:#0f172a; font-size:14px;
+      list-style:none; padding:10px 12px; user-select:none;
+    }
+    .trends-matches > summary::-webkit-details-marker{ display:none; }
+    .trends-matches > summary::before{ content:'▸ '; color:#334155; }
+    .trends-matches[open] > summary::before{ content:'▾ '; }
+    .trends-matches[open] > summary{ border-bottom:1px solid #e2e8f0; }
+    .trends-matches-body{ padding:8px 12px 12px; }
     .bt5-sides{
-      display:flex; flex-wrap:wrap; gap:12px; align-items:flex-start;
+      display:flex; flex-direction:column; gap:14px; align-items:stretch;
     }
     .bt5-side{
-      flex:1 1 320px; min-width:min(100%, 280px); max-width:100%;
+      flex:0 0 auto; width:100%; max-width:100%; min-width:0;
     }
     .bt5-side-head{
       font-weight:700; font-size:13px; color:#10204a; margin:0 0 4px;
@@ -619,10 +634,15 @@
     }
     .bt5-match-1x2 summary{ font-weight:500; color:#64748b; }
     .bt5-row-note{ display:block; margin-top:2px; font-size:11px; color:#92400e; }
+    .bt5-form-tendency{
+      margin-top:10px; padding-top:8px; border-top:1px solid #e2e8f0;
+    }
+    .bt5-odds-legend{
+      margin:6px 0 8px; font-size:12px; font-weight:600; line-height:1.35; color:#15803d;
+    }
+    .bt5-dev-ref{ color:#64748b; font-weight:500; }
     @media (max-width:860px){
       .goal-results-split{ flex-direction:column; }
-      .bt5-sides{ flex-direction:column; }
-      .bt5-side{ flex:1 1 auto; min-width:0; }
     }
     .goal-predict-block h5{
       margin:0 0 6px; font-size:12px; font-weight:600; color:#334155;
@@ -645,6 +665,23 @@
     }
     .goal-predict-table--1x2 td.odds{
       font-weight:700; font-size:15px; color:#0f172a;
+    }
+    .goal-predict-table--1x2 td.odds .odds-stack{
+      display:flex; flex-direction:column; align-items:center; gap:2px;
+    }
+    .goal-predict-table--1x2 td.odds .odds-main{ line-height:1.2; }
+    .goal-predict-table--1x2 td.odds .bt5-under-odds{
+      display:block; font-size:12px; font-weight:700; line-height:1.2; margin-top:1px;
+      white-space:nowrap;
+    }
+    .bt5-no-tendency-banner{
+      margin-top:8px; padding:10px 12px; border-radius:8px;
+      border:2px solid #f59e0b; background:#fffbeb; color:#92400e;
+      font-size:16px; font-weight:800; text-align:center; letter-spacing:.03em;
+    }
+    .bt5-no-tendency-why{
+      margin-top:4px; font-size:12px; font-weight:500; letter-spacing:0; line-height:1.35;
+      opacity:.92;
     }
     .goal-predict-table--1x2 td.prob{
       font-size:12px; color:#64748b;
@@ -825,7 +862,7 @@
       align-items:start; margin-top:10px;
     }
     .goal-train-results.has-model{
-      grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.1fr);
+      grid-template-columns:1fr;
     }
     .goal-train-results .goal-train-card{
       margin-top:0; height:100%;
@@ -1257,7 +1294,7 @@ Osasuna,Leganes,2.40,3.25,3.10</textarea>
       <div class="goal-section goal-section--train">
         <h3><span aria-hidden="true">🎯</span> Обучение модели</h3>
         <div class="small">
-          Загрузите данные → проверьте блок «Данные обучения» → нажмите «Обучить модель».
+          Загрузите данные → нажмите «Обучить модель».
         </div>
 
       <div class="goal-train-layout">
@@ -1325,14 +1362,7 @@ Osasuna,Leganes,2.40,3.25,3.10</textarea>
         <div id="goalTrainChips" class="goal-train-chips" aria-live="polite"></div>
       </div>
       <div id="goalTrainResults" class="goal-train-results">
-        <div id="goalTrainDataCard" class="goal-train-card" style="display:none">
-          <h4><span aria-hidden="true">📊</span> Данные обучения</h4>
-          <div id="goalTrainDataBody"></div>
-        </div>
-        <div id="goalTrainCoefCard" class="goal-train-card" style="display:none">
-          <h4><span aria-hidden="true">⚙️</span> Коэффициенты модели</h4>
-          <div id="goalTrainCoefBody"></div>
-        </div>
+        <!-- «Данные обучения» / «Коэффициенты модели» removed from line form (Anna). -->
         <div id="goalTrainRatingsCard" class="goal-train-card" style="display:none">
           <h4><span aria-hidden="true">🏆</span> Рейтинги команд</h4>
           <div id="goalTrainRatingsBody"></div>
@@ -1425,13 +1455,13 @@ Osasuna,Leganes,2.40,3.25,3.10</textarea>
             <p class="goal-predict-placeholder">Нажмите «Рассчитать линию» — результат появится здесь.</p>
           </div>
         </div>
-        <div class="goal-results-col goal-results-col--trends">
+        <div class="goal-results-col goal-results-col--trends" hidden aria-hidden="true">
           <div class="goal-results-col__label">Тенденции</div>
-          <div id="trendsPanel" class="trends-panel" aria-live="polite">
-            <p class="hint" style="margin:0">Сравнение наших прогнозов с рынком за текущий сезон. Не меняет расчёт линии.</p>
-            <p class="hint" id="trendsHint">Выберите лигу и команды, затем нажмите «Рассчитать тенденции».</p>
+          <div id="trendsPanel" class="trends-panel" aria-live="off">
             <div id="trendsStatus" class="trends-status" style="display:none"></div>
-            <div id="trendsBody" style="display:none"></div>
+            <!-- Right panel hidden; series expander lives under 1X2 as #bt5FreshBlock. -->
+            <div id="trendsBody" style="display:none" aria-hidden="true"></div>
+            <p class="hint" id="trendsHint" style="display:none">Выберите лигу и команды, затем нажмите «Рассчитать тенденции».</p>
           </div>
         </div>
       </div>
@@ -9434,156 +9464,12 @@ bash scripts/update_and_serve.sh --start</div>
         + '</tbody></table>';
     }
     function goalRenderTrainDataPanel(){
-      const box = document.getElementById('goalTrainDataBody');
-      const card = document.getElementById('goalTrainDataCard');
-      if (!box || !card) return;
-      if (!goalLoadedRaw || !goalLoadedRaw.length || !goalLoadedMeta){
-        card.style.display = 'none';
-        return;
-      }
-      goalReadSeasonWeightsFromUI();
-      const meta = goalLoadedMeta;
-      const cfg = gmCfg();
-      const seasonRows = (meta.seasonIds || []).map(sid => {
-        const s = goalLineSeasons.find(x => x.season_id === sid);
-        const w = goalSeasonWeightById[sid] != null ? goalSeasonWeightById[sid] : 1;
-        const label = s ? s.season_label : String(sid);
-        const cnt = goalLoadedRaw.filter(r => r.seasonId === sid).length;
-        return [label, `${cnt} матч., вес <b>${goalFmtTrainNum(w, 2)}</b>`, ''];
-      });
-      const derbyN = goalLoadedRaw.filter(r => r.der).length;
-      const neuN = goalLoadedRaw.filter(r => r.neu).length;
-      const rotSum = gmSummarizeRotationTraining(goalLoadedRaw, cfg);
-      const mwVals = goalLoadedRaw.map(r => Number(r.mw)).filter(n => isFinite(n));
-      const mwAvg = mwVals.length ? mwVals.reduce((a,b)=>a+b,0)/mwVals.length : null;
-      const mwNonOne = mwVals.filter(n => Math.abs(n - 1) > 1e-9).length;
-      const effWBase = goalLoadedRaw.reduce((s,r)=>s+gmMatchWeight(r,cfg),0);
-      const rows = [
-        ['Лига', escapeHtml(meta.leagueName || ''), ''],
-        ['Сезоны', escapeHtml((meta.seasonLabels || []).join(', ')), ''],
-        ['Матчей в обучении', `<b>${goalLoadedRaw.length}</b>${meta.excluded ? ` <span class="small">(исключено ${meta.excluded} без полной линии)</span>` : ''}${meta.motivationExcluded ? ` <span class="small">(+${meta.motivationExcluded} motivation=нет)</span>` : ''}`, 'num'],
-        ['Период матчей', escapeHtml(goalTrainDateRange(goalLoadedRaw)), ''],
-        ['Загружено из БД', escapeHtml(goalFmtTrainDt(goalTrainState.loadedAt)), ''],
-        ['Дерби в выборке', String(derbyN), 'num'],
-        ['Нейтральных матчей', String(neuN), 'num'],
-        ['match_weight (средн.)', `${goalFmtTrainNum(mwAvg, 3)}${mwNonOne ? ` <span class="small">(${mwNonOne} ≠ 1)</span>` : ''}`, 'num'],
-        ['Ротация: полный вес', String(rotSum.full), 'num'],
-        ['Ротация: пониженный вес', String(rotSum.reduced), 'num'],
-        ['Ротация: исключено (вес 0)', String(rotSum.excluded), 'num'],
-        ['Σ training_weight (ротация)', `<b>${goalFmtTrainNum(rotSum.effective, 1)}</b>`, 'num'],
-        ['Σ w_base (сезон×mw×нейтр×рот.)', `<b>${goalFmtTrainNum(effWBase, 1)}</b>`, 'num'],
-        ['Inactive для контроля', `${meta.inactiveValid || 0}${meta.inactiveTotal ? ` из ${meta.inactiveTotal}` : ''}`, 'num'],
-        ['Подпись данных', `<code>${escapeHtml(goalComputeDataSignature(goalLoadedRaw))}</code>`, ''],
-      ];
-      const marginDiag = gmTrainMargin1x2Diagnostics(goalLoadedRaw, cfg);
-      if (marginDiag.nMatches > 0){
-        rows.push(['Маржа 1X2 (выборка)', `${goalFmtTrainNum(marginDiag.avgPct, 1)}% <span class="small">(${marginDiag.nMatches} матч., ${goalFmtTrainNum(marginDiag.minPct, 1)}–${goalFmtTrainNum(marginDiag.maxPct, 1)}%)</span>`, 'num']);
-      }
-      let html = goalRenderTrainTable(rows);
-      if (seasonRows.length){
-        html += '<div class="small" style="margin-top:8px;font-weight:600">Веса сезонов</div>'
-          + goalRenderTrainTable(seasonRows.map(([a,b]) => [a, b, 'num']));
-      }
-      const rr = rotSum.reasons || {};
-      html += '<div class="small" style="margin-top:8px;font-weight:600">Ротация составов (training_weight)</div>'
-        + goalRenderTrainTable([
-          ['Сильная хоз / гост / обе', `${rr.high_home||0} / ${rr.high_away||0} / ${rr.high_both||0}`, 'num'],
-          ['Умеренная хоз / гост / обе', `${rr.middle_home||0} / ${rr.middle_away||0} / ${rr.middle_both||0}`, 'num'],
-          ['Без ротации', String(rr.none||0), 'num'],
-          ['Веса из конфига', `none=${goalFmtTrainNum(gmRotationTrainingWeights(cfg).none,2)}, middle=${goalFmtTrainNum(gmRotationTrainingWeights(cfg).middle,2)}, high=${goalFmtTrainNum(gmRotationTrainingWeights(cfg).high,2)}`, ''],
-        ]);
-      html += '<div class="small" style="margin-top:8px;font-weight:600">Параметры обучения</div>'
-        + goalRenderTrainTable([
-          ['Режим модели', 'Auto', ''],
-          ['Матрица', 'Auto Marginals + Gaussian Copula', ''],
-          ['Ничья', 'сумма диагонали матрицы', ''],
-        ]);
-      box.innerHTML = html;
-      card.style.display = '';
+      // «Данные обучения» removed from line form (Anna).
+      return;
     }
     function goalRenderTrainCoefPanel(){
-      const box = document.getElementById('goalTrainCoefBody');
-      const card = document.getElementById('goalTrainCoefCard');
-      if (!box || !card) return;
-      if (!gmModel){
-        card.style.display = 'none';
-        return;
-      }
-      const { st, gl, cal, dClamp, calDiag, sdDiag, inactiveDiag } = gmModel;
-      const dist = gmModel.selectedDistribution || 'poisson_like';
-      const alphaFin = gmModel.alphaFinal != null ? gmModel.alphaFinal : 0;
-      const rhoFin = gmModel.rhoFinal != null ? gmModel.rhoFinal : 0;
-      const nbImprPct = gmModel.nbImprovementPct != null ? gmModel.nbImprovementPct : 0;
-      const rows = [
-        ['Обучено', escapeHtml(goalFmtTrainDt(goalTrainState.trainedAt)), ''],
-        ['Команд в модели', String(Object.keys(st.ratings).length), 'num'],
-        ['Режим модели', 'Auto', ''],
-        ['Распределение', dist === 'negbin' ? 'Negative Binomial' : 'Poisson-like', ''],
-        ['Alpha final', goalFmtTrainNum(alphaFin, 4), 'num'],
-        ['Rho final', goalFmtTrainNum(rhoFin, 4), 'num'],
-        ['NB improvement %', `${goalFmtTrainNum(nbImprPct, 2)}%`, nbImprPct >= 1 ? 'ok' : ''],
-        ['H (лига)', goalFmtTrainNum(st.H, 3), 'num'],
-        ['δ_derby', goalFmtTrainNum(st.deltaDerby, 3), 'num'],
-        ['RMSE (сила D)', goalFmtTrainNum(st.rmse, 3), 'num'],
-        ['μ (голы)', goalFmtTrainNum(gl.mu, 3), 'num'],
-        ['H_g (голы)', goalFmtTrainNum(gl.hg, 3), 'num'],
-        ['Калибр. D (dA, dB)', `${goalFmtTrainNum(gmNormalizeCal(cal).dA, 3)}, ${goalFmtTrainNum(gmNormalizeCal(cal).dB, 3)}`, 'num'],
-        ['Калибр. S (sA, sB)', `${goalFmtTrainNum(gmNormalizeCal(cal).sA, 3)}, ${goalFmtTrainNum(gmNormalizeCal(cal).sB, 3)}`, 'num'],
-        ['Калибровка 1X2', escapeHtml(calDiag ? calDiag.summary : '—'), calDiag && !calDiag.stable ? 'warn' : ''],
-      ];
-      if (gmModel.matrixCalib && gmModel.matrixCalib.status){
-        rows.push(['Статус калибровки матрицы', escapeHtml(gmModel.matrixCalib.status), '']);
-        if (gmModel.matrixCalib.nMatches != null){
-          rows.push(['Матчей калибровки', String(gmModel.matrixCalib.nMatches), 'num']);
-        }
-      }
-      if (gmModel.trainMargin1x2 && gmModel.trainMargin1x2.nMatches > 0){
-        const tm = gmModel.trainMargin1x2;
-        rows.push(['Маржа 1X2 для линии', `${goalFmtTrainNum(tm.avgPct, 1)}% <span class="small">(${tm.nMatches} матч.)</span>`, 'num']);
-      }
-      if (sdDiag && sdDiag.nEval > 0){
-        rows.push(['1X2 / PX', escapeHtml(sdDiag.summary), sdDiag.stable ? '' : 'warn']);
-        rows.push(['Средн. S рынок/модель/калибр.', `${goalFmtTrainNum(sdDiag.avgSMarket, 2)} / ${goalFmtTrainNum(sdDiag.avgSModel, 2)} / ${goalFmtTrainNum(sdDiag.avgSCal, 2)}`, 'num']);
-      }
-      const a1 = gmModel.auto1x2Calib;
-      const q = (a1 && a1.quality) || gmModel.autoMarketQuality;
-      if (a1){
-        const stLabel = a1.status === 'accepted' ? 'принята (1X2↑)'
-          : a1.status === 'rejected_keep_baseline' ? 'отклонена → baseline'
-          : (a1.status || '—');
-        rows.push(['Auto 1X2 калибровка', escapeHtml(stLabel), a1.status === 'accepted' ? 'ok' : (a1.status === 'rejected_keep_baseline' ? 'warn' : '')]);
-      }
-      if (q && q.n1x2 > 0){
-        rows.push(['1X2 MAE / RMSE (матрица)', `${goalFmtTrainNum(q.mae1x2, 4)} / ${goalFmtTrainNum(q.rmse1x2, 4)}`, 'num']);
-        rows.push(['Bias P1 / PX / P2', `${goalFmtTrainNum(q.biasP1, 4)} / ${goalFmtTrainNum(q.biasPX, 4)} / ${goalFmtTrainNum(q.biasP2, 4)}`, 'num']);
-        rows.push(['Доля завыш./заниж. PX', `${goalFmtTrainNum(q.pctOverPX, 0)}% / ${goalFmtTrainNum(q.pctUnderPX, 0)}%`, 'num']);
-        if (q.nAh > 0){
-          rows.push(['AH MAE линия / кэфы@mkt', `${goalFmtTrainNum(q.maeAhLine, 3)} / ${goalFmtTrainNum(q.maeAhOdds, 3)}`, 'num']);
-        }
-        if (q.nOu > 0){
-          rows.push(['OU MAE линия / кэфы@mkt', `${goalFmtTrainNum(q.maeOuLine, 3)} / ${goalFmtTrainNum(q.maeOuOdds, 3)}`, 'num']);
-        }
-        if (a1 && a1.before && a1.after && a1.status === 'accepted'){
-          rows.push(['1X2 MAE до → после', `${goalFmtTrainNum(a1.before.mae1x2, 4)} → ${goalFmtTrainNum(a1.after.mae1x2, 4)}`, 'ok']);
-        }
-      }
-      const lwDiag = (gmModelAuto||gmModel||{}).lineWeightDiag;
-      if (lwDiag && lwDiag.nMatches > 0){
-        rows.push(['lineWeightMode', String(lwDiag.mode||'').toUpperCase(), '']);
-        rows.push(['Avg w_line_AH / affected', `${goalFmtTrainNum(lwDiag.avg, 2)} / ${lwDiag.nAffected}`, 'num']);
-      }
-      if (inactiveDiag && inactiveDiag.nEval > 0){
-        rows.push(['Inactive D vs эталон', escapeHtml(inactiveDiag.summary), inactiveDiag.pctOverGap > 55 ? 'warn' : '']);
-      }
-      if (dClamp){
-        const clampCls = (dClamp.pct > 2 || dClamp.nSensitive > 0) ? 'warn' : '';
-        const clampDetail = dClamp.nHit
-          ? `${dClamp.nHit} из ${dClamp.nTotal} (${goalFmtTrainNum(dClamp.pct, 1)}%)`
-          : `0 из ${dClamp.nTotal}`;
-        rows.push(['D clamp', clampDetail, clampCls]);
-      }
-      box.innerHTML = goalRenderTrainTable(rows);
-      card.style.display = '';
+      // «Коэффициенты модели» removed from line form (Anna).
+      return;
     }
     function goalTrainQuality(n){
       if (n < 2) return { tier: 'error', short: 'Слишком мало матчей', detail: 'Нужно минимум 2 матча с полной линией.' };
@@ -10605,57 +10491,15 @@ bash scripts/update_and_serve.sh --start</div>
         + (warn ? `<ul class="hint">${warn}</ul>` : '');
     }
     function trendsRenderResult(data){
+      // Right tendencies panel stays hidden; refresh series expander under 1X2 (#bt5FreshBlock).
       const body = document.getElementById('trendsBody');
       const hint = document.getElementById('trendsHint');
-      if (!body) return;
       if (hint) hint.style.display = 'none';
-      body.style.display = '';
-      const sample = data.sample || {};
-      const home = trendsTeamLabel(data.homeTeam);
-      const away = trendsTeamLabel(data.awayTeam);
-      const head = `<h4>${escapeHtml(home)} — ${escapeHtml(away)}</h4>`
-        + `<div class="small" style="margin:0 0 6px">${escapeHtml(data.leagueName || '')} · ${escapeHtml(data.seasonLabel || '')}</div>`
-        + `<p class="hint" style="margin:0 0 8px">${escapeHtml(data.disclaimer || '')}</p>`
-        + `<div class="small">Выборка лиги: ${escapeHtml(String(sample.leagueTrainRows ?? '—'))} пар`
-        + ` · ${escapeHtml(home)}: ${escapeHtml(String(sample.homePlayed ?? '—'))}/${escapeHtml(String(sample.homePairs ?? '—'))}`
-        + ` · ${escapeHtml(away)}: ${escapeHtml(String(sample.awayPlayed ?? '—'))}/${escapeHtml(String(sample.awayPairs ?? '—'))}`
-        + `</div>`;
-      const tabs = `<div class="trends-tabs">
-        <button type="button" class="trends-tab${trendsActiveTab==='ridge'?' active':''}" data-trends-tab="ridge">Ridge</button>
-        <button type="button" class="trends-tab${trendsActiveTab==='bayesian'?' active':''}" data-trends-tab="bayesian">Байесовская модель</button>
-      </div>`;
-      const pane = trendsActiveTab === 'bayesian'
-        ? trendsRenderModel(data.bayesian, 'Байесовская', data)
-        : trendsRenderModel(data.ridge, 'Ridge', data);
-      const matches = (data.matches || []);
-      const biasTd = (pp) => {
-        const n = pp != null ? Number(pp) : null;
-        if (n == null || !isFinite(n)) return '<td class="num">—</td>';
-        const sign = n > 0 ? '+' : '';
-        return `<td class="num ${trendsBiasClass(n)}">${sign}${n}</td>`;
-      };
-      const matchRows = matches.slice(0, 80).map(m => `<tr>
-        <td>${escapeHtml(m.date || '')}</td>
-        <td>${escapeHtml((m.homeTeam||'') + ' — ' + (m.awayTeam||''))}</td>
-        <td class="num">${escapeHtml([m.ourOdds?.home, m.ourOdds?.draw, m.ourOdds?.away].map(x => x!=null?Number(x).toFixed(2):'—').join(' / '))}</td>
-        <td class="num">${escapeHtml([m.marketOdds?.home, m.marketOdds?.draw, m.marketOdds?.away].map(x => x!=null?Number(x).toFixed(2):'—').join(' / '))}</td>
-        ${biasTd(m.biasPp?.home)}${biasTd(m.biasPp?.draw)}${biasTd(m.biasPp?.away)}
-      </tr>`).join('');
-      const details = `<details class="trends-matches"><summary>Показать матчи (${matches.length})</summary>
-        <div class="table-wrap" style="margin-top:8px"><table class="trends-table">
-          <thead><tr><th>Дата</th><th>Матч</th><th class="num">Наши</th><th class="num">Рынок</th><th class="num">ΔП1</th><th class="num">ΔX</th><th class="num">ΔП2</th></tr></thead>
-          <tbody>${matchRows || '<tr><td colspan="7">Нет строк</td></tr>'}</tbody>
-        </table></div></details>`;
-      body.innerHTML = head + tabs + `<div id="trendsPane">${pane}</div>` + details;
-      body.querySelectorAll('[data-trends-tab]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          trendsActiveTab = btn.getAttribute('data-trends-tab') || 'ridge';
-          trendsRenderResult(trendsLastResult);
-        });
-      });
+      if (body){ body.style.display = 'none'; body.innerHTML = ''; body.setAttribute('aria-hidden', 'true'); }
       document.getElementById('trendsRetry')?.addEventListener('click', () => {
         document.getElementById('goalTrends')?.click();
       });
+      bt5RefreshFreshBlock();
     }
     async function trendsResolveCutoff(picked){
       // Prefer upcoming calendar match date; else today.
@@ -10844,19 +10688,22 @@ bash scripts/update_and_serve.sh --start</div>
       }
       return `<span class="trends-rec" title="${title}"><span class="trends-rec-lbl">${label}</span>н/д</span>`;
     }
-    /** 2.08 (R 2.15 · B 2.20) и, отдельно, свежая тенденция, если есть диапазон. */
+    /** 2.08 (R 2.15); свежая тенденция — строкой ниже в той же ячейке (меньше шрифт). Совет только R. */
     function trendsLineOddsHtml(baseOdds, both, outcome){
       const base = (baseOdds > 1) ? Number(baseOdds).toFixed(2) : '—';
-      const have = trendsLastResult && (trendsLastResult.ridge || trendsLastResult.bayesian);
-      let core = base;
-      if (have){
+      const haveR = !!(trendsLastResult && trendsLastResult.ridge);
+      let main = base;
+      if (haveR){
         const r = trendsPointBit('R', both && both.ridge, baseOdds, 'Ridge: точка K=1/(p−ê), та же маржа. Зелёный — поднять кэф, красный — опустить.');
-        const b = trendsPointBit('B', both && both.bayes, baseOdds, 'Байес: точка по ê (не края intervalPred), та же маржа.');
-        core = `${base} <span class="trends-rec-wrap">(${r} · ${b})</span>`;
+        main = `${base} <span class="trends-rec-wrap">(${r})</span>`;
       }
       const ft = trendsLastResult && trendsLastResult.freshTendency;
-      const band = ft && ft.rangeAvailable && ft.range ? ft.range[outcome] : null;
-      return core + bt5OddsSuffix(baseOdds, band);
+      const range = ft && ft.rangeAvailable && ft.range ? ft.range : null;
+      const key = String(outcome || '').toLowerCase();
+      const band = range && (key === 'home' || key === 'draw' || key === 'away') ? range[key] : null;
+      const under = bt5UnderOddsHtml(baseOdds, band);
+      if (!under) return `<div class="odds-stack"><div class="odds-main">${main}</div></div>`;
+      return `<div class="odds-stack"><div class="odds-main">${main}</div>${under}</div>`;
     }
     function bt5ScenarioOdds(p, useM, mg){
       if (!(p > 0) || !isFinite(Number(p))) return null;
@@ -10871,14 +10718,32 @@ bash scripts/update_and_serve.sh --start</div>
         ? { hw: Number(w.favorite), aw: dog }
         : { hw: dog, aw: Number(w.favorite) };
     }
-    /** min/max δ серии → сценарии на копии текущей модели, кэф с маржой базовой линии. */
-    function bt5EnsureOddsRange(ft, useM, mg, baseHomeOdds, baseAwayOdds){
-      if (!ft || !ft.rangeReady || !gmModelLegacy || !gmModelLegacy.st) {
+    function bt5AdjMethod(adj){
+      return adj && adj.method ? String(adj.method) : '';
+    }
+    function bt5DeviationWinBand(adj, baseP, useM, mg){
+      if (!adj || bt5AdjMethod(adj) !== 'deviation') return null;
+      const base = Number(baseP);
+      const loPp = Number(adj.lo), hiPp = Number(adj.hi);
+      if (![base, loPp, hiPp].every(Number.isFinite) || !(base > 0)) return null;
+      const pLo = base + loPp / 100;
+      const pHi = base + hiPp / 100;
+      const o1 = bt5ScenarioOdds(pLo, useM, mg);
+      const o2 = bt5ScenarioOdds(pHi, useM, mg);
+      const vals = [o1, o2].filter(x => x > 1 && isFinite(x));
+      if (!vals.length) return null;
+      return { lo: Math.min.apply(null, vals), hi: Math.max.apply(null, vals), method: 'deviation', label: adj.label || 'По отклонениям серии' };
+    }
+    /** Primary: min/max δ → сценарии на копии модели. Fallback: Δп.п. только в колонку победы команды. */
+    function bt5EnsureOddsRange(ft, useM, mg, baseHomeOdds, baseAwayOdds, baseP1, baseP2){
+      if (!ft || !ft.rangeReady) {
         if (ft) { ft.range = null; ft.rangeAvailable = false; }
         return;
       }
       const picked = (typeof goalPredSelectedTeams === 'function') ? goalPredSelectedTeams() : null;
-      if (!picked) {
+      const hAdj = ft.adjustments && ft.adjustments.home;
+      const aAdj = ft.adjustments && ft.adjustments.away;
+      if (!hAdj && !aAdj) {
         ft.range = null;
         ft.rangeAvailable = false;
         return;
@@ -10887,86 +10752,141 @@ bash scripts/update_and_serve.sh --start</div>
         neutral: !!(document.getElementById('goalNeutral') && document.getElementById('goalNeutral').checked),
         derby: !!(document.getElementById('goalDerby') && document.getElementById('goalDerby').checked),
       };
-      const sig = [picked.homeId, picked.awayId, useM ? 1 : 0, Number(mg) || 0, opt.neutral ? 1 : 0, opt.derby ? 1 : 0].join('|');
+      const p1 = (baseP1 != null && isFinite(Number(baseP1))) ? Number(baseP1) : (lastLine1x2Snap && lastLine1x2Snap.p1);
+      const p2 = (baseP2 != null && isFinite(Number(baseP2))) ? Number(baseP2) : (lastLine1x2Snap && lastLine1x2Snap.p2);
+      const sig = [
+        picked ? picked.homeId : '',
+        picked ? picked.awayId : '',
+        useM ? 1 : 0, Number(mg) || 0,
+        opt.neutral ? 1 : 0, opt.derby ? 1 : 0,
+        p1, p2,
+        hAdj ? [hAdj.method, hAdj.lo, hAdj.hi].join(':') : '',
+        aAdj ? [aAdj.method, aAdj.lo, aAdj.hi].join(':') : '',
+      ].join('|');
       if (ft._rangeSig === sig && ft.range) return;
-      const hAdj = ft.adjustments && ft.adjustments.home;
-      const aAdj = ft.adjustments && ft.adjustments.away;
-      if (!hAdj && !aAdj) {
-        ft.range = null;
-        ft.rangeAvailable = false;
-        return;
-      }
+
       ft.range = null;
       ft.rangeAvailable = false;
-      const homeIsFav = Number(baseHomeOdds) <= Number(baseAwayOdds);
-      const favOdds = homeIsFav ? Number(baseHomeOdds) : Number(baseAwayOdds);
-      const clearMax = Number(ft.clearFavoriteMaxOdds) || 1.50;
-      let eqOdds = null;
-      try {
-        const ratings = gmModelLegacy.st.ratings || {};
-        const ids = Object.keys(ratings);
-        if (ids.length >= 2 && favOdds > clearMax + 1e-9){
-          const mean = ids.reduce((s, k) => s + Number(ratings[k]), 0) / ids.length;
-          const shifts = {};
-          const hk = bt5MapKey(ratings, picked.homeId);
-          const ak = bt5MapKey(ratings, picked.awayId);
-          if (hk != null) shifts[hk] = mean - Number(ratings[hk]);
-          if (ak != null) shifts[ak] = mean - Number(ratings[ak]);
-          const eq = gmPredictShifted(gmModelLegacy, picked.homeId, picked.awayId, { neutral: opt.neutral, derby: false }, shifts);
-          eqOdds = homeIsFav ? bt5ScenarioOdds(eq.markets.p1, useM, mg) : bt5ScenarioOdds(eq.markets.p2, useM, mg);
-        }
-      } catch (_e) { eqOdds = null; }
-      let cat = 'equal';
-      if (favOdds <= clearMax + 1e-9) cat = 'clear';
-      else if (eqOdds != null && isFinite(eqOdds) && favOdds < eqOdds - 1e-6) cat = 'moderate';
-      const w = bt5WeightsFor(ft, cat, homeIsFav);
-      const hVals = hAdj ? [Number(hAdj.lo), Number(hAdj.hi)] : [0];
-      const aVals = aAdj ? [Number(aAdj.lo), Number(aAdj.hi)] : [0];
-      const bag = { home: [], draw: [], away: [] };
-      const seen = {};
-      try {
-        hVals.forEach(hd => {
-          aVals.forEach(ad => {
-            const key = hd.toFixed(6) + '|' + ad.toFixed(6);
-            if (seen[key]) return;
-            seen[key] = true;
-            const pred = gmPredictStrengthShift(
-              gmModelLegacy, picked.homeId, picked.awayId, opt, hd * w.hw, ad * w.aw
-            );
-            bag.home.push(bt5ScenarioOdds(pred.markets.p1, useM, mg));
-            bag.draw.push(bt5ScenarioOdds(pred.markets.px, useM, mg));
-            bag.away.push(bt5ScenarioOdds(pred.markets.p2, useM, mg));
+      ft.rangeCategory = null;
+      const range = { home: null, draw: null, away: null };
+      const hMethod = bt5AdjMethod(hAdj);
+      const aMethod = bt5AdjMethod(aAdj);
+      const strengthH = hMethod === 'strength' ? hAdj : null;
+      const strengthA = aMethod === 'strength' ? aAdj : null;
+
+      if ((strengthH || strengthA) && picked && gmModelLegacy && gmModelLegacy.st) {
+        const homeIsFav = Number(baseHomeOdds) <= Number(baseAwayOdds);
+        const favOdds = homeIsFav ? Number(baseHomeOdds) : Number(baseAwayOdds);
+        const clearMax = Number(ft.clearFavoriteMaxOdds) || 1.50;
+        let eqOdds = null;
+        try {
+          const ratings = gmModelLegacy.st.ratings || {};
+          const ids = Object.keys(ratings);
+          if (ids.length >= 2 && favOdds > clearMax + 1e-9){
+            const mean = ids.reduce((s, k) => s + Number(ratings[k]), 0) / ids.length;
+            const shifts = {};
+            const hk = bt5MapKey(ratings, picked.homeId);
+            const ak = bt5MapKey(ratings, picked.awayId);
+            if (hk != null) shifts[hk] = mean - Number(ratings[hk]);
+            if (ak != null) shifts[ak] = mean - Number(ratings[ak]);
+            const eq = gmPredictShifted(gmModelLegacy, picked.homeId, picked.awayId, { neutral: opt.neutral, derby: false }, shifts);
+            eqOdds = homeIsFav ? bt5ScenarioOdds(eq.markets.p1, useM, mg) : bt5ScenarioOdds(eq.markets.p2, useM, mg);
+          }
+        } catch (_e) { eqOdds = null; }
+        let cat = 'equal';
+        if (favOdds <= clearMax + 1e-9) cat = 'clear';
+        else if (eqOdds != null && isFinite(eqOdds) && favOdds < eqOdds - 1e-6) cat = 'moderate';
+        const w = bt5WeightsFor(ft, cat, homeIsFav);
+        const hVals = strengthH ? [Number(strengthH.lo), Number(strengthH.hi)] : [0];
+        const aVals = strengthA ? [Number(strengthA.lo), Number(strengthA.hi)] : [0];
+        const bag = { home: [], draw: [], away: [] };
+        const seen = {};
+        try {
+          hVals.forEach(hd => {
+            aVals.forEach(ad => {
+              const key = hd.toFixed(6) + '|' + ad.toFixed(6);
+              if (seen[key]) return;
+              seen[key] = true;
+              const pred = gmPredictStrengthShift(
+                gmModelLegacy, picked.homeId, picked.awayId, opt, hd * w.hw, ad * w.aw
+              );
+              bag.home.push(bt5ScenarioOdds(pred.markets.p1, useM, mg));
+              bag.draw.push(bt5ScenarioOdds(pred.markets.px, useM, mg));
+              bag.away.push(bt5ScenarioOdds(pred.markets.p2, useM, mg));
+            });
           });
-        });
-      } catch (_e) {
-        ft.range = null;
-        ft.rangeAvailable = false;
+          const span = (xs) => {
+            const v = xs.filter(x => x > 1 && isFinite(x));
+            if (!v.length) return null;
+            return { lo: Math.min.apply(null, v), hi: Math.max.apply(null, v), method: 'strength' };
+          };
+          range.home = span(bag.home);
+          range.draw = span(bag.draw);
+          range.away = span(bag.away);
+          ft.rangeCategory = cat;
+        } catch (_e) { /* strength path failed; may still have deviation */ }
+      }
+
+      // Fallback Δ: только колонка победы этой команды.
+      if (hMethod === 'deviation') {
+        const band = bt5DeviationWinBand(hAdj, p1, useM, mg);
+        if (band) range.home = band;
+      }
+      if (aMethod === 'deviation') {
+        const band = bt5DeviationWinBand(aAdj, p2, useM, mg);
+        if (band) range.away = band;
+      }
+
+      const any = !!(range.home || range.draw || range.away);
+      if (!any) {
         ft._rangeSig = sig;
         return;
       }
-      const span = (xs) => {
-        const v = xs.filter(x => x > 1 && isFinite(x));
-        if (!v.length) return null;
-        return { lo: Math.min.apply(null, v), hi: Math.max.apply(null, v) };
-      };
-      const range = { home: span(bag.home), draw: span(bag.draw), away: span(bag.away) };
-      if (!range.home || !range.draw || !range.away) return;
       ft.range = range;
       ft.rangeAvailable = true;
       ft._rangeSig = sig;
-      ft.rangeCategory = cat;
     }
-    function bt5OddsSuffix(baseOdds, band){
-      if (!band || band.lo == null || band.hi == null) return '';
+    function bt5RangeArrow(baseOdds, band){
+      if (!band || band.lo == null || band.hi == null) return { arrow: '—', cls: '', text: '—' };
       const lo = Number(band.lo), hi = Number(band.hi), base = Number(baseOdds);
-      if (![lo, hi, base].every(Number.isFinite)) return '';
+      if (![lo, hi, base].every(Number.isFinite)) return { arrow: '—', cls: '', text: '—' };
       let arrow = '';
       let cls = '';
-      if (hi < base - 0.005){ arrow = '↓ '; cls = 'trends-bias-up'; }
-      else if (lo > base + 0.005){ arrow = '↑ '; cls = 'trends-bias-down'; }
+      if (hi < base - 0.005){ arrow = '↓'; cls = 'trends-bias-up'; }
+      else if (lo > base + 0.005){ arrow = '↑'; cls = 'trends-bias-down'; }
       const a = Math.min(lo, hi).toFixed(2);
       const b = Math.max(lo, hi).toFixed(2);
-      return ` <span class="trends-rec ${cls}" title="Свежая тенденция отдельно от R/B. Весь диапазон ниже базы — зелёная стрелка вниз, весь выше — красная вверх.">(свежая тенденция: ${arrow}${a}–${b})</span>`;
+      return { arrow, cls, text: `${arrow ? arrow + ' ' : ''}${a}–${b}` };
+    }
+    function bt5UnderOddsHtml(baseOdds, band){
+      if (!band || band.lo == null || band.hi == null) return '';
+      const info = bt5RangeArrow(baseOdds, band);
+      if (!info || info.text === '—') return '';
+      const title = (band && band.label)
+        ? String(band.label)
+        : 'Свежая тенденция. Весь диапазон ниже базы — ↓ (зелёный), весь выше — ↑ (красный).';
+      return `<span class="bt5-under-odds ${info.cls}" title="${escapeHtml(title)}">${escapeHtml(info.text)}</span>`;
+    }
+    function bt5HasActiveTendency(ft){
+      return !!(ft && ((ft.home && ft.home.signal) || (ft.away && ft.away.signal)));
+    }
+    /** Почему нет тенденции (календарные правила BT-5, без фильтров роли/r). */
+    function bt5NoTendencyWhy(ft){
+      const raw = ft && ft.rangeReason ? String(ft.rangeReason).trim() : '';
+      if (raw){
+        // Первое предложение — коротко под плашкой.
+        const first = raw.split(/(?<=\.)\s+/)[0] || raw;
+        return first;
+      }
+      return 'Нет серии отклонения (≥2 матча с |Δ|>1 п.п. одного знака).';
+    }
+    function bt5NoTendencyBannerHtml(ft){
+      if (bt5HasActiveTendency(ft)) return '';
+      const why = bt5NoTendencyWhy(ft);
+      return `<div class="bt5-no-tendency-banner" id="bt5NoTendencyBanner" role="status">`
+        + `<div>Нет тенденции</div>`
+        + `<div class="bt5-no-tendency-why">${escapeHtml(why)}</div>`
+        + `</div>`;
     }
     function bt5FmtOdds(o){
       if (!o) return '';
@@ -10984,7 +10904,7 @@ bash scripts/update_and_serve.sh --start</div>
       const st = m && m.status ? String(m.status) : '';
       if (st === 'missing_ideal' || st === 'missing_our') return 'Нет сохранённого прогноза';
       if (st === 'missing_closing') return 'Нет closing';
-      if (st === 'ok' && m && m.replayOk === false) return 'Снимок не прошёл проверку';
+      // replayOk=false: do not show «Снимок не прошёл проверку» in the UI (Anna).
       return '';
     }
     function bt5HasWinOdds(m){
@@ -11001,19 +10921,20 @@ bash scripts/update_and_serve.sh --start</div>
       const roleKey = m.role === 'away' ? 'away' : 'home';
       const our = m.ourWinOdds != null ? m.ourWinOdds : (m.ourOdds && m.ourOdds[roleKey]);
       const mkt = m.marketWinOdds != null ? m.marketWinOdds : (m.marketOdds && m.marketOdds[roleKey]);
-      return { our: bt5FmtOneOdds(our), mkt: bt5FmtOneOdds(mkt) };
+      return { ourRaw: our, mktRaw: mkt, our: bt5FmtOneOdds(our), mkt: bt5FmtOneOdds(mkt) };
     }
     function bt5MatchRow(m, { highlight } = {}){
       // Нет строк с прочерками: без пары кэфов на победу — не рисуем.
       if (!bt5HasWinOdds(m)) return '';
       const odds = bt5WinOddsPair(m);
       if (!odds.our || !odds.mkt) return '';
+      // Our − Closing: плюс = кэф упал = сыграли лучше → зелёный; минус → красный.
+      const oddsDiff = Number(odds.ourRaw) - Number(odds.mktRaw);
+      const oddsDiffTxt = `${oddsDiff > 0 ? '+' : ''}${oddsDiff.toFixed(2)}`;
+      const oddsDiffCls = trendsBiasClass(oddsDiff);
       const dev = Number(m.devPp);
       const devTxt = `${dev > 0 ? '+' : ''}${dev.toFixed(2)}`;
       const venue = m.role === 'away' ? 'в гостях' : 'дома';
-      const note = (m.status === 'ok' && m.replayOk === false)
-        ? `<span class="bt5-row-note">${escapeHtml(bt5StatusLabel(m) || 'Снимок не прошёл проверку')}</span>`
-        : '';
       const fullOur = bt5FmtOdds(m.ourOdds);
       const fullMkt = bt5FmtOdds(m.marketOdds);
       const details = (fullOur && fullMkt)
@@ -11022,17 +10943,18 @@ bash scripts/update_and_serve.sh --start</div>
       const bg = highlight ? ' style="background:#f0fdf4"' : '';
       return `<tr${bg}>
         <td>${escapeHtml(m.date || '')}</td>
-        <td>${escapeHtml((m.opponent || '') + ' · ' + venue)}${note}${details}</td>
+        <td>${escapeHtml((m.opponent || '') + ' · ' + venue)}${details}</td>
         <td class="num">${escapeHtml(odds.our)}</td>
         <td class="num">${escapeHtml(odds.mkt)}</td>
-        <td class="num ${trendsBiasClass(dev)}">${devTxt}</td>
+        <td class="num ${oddsDiffCls}" title="Наши − Closing">${escapeHtml(oddsDiffTxt)}</td>
+        <td class="num bt5-dev-ref" title="Справочно: Δ вероятности, п.п.">${devTxt}</td>
       </tr>`;
     }
     function bt5MatchTable(rows, emptyText){
       const body = (rows || []).map(m => bt5MatchRow(m, { highlight: !!(m.inSeries || m.inRangeSeries) })).join('');
       return `<div class="table-wrap"><table class="trends-table">
-        <thead><tr><th>Дата</th><th>Соперник</th><th class="num">Наши (победа)</th><th class="num">Closing</th><th class="num">Δ, п.п.</th></tr></thead>
-        <tbody>${body || `<tr><td colspan="5">${escapeHtml(emptyText || 'Нет матчей')}</td></tr>`}</tbody>
+        <thead><tr><th>Дата</th><th>Соперник</th><th class="num">Наши (победа)</th><th class="num">Closing</th><th class="num" title="Наши − Closing">Δ кэф</th><th class="num">Δ, п.п.</th></tr></thead>
+        <tbody>${body || `<tr><td colspan="6">${escapeHtml(emptyText || 'Нет матчей')}</td></tr>`}</tbody>
       </table></div>`;
     }
     function bt5SideTeamName(side, fallbackRole){
@@ -11053,6 +10975,36 @@ bash scripts/update_and_serve.sh --start</div>
       }
       return 'серии нет';
     }
+    function bt5DirectionLabel(direction){
+      if (direction < 0) return 'рынок выше нас (↓ шансы у нас)';
+      if (direction > 0) return 'рынок ниже нас (↑ шансы у нас)';
+      return 'нет направления';
+    }
+    function bt5RangeMethodLabel(side){
+      if (!side) return 'диапазона нет';
+      if (side.rangeMethodLabel) return String(side.rangeMethodLabel);
+      const adj = side.adjustment;
+      if (adj && adj.label) return String(adj.label);
+      if (adj && adj.method === 'strength') return 'по снимку силы';
+      if (adj && adj.method === 'deviation') return 'По отклонениям серии';
+      if (side.rangeMethod === 'strength') return 'по снимку силы';
+      if (side.rangeMethod === 'deviation') return 'По отклонениям серии';
+      return 'диапазона нет';
+    }
+    function bt5ShowMatchesSummary(ft){
+      const bits = [];
+      ['home', 'away'].forEach(key => {
+        const side = ft && ft[key];
+        if (!side || !side.signal) return;
+        const team = bt5SideTeamName(side, key);
+        const n = Number(side.length) || 0;
+        const dir = bt5DirectionLabel(side.direction);
+        const method = bt5RangeMethodLabel(side);
+        bits.push(`${team}: ${dir}, ${n} матч., ${method}`);
+      });
+      if (!bits.length) return 'Серии нет ни у одной стороны.';
+      return bits.join(' · ');
+    }
     function bt5SideTable(side, roleLabel, roleKey){
       const all = ((side && side.matches) || []).slice();
       // newest → oldest
@@ -11069,6 +11021,9 @@ bash scripts/update_and_serve.sh --start</div>
       const historyRows = withOdds.filter(m => !signalIds.has(Number(m.matchId || 0)));
       const team = bt5SideTeamName(side, roleKey);
       const conclusion = bt5SideConclusion(side);
+      const meta = side && side.signal
+        ? `${escapeHtml(team)} · ${escapeHtml(bt5DirectionLabel(side.direction))} · ${Number(side.length) || 0} · ${escapeHtml(bt5RangeMethodLabel(side))}`
+        : `${escapeHtml(team)} · серии нет`;
       const signalBlock = side && side.signal && signalRows.length
         ? bt5MatchTable(signalRows, 'Нет матчей серии')
         : (side && side.signal
@@ -11080,6 +11035,7 @@ bash scripts/update_and_serve.sh --start</div>
       return `<div class="bt5-side">
         <div class="bt5-side-head">${escapeHtml(team)} <span class="bt5-side-role">(${escapeHtml(roleLabel)})</span></div>
         <p class="bt5-side-conclusion">${escapeHtml(conclusion)}</p>
+        <p class="hint" style="margin:0 0 6px">${meta}</p>
         ${signalBlock}
         ${histBlock}
       </div>`;
@@ -11089,38 +11045,165 @@ bash scripts/update_and_serve.sh --start</div>
       const hSig = !!(ft.home && ft.home.signal);
       const aSig = !!(ft.away && ft.away.signal);
       if (ft.rangeAvailable && ft.range) return 'диапазон на линии';
+      if (ft.rangeReady) return 'диапазон готов (нужна линия)';
       if (hSig || aSig) return 'сигнал есть, диапазона нет';
       return 'серии нет';
     }
-    function bt5DetailsHtml(ft, probe){
-      if (!ft) return '<p class="hint">Свежая тенденция появится после «Рассчитать тенденции».</p>';
+    function bt5HistoryMarket(dir){
+      if (dir < 0) return 'выше нас';
+      if (dir > 0) return 'ниже нас';
+      return '';
+    }
+    function bt5HistorySeriesDetails(note){
+      const series = (note && note.series) || [];
+      if (!series.length) return '';
+      const items = series.map((s, idx) => {
+        const n = Number(s.length) || 0;
+        const market = bt5HistoryMarket(s.direction);
+        const ids = (s.matches || []).map(m => {
+          const d = m.devPp != null && isFinite(Number(m.devPp))
+            ? `${Number(m.devPp) > 0 ? '+' : ''}${Number(m.devPp).toFixed(2)}`
+            : '';
+          return `${escapeHtml(m.date || '')} vs ${escapeHtml(m.opponent || '')}${d ? ' (Δ ' + d + ')' : ''}`;
+        }).join('; ');
+        let br = '';
+        if (s.breaker){
+          const b = s.breaker;
+          const bd = b.devPp != null && isFinite(Number(b.devPp))
+            ? `${Number(b.devPp) > 0 ? '+' : ''}${Number(b.devPp).toFixed(2)}`
+            : '';
+          br = ` · обрыв: ${escapeHtml(b.date || '')} vs ${escapeHtml(b.opponent || '')}${bd ? ' (Δ ' + bd + ')' : ''}`;
+        } else if (s.activeTail){
+          br = ' · активный хвост';
+        }
+        return `<li><b>Серия ${idx + 1}</b> (${n}, рынок ${escapeHtml(market)}): ${ids}${br}</li>`;
+      }).join('');
+      return `<div class="bt5-hist-series"><div class="bt5-hist-title">Серии (новые → старые)</div><ol style="margin:4px 0 8px 18px;padding:0">${items}</ol></div>`;
+    }
+    function bt5CollectHistoryNotes(ft){
+      const notes = (ft && ft.historyNotes) || [];
+      if (notes.length) return notes;
+      const fromSides = [];
+      ['home', 'away'].forEach(key => {
+        const side = ft && ft[key];
+        if (side && side.historyNote) fromSides.push(side.historyNote);
+      });
+      return fromSides;
+    }
+    function bt5HistoryNotesHtml(ft){
+      const list = bt5CollectHistoryNotes(ft);
+      if (!list.length) return '';
+      const blocks = list.map(note => {
+        const team = escapeHtml((note && note.teamName) || '');
+        const text = escapeHtml((note && note.text) || '');
+        // Для both_directions полный список серий — внутри «Показать матчи».
+        return `<div class="bt5-history-item"><p class="bt5-side-conclusion" style="margin:0 0 4px">${team ? '<b>' + team + '</b> · ' : ''}${text}</p></div>`;
+      }).join('');
+      return `<div class="bt5-history-notes">
+        <div class="bt5-hist-title">Пояснения к истории тенденций</div>
+        ${blocks}
+      </div>`;
+    }
+    function bt5HistoryInsideMatchesHtml(ft){
+      const list = bt5CollectHistoryNotes(ft).filter(n => n && n.kind === 'both_directions');
+      if (!list.length) return '';
+      return list.map(note => {
+        const team = escapeHtml((note && note.teamName) || '');
+        return `<div class="bt5-history-series-block">${team ? `<div class="bt5-side-head">${team}</div>` : ''}${bt5HistorySeriesDetails(note)}</div>`;
+      }).join('');
+    }
+    let bt5LastCatNote = '';
+    function bt5DetailsHtml(ft, probe, catNote){
+      // Always render «Показать матчи» under 1X2 so the expander stays visible.
+      if (!ft){
+        return `<div class="bt5-form-tendency">
+          <p class="hint" style="margin:0 0 8px">Свежая тенденция появится после «Рассчитать тенденции».</p>
+          <details class="trends-matches">
+            <summary>Показать матчи</summary>
+            <div class="trends-matches-body">
+              <p class="hint" style="margin:0">Серии ещё нет — сначала нажмите «Рассчитать тенденции».</p>
+            </div>
+          </details>
+        </div>`;
+      }
       const status = bt5FreshStatusText(ft);
+      const note = catNote != null ? String(catNote) : '';
       const probeTxt = !probe ? '' : (probe.canShift
         ? `Калькулятор временно сдвигает силу команды (проба ΔП1=${Number(probe.deltaP1).toFixed(4)}). `
         : `Сдвиг силы не подтвердился${probe.reason ? ': ' + probe.reason : ''}. `);
-      return `<p class="hint">Свежая тенденция: ${escapeHtml(status)}.</p>
-      <details class="trends-matches">
-        <summary>Показать матчи</summary>
-        <p class="hint" style="margin:6px 0">${probeTxt}${escapeHtml(ft.rangeReason || '')}</p>
-        <div class="bt5-sides">
-          ${bt5SideTable(ft.home, 'хозяева', 'home')}
-          ${bt5SideTable(ft.away, 'гости', 'away')}
-        </div>
-      </details>`;
+      const summary = bt5ShowMatchesSummary(ft);
+      const history = bt5HistoryNotesHtml(ft);
+      const seriesInDetails = bt5HistoryInsideMatchesHtml(ft);
+      const hasSeries = !!(ft.home && ft.home.signal) || !!(ft.away && ft.away.signal);
+      const emptySeries = hasSeries
+        ? ''
+        : '<p class="hint" style="margin:0 0 8px">Серии нет ни у одной стороны — внутри только доступная история матчей (если есть).</p>';
+      // Under the line-calc 1X2: status + history + «Показать матчи» series expander.
+      return `<div class="bt5-form-tendency">
+        <p class="hint">Свежая тенденция: ${escapeHtml(status)}.${escapeHtml(note)}</p>
+        ${history}
+        <p class="bt5-odds-legend">Δ кэф = Наши − Closing: плюс (зелёный) — кэф упал, сыграли лучше; минус (красный) — хуже. Δ п.п. — справочно.</p>
+        <details class="trends-matches">
+          <summary>Показать матчи</summary>
+          <div class="trends-matches-body">
+            <p class="hint" style="margin:6px 0">${escapeHtml(summary)}</p>
+            <p class="hint" style="margin:6px 0">${probeTxt}${escapeHtml(ft.rangeReason || '')}</p>
+            ${emptySeries}
+            ${seriesInDetails}
+            <div class="bt5-sides">
+              ${bt5SideTable(ft.home, 'хозяева', 'home')}
+              ${bt5SideTable(ft.away, 'гости', 'away')}
+            </div>
+          </div>
+        </details>
+      </div>`;
     }
     function bt5RefreshFreshBlock(){
       const el = document.getElementById('bt5FreshBlock');
       if (!el) return;
       const ft = trendsLastResult && trendsLastResult.freshTendency;
       const snap = lastLine1x2Snap;
-      if (snap && ft) bt5EnsureOddsRange(ft, snap.useM, snap.mg, snap.kk1, snap.kk2);
+      if (snap && ft) bt5EnsureOddsRange(ft, snap.useM, snap.mg, snap.kk1, snap.kk2, snap.p1, snap.p2);
       const picked = (typeof goalPredSelectedTeams === 'function') ? goalPredSelectedTeams() : null;
       const opt = {
         neutral: !!(document.getElementById('goalNeutral') && document.getElementById('goalNeutral').checked),
         derby: !!(document.getElementById('goalDerby') && document.getElementById('goalDerby').checked),
       };
       const probe = (picked && gmModelLegacy) ? bt5ShiftProbe(gmModelLegacy, picked.homeId, picked.awayId, opt) : null;
-      el.innerHTML = bt5DetailsHtml(ft, probe);
+      el.innerHTML = bt5DetailsHtml(ft, probe, bt5LastCatNote);
+      bt5PatchTendencyRow();
+    }
+    function bt5PatchTendencyRow(){
+      const table = document.querySelector('#goalOut .goal-predict-table--1x2');
+      if (!table || !table.tBodies || !table.tBodies[0]) return;
+      const snap = lastLine1x2Snap;
+      const ft = trendsLastResult && trendsLastResult.freshTendency;
+      if (snap && ft) bt5EnsureOddsRange(ft, snap.useM, snap.mg, snap.kk1, snap.kk2, snap.p1, snap.p2);
+      // Drop legacy third row if still present from an older render.
+      table.querySelectorAll('tr.bt5-tendency-row').forEach(r => r.remove());
+      if (snap){
+        const row = table.querySelector('tbody tr');
+        const cells = row ? row.querySelectorAll('td.odds') : [];
+        if (cells.length >= 3){
+          const r1 = trendsRecOddsBoth(snap.p1, 'HOME', snap.useM, snap.mg);
+          const rx = trendsRecOddsBoth(snap.px, 'DRAW', snap.useM, snap.mg);
+          const r2 = trendsRecOddsBoth(snap.p2, 'AWAY', snap.useM, snap.mg);
+          cells[0].innerHTML = trendsLineOddsHtml(snap.kk1, r1, 'home');
+          cells[1].innerHTML = trendsLineOddsHtml(snap.kkx, rx, 'draw');
+          cells[2].innerHTML = trendsLineOddsHtml(snap.kk2, r2, 'away');
+        }
+      }
+      const block = table.closest('.goal-predict-block');
+      if (!block) return;
+      let banner = block.querySelector('#bt5NoTendencyBanner');
+      const want = bt5NoTendencyBannerHtml(ft);
+      if (!want) {
+        if (banner) banner.remove();
+      } else if (banner) {
+        banner.outerHTML = want;
+      } else {
+        table.insertAdjacentHTML('afterend', want);
+      }
     }
     function trendsPatchLineOddsRanges(){
       if (!lastLine1x2Snap) return;
@@ -11132,7 +11215,7 @@ bash scripts/update_and_serve.sh --start</div>
       if (cells.length < 3) return;
       const snap = lastLine1x2Snap;
       const ft = trendsLastResult && trendsLastResult.freshTendency;
-      bt5EnsureOddsRange(ft, snap.useM, snap.mg, snap.kk1, snap.kk2);
+      bt5EnsureOddsRange(ft, snap.useM, snap.mg, snap.kk1, snap.kk2, snap.p1, snap.p2);
       const r1 = trendsRecOddsBoth(snap.p1, 'HOME', snap.useM, snap.mg);
       const rx = trendsRecOddsBoth(snap.px, 'DRAW', snap.useM, snap.mg);
       const r2 = trendsRecOddsBoth(snap.p2, 'AWAY', snap.useM, snap.mg);
@@ -11286,21 +11369,13 @@ bash scripts/update_and_serve.sh --start</div>
             useM, mg
           );
           if (raHtml){
-            // Place after base 1X2 block so baseline stays visible first.
-            const marker = '<h5>1X2 — Legacy';
-            const idx = html.indexOf(marker);
-            if (idx >= 0){
-              const blockStart = html.lastIndexOf('<div class="goal-predict-block">', idx);
-              const afterOpen = html.indexOf('>', html.indexOf(marker)) + 1;
-              // find matching close of this block: next sibling start or end — use table end
-              const tableEnd = html.indexOf('</table>', idx);
-              const blockEnd = tableEnd >= 0 ? html.indexOf('</div>', tableEnd) + 6 : -1;
-              if (blockStart >= 0 && blockEnd > blockStart){
-                html = html.slice(0, blockEnd) + raHtml + html.slice(blockEnd);
-              } else {
-                html += raHtml;
-              }
-              void afterOpen;
+            // Place after the full 1X2 block (incl. #bt5FreshBlock). Do not splice on the
+            // first </div> after </table> — that breaks the series expander DOM.
+            const endMarker = '<!--GOAL_1X2_END-->';
+            const endIdx = html.indexOf(endMarker);
+            if (endIdx >= 0){
+              const insertAt = endIdx + endMarker.length;
+              html = html.slice(0, insertAt) + raHtml + html.slice(insertAt);
             } else {
               html += raHtml;
             }
@@ -13921,9 +13996,9 @@ bash scripts/update_and_serve.sh --start</div>
       const r1 = trendsRecOddsBoth(mk.p1, 'HOME', useM, mg);
       const rx = trendsRecOddsBoth(mk.px, 'DRAW', useM, mg);
       const r2 = trendsRecOddsBoth(mk.p2, 'AWAY', useM, mg);
-      const hasRec = [r1, rx, r2].some(x => x && (x.ridge || x.bayes));
+      const hasRec = [r1, rx, r2].some(x => x && x.ridge);
       const ft = trendsLastResult && trendsLastResult.freshTendency;
-      bt5EnsureOddsRange(ft, useM, mg, kk1, kk2);
+      bt5EnsureOddsRange(ft, useM, mg, kk1, kk2, mk.p1, mk.p2);
       const picked = (typeof goalPredSelectedTeams === 'function') ? goalPredSelectedTeams() : null;
       const opt = {
         neutral: !!(document.getElementById('goalNeutral') && document.getElementById('goalNeutral').checked),
@@ -13971,12 +14046,15 @@ bash scripts/update_and_serve.sh --start</div>
             rangeCategory: ft.rangeCategory || null,
             range: ft.range || null,
             adjustments: ft.adjustments || null,
+            homeMethod: ft.home && ft.home.rangeMethod,
+            awayMethod: ft.away && ft.away.rangeMethod,
           } : null,
           probe,
         });
       } catch (_e) {}
+      bt5LastCatNote = catNote || '';
       return {
-        html: `<div class="goal-predict-block">
+        html: `<div class="goal-predict-block" id="goal1x2Block">
           <h5>1X2 — Legacy · ${tag}</h5>
           <table class="goal-predict-table goal-predict-table--1x2">
             <thead><tr><th class="lbl"></th><th>П1 (${escapeHtml(home)})</th><th>X</th><th>П2 (${escapeHtml(away)})</th></tr></thead>
@@ -13989,9 +14067,10 @@ bash scripts/update_and_serve.sh --start</div>
               <tr><td class="lbl">Вероятность</td><td class="prob">${(mk.p1*100).toFixed(1)}%</td><td class="prob">${(mk.px*100).toFixed(1)}%</td><td class="prob">${(mk.p2*100).toFixed(1)}%</td></tr>
             </tbody>
           </table>
-          ${hasRec ? '<div class="hint" style="margin-top:4px">В скобках R/B — точечный кэф (куда двигать). Зелёный — поднять, красный — опустить. Свежая тенденция, если есть серия и диапазон, пишется отдельно. Маржа как у числа слева. Линию не меняет.</div>' : ''}
-          <div id="bt5FreshBlock">${bt5DetailsHtml(ft, probe).replace('</p>', escapeHtml(catNote) + '</p>')}</div>
-        </div>`,
+          ${bt5NoTendencyBannerHtml(ft)}
+          ${hasRec ? '<div class="hint" style="margin-top:4px">В скобках R — точечный кэф (куда двигать). Зелёный — поднять, красный — опустить. Свежая тенденция — строкой под кэфом (↓/↑). Маржа как у базы. Линию не меняет.</div>' : ''}
+          <div id="bt5FreshBlock">${bt5DetailsHtml(ft, probe, catNote)}</div>
+        </div><!--GOAL_1X2_END-->`,
         kk1, kkx, kk2,
       };
     }
