@@ -858,7 +858,12 @@
       align-items:start; margin-top:10px;
     }
     .goal-train-results.has-model{
-      grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.1fr);
+      grid-template-columns:1fr;
+    }
+    /* Anna: hide training-data / model-coef panels on the line form (calc unchanged). */
+    #goalTrainDataCard,
+    #goalTrainCoefCard{
+      display:none !important;
     }
     .goal-train-results .goal-train-card{
       margin-top:0; height:100%;
@@ -1290,7 +1295,7 @@ Osasuna,Leganes,2.40,3.25,3.10</textarea>
       <div class="goal-section goal-section--train">
         <h3><span aria-hidden="true">🎯</span> Обучение модели</h3>
         <div class="small">
-          Загрузите данные → проверьте блок «Данные обучения» → нажмите «Обучить модель».
+          Загрузите данные → нажмите «Обучить модель».
         </div>
 
       <div class="goal-train-layout">
@@ -1358,11 +1363,11 @@ Osasuna,Leganes,2.40,3.25,3.10</textarea>
         <div id="goalTrainChips" class="goal-train-chips" aria-live="polite"></div>
       </div>
       <div id="goalTrainResults" class="goal-train-results">
-        <div id="goalTrainDataCard" class="goal-train-card" style="display:none">
+        <div id="goalTrainDataCard" class="goal-train-card" style="display:none" hidden aria-hidden="true">
           <h4><span aria-hidden="true">📊</span> Данные обучения</h4>
           <div id="goalTrainDataBody"></div>
         </div>
-        <div id="goalTrainCoefCard" class="goal-train-card" style="display:none">
+        <div id="goalTrainCoefCard" class="goal-train-card" style="display:none" hidden aria-hidden="true">
           <h4><span aria-hidden="true">⚙️</span> Коэффициенты модели</h4>
           <div id="goalTrainCoefBody"></div>
         </div>
@@ -9470,8 +9475,10 @@ bash scripts/update_and_serve.sh --start</div>
       const box = document.getElementById('goalTrainDataBody');
       const card = document.getElementById('goalTrainDataCard');
       if (!box || !card) return;
+      // Hidden on the line form (Anna); keep DOM/render path for possible later restore.
+      card.style.display = 'none';
+      card.hidden = true;
       if (!goalLoadedRaw || !goalLoadedRaw.length || !goalLoadedMeta){
-        card.style.display = 'none';
         return;
       }
       goalReadSeasonWeightsFromUI();
@@ -9532,14 +9539,18 @@ bash scripts/update_and_serve.sh --start</div>
           ['Ничья', 'сумма диагонали матрицы', ''],
         ]);
       box.innerHTML = html;
-      card.style.display = '';
+      // Panel stays hidden on the line form.
+      card.style.display = 'none';
+      card.hidden = true;
     }
     function goalRenderTrainCoefPanel(){
       const box = document.getElementById('goalTrainCoefBody');
       const card = document.getElementById('goalTrainCoefCard');
       if (!box || !card) return;
+      // Hidden on the line form (Anna); keep DOM/render path for possible later restore.
+      card.style.display = 'none';
+      card.hidden = true;
       if (!gmModel){
-        card.style.display = 'none';
         return;
       }
       const { st, gl, cal, dClamp, calDiag, sdDiag, inactiveDiag } = gmModel;
@@ -9616,7 +9627,9 @@ bash scripts/update_and_serve.sh --start</div>
         rows.push(['D clamp', clampDetail, clampCls]);
       }
       box.innerHTML = goalRenderTrainTable(rows);
-      card.style.display = '';
+      // Panel stays hidden on the line form.
+      card.style.display = 'none';
+      card.hidden = true;
     }
     function goalTrainQuality(n){
       if (n < 2) return { tier: 'error', short: 'Слишком мало матчей', detail: 'Нужно минимум 2 матча с полной линией.' };
