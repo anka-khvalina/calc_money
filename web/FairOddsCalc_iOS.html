@@ -623,12 +623,8 @@
     .bt5-match-1x2 summary{ font-weight:500; color:#64748b; }
     .bt5-row-note{ display:block; margin-top:2px; font-size:11px; color:#92400e; }
     .bt5-form-tendency{
-      margin-top:0; padding-top:0; border-top:none;
+      margin-top:10px; padding-top:8px; border-top:1px solid #e2e8f0;
     }
-    .bt5-form-tendency__label{
-      margin:0 0 6px; font-size:12px; font-weight:700; color:#1e3a5f; letter-spacing:.02em;
-    }
-    .bt5-form-tendency__stats{ margin-top:4px; }
     .bt5-odds-legend{
       margin:6px 0 8px; font-size:12px; font-weight:600; line-height:1.35; color:#15803d;
     }
@@ -1455,12 +1451,9 @@ Osasuna,Leganes,2.40,3.25,3.10</textarea>
           <div class="goal-results-col__label">Тенденции</div>
           <div id="trendsPanel" class="trends-panel" aria-live="off">
             <div id="trendsStatus" class="trends-status" style="display:none"></div>
-            <!-- Old Ridge/Bayesian trendsBody kept hidden; fresh tendency lives in #bt5FreshBlock. -->
+            <!-- Right panel hidden; series expander lives under 1X2 as #bt5FreshBlock. -->
             <div id="trendsBody" style="display:none" aria-hidden="true"></div>
             <p class="hint" id="trendsHint" style="display:none">Выберите лигу и команды, затем нажмите «Рассчитать тенденции».</p>
-            <div id="bt5FreshBlock">
-              <p class="hint" style="margin:0">Свежая тенденция появится после «Рассчитать тенденции».</p>
-            </div>
           </div>
         </div>
       </div>
@@ -10634,7 +10627,7 @@ bash scripts/update_and_serve.sh --start</div>
         + (warn ? `<ul class="hint">${warn}</ul>` : '');
     }
     function trendsRenderResult(data){
-      // Right column shows only fresh tendency (#bt5FreshBlock). Ridge/Bayesian UI stays hidden.
+      // Right tendencies panel stays hidden; refresh series expander under 1X2 (#bt5FreshBlock).
       const body = document.getElementById('trendsBody');
       const hint = document.getElementById('trendsHint');
       if (hint) hint.style.display = 'none';
@@ -11229,7 +11222,7 @@ bash scripts/update_and_serve.sh --start</div>
       const blocks = list.map(note => {
         const team = escapeHtml((note && note.teamName) || '');
         const text = escapeHtml((note && note.text) || '');
-        // Для both_directions полный список серий — ниже в блоке формы (раньше — «Показать матчи»).
+        // Для both_directions полный список серий — внутри «Показать матчи».
         return `<div class="bt5-history-item"><p class="bt5-side-conclusion" style="margin:0 0 4px">${team ? '<b>' + team + '</b> · ' : ''}${text}</p></div>`;
       }).join('');
       return `<div class="bt5-history-notes">
@@ -11256,21 +11249,21 @@ bash scripts/update_and_serve.sh --start</div>
       const summary = bt5ShowMatchesSummary(ft);
       const history = bt5HistoryNotesHtml(ft);
       const seriesInDetails = bt5HistoryInsideMatchesHtml(ft);
-      // Form tendency lives in the right «Тенденции» column (#bt5FreshBlock).
+      // Under the line-calc 1X2: status + history + «Показать матчи» series expander.
       return `<div class="bt5-form-tendency">
-        <div class="bt5-form-tendency__label">Форма · свежая тенденция</div>
         <p class="hint">Свежая тенденция: ${escapeHtml(status)}.${escapeHtml(note)}</p>
         ${history}
-        <div class="bt5-form-tendency__stats">
+        <p class="bt5-odds-legend">Δ кэф = Наши − Closing: плюс (зелёный) — кэф упал, сыграли лучше; минус (красный) — хуже. Δ п.п. — справочно.</p>
+        <details class="trends-matches">
+          <summary>Показать матчи</summary>
           <p class="hint" style="margin:6px 0">${escapeHtml(summary)}</p>
           <p class="hint" style="margin:6px 0">${probeTxt}${escapeHtml(ft.rangeReason || '')}</p>
-          <p class="bt5-odds-legend">Δ кэф = Наши − Closing: плюс (зелёный) — кэф упал, сыграли лучше; минус (красный) — хуже. Δ п.п. — справочно.</p>
           ${seriesInDetails}
           <div class="bt5-sides">
             ${bt5SideTable(ft.home, 'хозяева', 'home')}
             ${bt5SideTable(ft.away, 'гости', 'away')}
           </div>
-        </div>
+        </details>
       </div>`;
     }
     function bt5RefreshFreshBlock(){
@@ -14169,8 +14162,6 @@ bash scripts/update_and_serve.sh --start</div>
         });
       } catch (_e) {}
       bt5LastCatNote = catNote || '';
-      // Fresh tendency renders in the right column (#bt5FreshBlock), not under 1X2.
-      try { bt5RefreshFreshBlock(); } catch (_e) {}
       return {
         html: `<div class="goal-predict-block">
           <h5>1X2 — Legacy · ${tag}</h5>
@@ -14188,6 +14179,7 @@ bash scripts/update_and_serve.sh --start</div>
           </table>
           ${bt5NoTendencyBannerHtml(ft)}
           ${hasRec ? '<div class="hint" style="margin-top:4px">В скобках R/B — точечный кэф (куда двигать). Зелёный — поднять, красный — опустить. Свежая тенденция — третья строка таблицы. Маржа как у базы. Линию не меняет.</div>' : ''}
+          <div id="bt5FreshBlock">${bt5DetailsHtml(ft, probe, catNote)}</div>
         </div>`,
         kk1, kkx, kk2,
       };
