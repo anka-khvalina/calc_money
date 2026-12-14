@@ -70,6 +70,44 @@ def test_extract_our_derives_from_odds_when_probs_stale():
     assert abs(out[2] - expect[2]) < 1e-12
 
 
+def test_proportional_probs_2_sum_one():
+    po, pu = tr.proportional_probs_2(1.90, 2.05)
+    assert abs(po + pu - 1.0) < 1e-12
+
+
+def test_extract_our_total_from_odds_only():
+    # Ideals usually store TOTAL odds without probability fields.
+    data = {
+        "markets": [
+            {
+                "market": "TOTAL",
+                "line": 2.5,
+                "outcomes": [
+                    {"outcome": "OVER", "odds": 1.95},
+                    {"outcome": "UNDER", "odds": 1.95},
+                ],
+            }
+        ]
+    }
+    out = tr.extract_our_total(data)
+    assert out is not None
+    po, pu, ko, ku, line = out
+    assert abs(po - 0.5) < 1e-12
+    assert abs(pu - 0.5) < 1e-12
+    assert abs(ko - 1.95) < 1e-12
+    assert abs(line - 2.5) < 1e-12
+
+
+def test_extract_market_total():
+    m = {"closing_total_line": 2.5, "over_odds": 2.0, "under_odds": 1.9}
+    out = tr.extract_market_total(m)
+    assert out is not None
+    expect = tr.proportional_probs_2(2.0, 1.9)
+    assert abs(out[0] - expect[0]) < 1e-12
+    assert abs(out[1] - expect[1]) < 1e-12
+    assert abs(out[4] - 2.5) < 1e-12
+
+
 def test_derby_flag_null_unknown():
     assert tr.derby_flag({"derby_weight": None}) is None
     assert tr.derby_flag({"derby_weight": 1}) == 1

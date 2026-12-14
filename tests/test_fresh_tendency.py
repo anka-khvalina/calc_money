@@ -409,3 +409,105 @@ def test_tendency_odds_only_when_active_series_and_fork():
     assert block["home"]["adjustment"] is None
     assert block["rangeReady"] is False
     assert block["adjustments"]["home"] is None
+
+
+def _ok_ou(mid, date, over_dev, *, home=1, away=2, line=2.5):
+    """OU event: over_dev = our P(Over) − market P(Over) in pp."""
+    p_m_o = 0.48
+    p_o_o = p_m_o + over_dev / 100.0
+    p_m_u = 1.0 - p_m_o
+    p_o_u = 1.0 - p_o_o
+    return {
+        "matchId": mid,
+        "date": date,
+        "homeTeamId": home,
+        "awayTeamId": away,
+        "homeTeam": "H",
+        "awayTeam": "A",
+        "status": "ok",  # 1X2 unused for Total block
+        "ouStatus": "ok",
+        "ouPO": [p_o_o, p_o_u],
+        "ouPM": [p_m_o, p_m_u],
+        "ourOuOdds": {"over": 1.0 / p_o_o, "under": 1.0 / p_o_u},
+        "marketOuOdds": {"over": 1.0 / p_m_o, "under": 1.0 / p_m_u},
+        "ourTotalLine": line,
+        "marketTotalLine": line,
+    }
+
+
+def _gap_ou(mid, date, status="missing_ideal"):
+    return {
+        "matchId": mid,
+        "date": date,
+        "homeTeamId": 1,
+        "awayTeamId": 2,
+        "homeTeam": "H",
+        "awayTeam": "A",
+        "ouStatus": status,
+    }
+
+
+def test_total_series_two_same_sign_fires():
+    events = [_ok_ou(1, "2026-09-01", 1.5), _ok_ou(2, "2026-09-08", 2.0)]
+    series = ft.active_series(ft.team_timeline_ou(events, 1), summary_fn=ft.ou_signal_summary_text)
+    assert series["active"] is True
+    assert series["direction"] == 1
+    assert series["length"] == 2
+    assert "Over" in series["signalSummary"]
+
+
+def test_total_missing_ou_does_not_break_series():
+    events = [
+        _ok_ou(1, "2026-09-01", -2.0),
+        _gap_ou(2, "2026-09-08", "missing_closing"),
+        _ok_ou(3, "2026-09-15", -2.5),
+    ]
+    series = ft.active_series(ft.team_timeline_ou(events, 1), summary_fn=ft.ou_signal_summary_text)
+    assert series["active"] is True
+    assert series["matchIds"] == [1, 3]
+    assert "Нет closing" in series["signalSummary"]
+
+
+def test_total_tolerance_and_flip_break():
+    events = [_ok_ou(1, "2026-09-01", 3.0), _ok_ou(2, "2026-09-08", 0.5)]
+    s = ft.active_series(ft.team_timeline_ou(events, 1))
+    assert s["active"] is False
+    assert s["stoppedBy"] == "within_tolerance"
+    events2 = [_ok_ou(1, "2026-09-01", 3.0), _ok_ou(2, "2026-09-08", -2.0)]
+    s2 = ft.active_series(ft.team_timeline_ou(events2, 1))
+    assert s2["active"] is False
+    assert s2["stoppedBy"] == "direction_flip"
+
+
+def test_total_block_deviation_range_no_role_filter():
+    events = [_ok_ou(1, "2026-09-01", 3.0), _ok_ou(2, "2026-09-08", 4.0)]
+    block = ft.fresh_total_block(events, 1, 2)
+    assert block["trackedSide"] == "over"
+    assert block["home"]["signal"] is True
+    assert block["rangeReady"] is True
+    assert block["canShiftStrengthInCalculator"] is False
+    adj = block["adjustment"]
+    assert adj is not None
+    assert adj["method"] == ft.RANGE_METHOD_DEVIATION
+    # closing−our = −dev → −4 … −3
+    assert abs(adj["lo"] - (-4.0)) < 1e-9
+    assert abs(adj["hi"] - (-3.0)) < 1e-9
+    assert block["adjustments"]["over"] is adj
+    # different total lines still count (no line-equality filter)
+    events2 = [
+        _ok_ou(1, "2026-09-01", -2.2, line=2.0),
+        _ok_ou(2, "2026-09-08", -2.8, line=3.0),
+    ]
+    block2 = ft.fresh_total_block(events2, 1, 2)
+    assert block2["home"]["signal"] is True
+    assert block2["rangeReady"] is True
+
+
+def test_total_home_away_calendar_merged():
+    # team 1 away then home — one calendar; Over Δ same-sign
+    away = _ok_ou(1, "2026-09-01", 2.5, home=9, away=1)
+    home = _ok_ou(2, "2026-09-08", 3.0, home=1, away=8)
+    block = ft.fresh_total_block([away, home], 1, 2)
+    assert block["home"]["signal"] is True
+    assert block["home"]["length"] == 2
+    assert block["rangeReady"] is True

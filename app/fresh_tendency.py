@@ -129,13 +129,40 @@ def signal_summary_text(
     return text
 
 
-def active_series(events: Sequence[Mapping[str, Any]], threshold_pp: float = THRESHOLD_PP) -> Dict[str, Any]:
+def ou_signal_summary_text(
+    *,
+    active: bool,
+    direction: int,
+    length: int,
+    skipped: Sequence[Mapping[str, Any]],
+) -> str:
+    """Текст сигнала Total (OU): рынок vs мы по Over + заметки о дырах."""
+    if not active:
+        return "серии нет"
+    market = "выше нас" if direction < 0 else "ниже нас"
+    text = (
+        f"Рынок оценил Over {market} в {length} "
+        f"{_ru_locative_matches(length)}."
+    )
+    notes = _skip_notes(skipped)
+    if notes:
+        text = text + " " + " ".join(notes)
+    return text
+
+
+def active_series(
+    events: Sequence[Mapping[str, Any]],
+    threshold_pp: float = THRESHOLD_PP,
+    *,
+    summary_fn=None,
+) -> Dict[str, Any]:
     """Хвост календаря с конца (newest → older).
 
     Матч без closing/идеала пропускается и отмечается — серию не рвёт.
     Обрыв только у матча с данными: |Δ| ≤ порога или смена знака.
     Сигнал при ≥2 матчах с данными, одном знаке и |Δ| строго > порога.
     """
+    summarize = summary_fn or signal_summary_text
     picked: List[Mapping[str, Any]] = []
     skipped: List[Mapping[str, Any]] = []
     direction = 0
@@ -170,7 +197,7 @@ def active_series(events: Sequence[Mapping[str, Any]], threshold_pp: float = THR
             {"matchId": ev.get("matchId"), "status": str(ev.get("status") or "missing")}
             for ev in skipped
         ],
-        "signalSummary": signal_summary_text(
+        "signalSummary": summarize(
             active=active,
             direction=direction if active else 0,
             length=len(picked) if active else 0,
@@ -827,6 +854,258 @@ def fresh_block(events: Sequence[Mapping[str, Any]], home_id: int, away_id: int)
         "adjustments": {
             "home": h_adj if home.get("signal") else None,
             "away": a_adj if away.get("signal") else None,
+        },
+        "historyNotes": history_notes,
+        "home": home,
+        "away": away,
+    }
+
+
+# --- Total (OU) calendar fresh tendency (parallel to 1X2, no role/|Δr| filters) ---
+
+RANGE_REASON_WAIT_OU = (
+    "На линии только базовый кэф Total: нет серии отклонения (≥2 матча с |Δ|>1 п.п. по Over). "
+    "Дыры без closing/идеала тотала серию не рвут. Фильтры роли/|Δr| не применяются."
+)
+RANGE_REASON_DEVIATION_OU = (
+    "Диапазон Total по min/max (closing−our) Δ п.п. серии Over, к базовым P(Over)/P(Under), "
+    f"та же маржа. Метка: «{RANGE_LABEL_DEVIATION}»."
+)
+
+
+def ou_dev_pp(p_our_over: float, p_mkt_over: float) -> float:
+    """Наша P(Over) минус closing P(Over), в п.п. Без маржи."""
+    return (float(p_our_over) - float(p_mkt_over)) * 100.0
+
+
+def team_timeline_ou(events: Sequence[Mapping[str, Any]], team_id: int) -> List[Dict[str, Any]]:
+    """Лента клуба для Total: дом+гости одним календарём; Δ по Over."""
+    tid = int(team_id)
+    out: List[Dict[str, Any]] = []
+    for ev in events:
+        hid = int(ev["homeTeamId"])
+        aid = int(ev["awayTeamId"])
+        if hid != tid and aid != tid:
+            continue
+        role = "home" if hid == tid else "away"
+        item = dict(ev)
+        item["role"] = role
+        item["opponent"] = ev.get("awayTeam") if role == "home" else ev.get("homeTeam")
+        ou_status = str(ev.get("ouStatus") or "")
+        if not ou_status:
+            if ev.get("ouPO") and ev.get("ouPM"):
+                ou_status = "ok"
+            else:
+                ou_status = "missing_our"
+        item["status"] = ou_status
+        item["ourOdds"] = ev.get("ourOuOdds")
+        item["marketOdds"] = ev.get("marketOuOdds")
+        item["ourTotalLine"] = ev.get("ourTotalLine")
+        item["marketTotalLine"] = ev.get("marketTotalLine")
+        if ou_status == "ok" and ev.get("ouPO") and ev.get("ouPM"):
+            item["devPp"] = round(ou_dev_pp(ev["ouPO"][0], ev["ouPM"][0]), 2)
+            item["pO"] = list(ev["ouPO"])
+            item["pM"] = list(ev["ouPM"])
+        else:
+            item["devPp"] = None
+        # Snapshots are 1X2 strength curves — not used for Total fork.
+        item["replayOk"] = False
+        item.pop("snapshot", None)
+        out.append(item)
+    out.sort(key=lambda r: (str(r.get("date") or ""), int(r.get("matchId") or 0)))
+    return out
+
+
+def _ou_odds_value(odds: Any, side: str) -> Optional[float]:
+    if not isinstance(odds, Mapping):
+        return None
+    key = "under" if side == "under" else "over"
+    try:
+        n = float(odds.get(key))
+    except (TypeError, ValueError):
+        return None
+    return n if n == n else None
+
+
+def side_block_ou(
+    events: Sequence[Mapping[str, Any]],
+    team_id: int,
+    threshold_pp: float = THRESHOLD_PP,
+) -> Dict[str, Any]:
+    """Календарная серия Total для одной команды (Δ = our−closing по Over)."""
+    timeline = team_timeline_ou(events, team_id)
+    series = active_series(timeline, threshold_pp, summary_fn=ou_signal_summary_text)
+    # Total: только deviation-fallback (нет OU strength-curve в снимке).
+    bounds = None
+    if series.get("active"):
+        bounds = deviation_range_bounds(timeline, series.get("matchIds") or [])
+    ids = set(series["matchIds"])
+    range_ids = set(bounds["matchIds"]) if bounds else set()
+    tid = int(team_id)
+    team_name = None
+    for ev in timeline:
+        if int(ev.get("homeTeamId") or 0) == tid:
+            team_name = ev.get("homeTeam")
+            break
+        if int(ev.get("awayTeamId") or 0) == tid:
+            team_name = ev.get("awayTeam")
+            break
+    team_name = str(team_name or tid)
+    hist = history_explanation(
+        timeline, team_name=team_name, signal=series, threshold_pp=threshold_pp
+    )
+    if hist and hist.get("kind") == HISTORY_BIAS:
+        # Rewrite season-bias text for Over (history_explanation is 1X2-worded).
+        market = _market_vs_us(int(hist.get("direction") or 0))
+        text = (
+            f"В {hist.get('count')} из {hist.get('withData')} матчах с данными рынок оценивал Over "
+            f"{market} более чем на 1 п.п."
+        )
+        miss_notes = _missing_count_notes(timeline)
+        if miss_notes:
+            text = text + " " + " ".join(miss_notes)
+        hist = dict(hist)
+        hist["text"] = text
+    elif hist and hist.get("kind") == HISTORY_INTERRUPT:
+        br = hist.get("breaker") or {}
+        opp = str(br.get("opponent") or "соперника")
+        interrupted = (hist.get("series") or [{}])[0] or {}
+        n = int(interrupted.get("length") or 0)
+        try:
+            dev_f = float(br.get("devPp"))
+        except (TypeError, ValueError):
+            dev_f = 0.0
+        br_dir = -1 if dev_f < 0 else (1 if dev_f > 0 else 0)
+        market = _market_vs_us(br_dir) if br_dir else "иначе"
+        pp = _fmt_pp(dev_f)
+        hist = dict(hist)
+        hist["text"] = (
+            f"{team_name} · Серия Total из {n} матчей прервалась против {opp}. "
+            f"В этом матче рынок оценил Over {market} на {pp} п.п."
+        )
+    matches = []
+    for ev in timeline:
+        role = str(ev.get("role") or "")
+        st = str(ev.get("status") or "")
+        our_over = _ou_odds_value(ev.get("ourOdds"), "over")
+        mkt_over = _ou_odds_value(ev.get("marketOdds"), "over")
+        label = status_label(st)
+        matches.append(
+            {
+                "matchId": ev.get("matchId"),
+                "date": ev.get("date"),
+                "role": role,
+                "opponent": ev.get("opponent"),
+                "homeTeam": ev.get("homeTeam"),
+                "awayTeam": ev.get("awayTeam"),
+                "status": st,
+                "statusLabel": label,
+                "ourOdds": ev.get("ourOdds"),
+                "marketOdds": ev.get("marketOdds"),
+                "ourOverOdds": our_over,
+                "marketOverOdds": mkt_over,
+                "ourTotalLine": ev.get("ourTotalLine"),
+                "marketTotalLine": ev.get("marketTotalLine"),
+                "devPp": ev.get("devPp"),
+                "inSeries": int(ev.get("matchId") or 0) in ids,
+                "replayOk": False,
+                "inRangeSeries": int(ev.get("matchId") or 0) in range_ids,
+                "hasOuOdds": (
+                    our_over is not None
+                    and mkt_over is not None
+                    and ev.get("devPp") is not None
+                ),
+            }
+        )
+    conclusion = series.get("signalSummary") or "серии нет"
+    method = (bounds or {}).get("method") if bounds else None
+    method_label = (bounds or {}).get("label") if bounds else None
+    return {
+        "teamId": tid,
+        "teamName": team_name,
+        "signal": bool(series["active"]),
+        "direction": series["direction"],
+        "length": series["length"],
+        "stoppedBy": series["stoppedBy"],
+        "skipped": series.get("skipped") or [],
+        "signalSummary": series.get("signalSummary") or "серии нет",
+        "conclusion": conclusion,
+        "adjustment": bounds,
+        "rangeMethod": method,
+        "rangeMethodLabel": method_label,
+        "historyNote": hist,
+        "matches": matches,
+    }
+
+
+def _merge_ou_deviation(
+    home: Mapping[str, Any],
+    away: Mapping[str, Any],
+    home_tl: Sequence[Mapping[str, Any]],
+    away_tl: Sequence[Mapping[str, Any]],
+) -> Optional[Dict[str, Any]]:
+    """Объединить матчи активных серий home/away → один Over deviation band."""
+    wanted: set = set()
+    for side in (home, away):
+        if not side.get("signal"):
+            continue
+        adj = side.get("adjustment")
+        if isinstance(adj, Mapping) and adj.get("matchIds"):
+            wanted.update(int(x) for x in adj["matchIds"])
+            continue
+        for m in side.get("matches") or []:
+            if m.get("inSeries"):
+                wanted.add(int(m.get("matchId") or 0))
+    wanted.discard(0)
+    if len(wanted) < 2:
+        return None
+    by_id: Dict[int, Mapping[str, Any]] = {}
+    for ev in list(home_tl) + list(away_tl):
+        mid = int(ev.get("matchId") or 0)
+        if mid:
+            by_id[mid] = ev
+    timeline = list(by_id.values())
+    return deviation_range_bounds(timeline, list(wanted))
+
+
+def fresh_total_block(
+    events: Sequence[Mapping[str, Any]],
+    home_id: int,
+    away_id: int,
+) -> Dict[str, Any]:
+    """БТ-5 свежая тенденция для Total (OU): календарные серии по Over, без роли/|Δr|.
+
+    Δ = our P(Over) − closing P(Over) в п.п. (без маржи). Under — дополнение:
+    клиент зеркалит Δ при отрисовке диапазона Under. Линия тотала у исторических
+    матчей может отличаться от текущей — фильтр равенства линии не применяется
+    (параллель календарному 1X2 без «линии»).
+    """
+    home_tl = team_timeline_ou(events, home_id)
+    away_tl = team_timeline_ou(events, away_id)
+    home = side_block_ou(events, home_id)
+    away = side_block_ou(events, away_id)
+    combined = _merge_ou_deviation(home, away, home_tl, away_tl)
+    ready = combined is not None
+    history_notes = []
+    for side in (home, away):
+        note = side.get("historyNote")
+        if note:
+            history_notes.append(note)
+    return {
+        "market": "TOTAL",
+        "trackedSide": "over",
+        "thresholdPp": THRESHOLD_PP,
+        "rangeAvailable": False,
+        "range": None,
+        "rangeReady": ready,
+        "rangeReason": RANGE_REASON_DEVIATION_OU if ready else RANGE_REASON_WAIT_OU,
+        "canShiftStrengthInCalculator": False,
+        "canReproduceHistory": False,
+        "adjustment": combined,
+        "adjustments": {
+            "home": home.get("adjustment") if home.get("signal") else None,
+            "away": away.get("adjustment") if away.get("signal") else None,
+            "over": combined,
         },
         "historyNotes": history_notes,
         "home": home,

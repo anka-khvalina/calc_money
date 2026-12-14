@@ -663,16 +663,23 @@
       text-align:left; background:#f8fafc; color:#64748b; font-weight:500;
       width:auto; padding-right:10px;
     }
-    .goal-predict-table--1x2 td.odds{
+    .goal-predict-table--1x2 td.odds,
+    .goal-predict-table--total td.odds{
       font-weight:700; font-size:15px; color:#0f172a;
     }
-    .goal-predict-table--1x2 td.odds .odds-stack{
+    .goal-predict-table--1x2 td.odds .odds-stack,
+    .goal-predict-table--total td.odds .odds-stack{
       display:flex; flex-direction:column; align-items:center; gap:2px;
     }
-    .goal-predict-table--1x2 td.odds .odds-main{ line-height:1.2; }
-    .goal-predict-table--1x2 td.odds .bt5-under-odds{
+    .goal-predict-table--1x2 td.odds .odds-main,
+    .goal-predict-table--total td.odds .odds-main{ line-height:1.2; }
+    .goal-predict-table--1x2 td.odds .bt5-under-odds,
+    .goal-predict-table--total td.odds .bt5-under-odds{
       display:block; font-size:12px; font-weight:700; line-height:1.2; margin-top:1px;
       white-space:nowrap;
+    }
+    .goal-predict-table--total td.prob{
+      font-size:12px; color:#64748b;
     }
     .bt5-no-tendency-banner{
       margin-top:8px; padding:10px 12px; border-radius:8px;
@@ -10367,6 +10374,7 @@ bash scripts/update_and_serve.sh --start</div>
     let trendsRequestToken = 0;
     /** Snapshot of last Line 1X2 for injecting recommended odds ranges from trends. */
     let lastLine1x2Snap = null;
+    let lastLineOuSnap = null;
 
     function trendsContextKey(){
       const picked = goalPredSelectedTeams();
@@ -11172,6 +11180,7 @@ bash scripts/update_and_serve.sh --start</div>
       const probe = (picked && gmModelLegacy) ? bt5ShiftProbe(gmModelLegacy, picked.homeId, picked.awayId, opt) : null;
       el.innerHTML = bt5DetailsHtml(ft, probe, bt5LastCatNote);
       bt5PatchTendencyRow();
+      if (typeof bt5RefreshTotalBlock === 'function') bt5RefreshTotalBlock();
     }
     function bt5PatchTendencyRow(){
       const table = document.querySelector('#goalOut .goal-predict-table--1x2');
@@ -11223,6 +11232,234 @@ bash scripts/update_and_serve.sh --start</div>
       cells[1].innerHTML = trendsLineOddsHtml(snap.kkx, rx, 'draw');
       cells[2].innerHTML = trendsLineOddsHtml(snap.kk2, r2, 'away');
       bt5RefreshFreshBlock();
+    }
+    /** Total (OU) fresh tendency — calendar series on Over Δ, mirror Under. */
+    function bt5OuHasActiveTendency(ft){
+      return !!(ft && ((ft.home && ft.home.signal) || (ft.away && ft.away.signal)));
+    }
+    function bt5OuNoTendencyWhy(ft){
+      const raw = ft && ft.rangeReason ? String(ft.rangeReason).trim() : '';
+      if (raw){
+        const first = raw.split(/(?<=\.)\s+/)[0] || raw;
+        return first;
+      }
+      return 'Нет серии отклонения Total (≥2 матча с |Δ|>1 п.п. по Over одного знака).';
+    }
+    function bt5OuNoTendencyBannerHtml(ft){
+      if (bt5OuHasActiveTendency(ft)) return '';
+      const why = bt5OuNoTendencyWhy(ft);
+      return `<div class="bt5-no-tendency-banner" id="bt5OuNoTendencyBanner" role="status">`
+        + `<div>Нет тенденции</div>`
+        + `<div class="bt5-no-tendency-why">${escapeHtml(why)}</div>`
+        + `</div>`;
+    }
+    function bt5OuDeviationBand(adj, baseP, useM, mg, flip){
+      if (!adj || String(adj.method || '') !== 'deviation') return null;
+      const base = Number(baseP);
+      let loPp = Number(adj.lo), hiPp = Number(adj.hi);
+      if (flip){ const t = loPp; loPp = -hiPp; hiPp = -t; }
+      if (![base, loPp, hiPp].every(Number.isFinite) || !(base > 0)) return null;
+      const o1 = bt5ScenarioOdds(base + loPp / 100, useM, mg);
+      const o2 = bt5ScenarioOdds(base + hiPp / 100, useM, mg);
+      const vals = [o1, o2].filter(x => x > 1 && isFinite(x));
+      if (!vals.length) return null;
+      return {
+        lo: Math.min.apply(null, vals),
+        hi: Math.max.apply(null, vals),
+        method: 'deviation',
+        label: adj.label || 'По отклонениям серии',
+      };
+    }
+    function bt5EnsureOuOddsRange(ft, useM, mg, pOver, pUnder){
+      if (!ft || !ft.rangeReady){
+        if (ft){ ft.range = null; ft.rangeAvailable = false; }
+        return;
+      }
+      const adj = (ft.adjustment) || (ft.adjustments && ft.adjustments.over) || null;
+      if (!adj){
+        ft.range = null;
+        ft.rangeAvailable = false;
+        return;
+      }
+      const po = Number(pOver), pu = Number(pUnder);
+      const sig = [useM ? 1 : 0, Number(mg) || 0, po, pu, adj.lo, adj.hi, adj.method].join('|');
+      if (ft._rangeSig === sig && ft.range) return;
+      const over = bt5OuDeviationBand(adj, po, useM, mg, false);
+      const under = bt5OuDeviationBand(adj, pu, useM, mg, true);
+      const range = { over, under };
+      const any = !!(range.over || range.under);
+      if (!any){
+        ft._rangeSig = sig;
+        ft.range = null;
+        ft.rangeAvailable = false;
+        return;
+      }
+      ft.range = range;
+      ft.rangeAvailable = true;
+      ft._rangeSig = sig;
+    }
+    function bt5OuLineOddsHtml(baseOdds, band){
+      const base = (baseOdds > 1) ? Number(baseOdds).toFixed(2) : '—';
+      const under = bt5UnderOddsHtml(baseOdds, band);
+      if (!under) return `<div class="odds-stack"><div class="odds-main">${base}</div></div>`;
+      return `<div class="odds-stack"><div class="odds-main">${base}</div>${under}</div>`;
+    }
+    function bt5OuHasOverOdds(m){
+      if (!m) return false;
+      if (m.hasOuOdds === true) return true;
+      if (m.hasOuOdds === false) return false;
+      const our = m.ourOverOdds != null ? m.ourOverOdds : (m.ourOdds && m.ourOdds.over);
+      const mkt = m.marketOverOdds != null ? m.marketOverOdds : (m.marketOdds && m.marketOdds.over);
+      const dev = m.devPp;
+      return our != null && isFinite(Number(our)) && mkt != null && isFinite(Number(mkt)) && dev != null && isFinite(Number(dev));
+    }
+    function bt5OuMatchRow(m){
+      if (!bt5OuHasOverOdds(m)) return '';
+      const our = m.ourOverOdds != null ? m.ourOverOdds : (m.ourOdds && m.ourOdds.over);
+      const mkt = m.marketOverOdds != null ? m.marketOverOdds : (m.marketOdds && m.marketOdds.over);
+      const ourTxt = bt5FmtOneOdds(our);
+      const mktTxt = bt5FmtOneOdds(mkt);
+      if (!ourTxt || !mktTxt) return '';
+      const oddsDiff = Number(our) - Number(mkt);
+      const oddsDiffTxt = `${oddsDiff > 0 ? '+' : ''}${oddsDiff.toFixed(2)}`;
+      const oddsDiffCls = trendsBiasClass(oddsDiff);
+      const dev = Number(m.devPp);
+      const devTxt = `${dev > 0 ? '+' : ''}${dev.toFixed(2)}`;
+      const venue = m.role === 'away' ? 'в гостях' : 'дома';
+      const lineOur = m.ourTotalLine != null && isFinite(Number(m.ourTotalLine)) ? Number(m.ourTotalLine).toFixed(2) : null;
+      const lineMkt = m.marketTotalLine != null && isFinite(Number(m.marketTotalLine)) ? Number(m.marketTotalLine).toFixed(2) : null;
+      const lineBit = (lineOur || lineMkt)
+        ? `<details class="bt5-match-1x2"><summary>Линия</summary>наши ${escapeHtml(lineOur || '—')} · closing ${escapeHtml(lineMkt || '—')}</details>`
+        : '';
+      const bg = (m.inSeries || m.inRangeSeries) ? ' style="background:#f0fdf4"' : '';
+      return `<tr${bg}>
+        <td>${escapeHtml(m.date || '')}</td>
+        <td>${escapeHtml((m.opponent || '') + ' · ' + venue)}${lineBit}</td>
+        <td class="num">${escapeHtml(ourTxt)}</td>
+        <td class="num">${escapeHtml(mktTxt)}</td>
+        <td class="num ${oddsDiffCls}" title="Наши − Closing (Over)">${escapeHtml(oddsDiffTxt)}</td>
+        <td class="num bt5-dev-ref" title="Δ P(Over), п.п.">${devTxt}</td>
+      </tr>`;
+    }
+    function bt5OuMatchTable(rows, emptyText){
+      const body = (rows || []).map(bt5OuMatchRow).join('');
+      return `<div class="table-wrap"><table class="trends-table">
+        <thead><tr><th>Дата</th><th>Соперник</th><th class="num">Наши (Over)</th><th class="num">Closing</th><th class="num" title="Наши − Closing">Δ кэф</th><th class="num">Δ, п.п.</th></tr></thead>
+        <tbody>${body || `<tr><td colspan="6">${escapeHtml(emptyText || 'Нет матчей')}</td></tr>`}</tbody>
+      </table></div>`;
+    }
+    function bt5OuSideTable(side, roleLabel, roleKey){
+      const all = ((side && side.matches) || []).slice();
+      all.sort((a, b) => {
+        const da = String(a.date || ''), db = String(b.date || '');
+        if (da !== db) return db.localeCompare(da);
+        return Number(b.matchId || 0) - Number(a.matchId || 0);
+      });
+      const withOdds = all.filter(bt5OuHasOverOdds);
+      const signalIds = new Set(withOdds.filter(m => m.inSeries).map(m => Number(m.matchId || 0)));
+      const signalRows = withOdds.filter(m => signalIds.has(Number(m.matchId || 0)));
+      const historyRows = withOdds.filter(m => !signalIds.has(Number(m.matchId || 0)));
+      const team = bt5SideTeamName(side, roleKey);
+      const conclusion = bt5SideConclusion(side);
+      const meta = side && side.signal
+        ? `${escapeHtml(team)} · ${escapeHtml(bt5DirectionLabel(side.direction))} · ${Number(side.length) || 0} · ${escapeHtml(bt5RangeMethodLabel(side))}`
+        : `${escapeHtml(team)} · серии нет`;
+      const signalBlock = side && side.signal && signalRows.length
+        ? bt5OuMatchTable(signalRows, 'Нет матчей серии')
+        : (side && side.signal
+          ? '<p class="hint" style="margin:0 0 6px">Матчи серии без сохранённых кэфов Over не показаны.</p>'
+          : '');
+      const histBlock = historyRows.length
+        ? `<div class="bt5-hist-title">Вся история</div>${bt5OuMatchTable(historyRows, 'Нет матчей')}`
+        : (withOdds.length ? '' : `<div class="bt5-hist-title">Вся история</div>${bt5OuMatchTable([], 'Нет матчей с тоталом до даты расчёта')}`);
+      return `<div class="bt5-side">
+        <div class="bt5-side-head">${escapeHtml(team)} <span class="bt5-side-role">(${escapeHtml(roleLabel)})</span></div>
+        <p class="bt5-side-conclusion">${escapeHtml(conclusion)}</p>
+        <p class="hint" style="margin:0 0 6px">${meta}</p>
+        ${signalBlock}
+        ${histBlock}
+      </div>`;
+    }
+    function bt5OuDetailsHtml(ft){
+      if (!ft){
+        return `<div class="bt5-form-tendency" id="bt5OuFreshBlock">
+          <p class="hint" style="margin:0 0 8px">Свежая тенденция Total появится после «Рассчитать тенденции».</p>
+          <details class="trends-matches">
+            <summary>Показать матчи</summary>
+            <div class="trends-matches-body">
+              <p class="hint" style="margin:0">Серии ещё нет — сначала нажмите «Рассчитать тенденции».</p>
+            </div>
+          </details>
+        </div>`;
+      }
+      const status = (ft.rangeAvailable && ft.range)
+        ? 'диапазон на линии'
+        : (ft.rangeReady ? 'диапазон готов (нужна линия)' : (bt5OuHasActiveTendency(ft) ? 'сигнал есть, диапазона нет' : 'серии нет'));
+      const summary = bt5ShowMatchesSummary(ft);
+      const history = bt5HistoryNotesHtml(ft);
+      const seriesInDetails = bt5HistoryInsideMatchesHtml(ft);
+      const hasSeries = bt5OuHasActiveTendency(ft);
+      const emptySeries = hasSeries
+        ? ''
+        : '<p class="hint" style="margin:0 0 8px">Серии Total нет ни у одной стороны — внутри только доступная история (если есть).</p>';
+      return `<div class="bt5-form-tendency" id="bt5OuFreshBlock">
+        <p class="hint">Свежая тенденция Total (Δ по Over): ${escapeHtml(status)}.</p>
+        ${history}
+        <p class="bt5-odds-legend">Δ кэф = Наши − Closing по Over. Δ п.п. — our P(Over) − closing. Under зеркалит знак.</p>
+        <details class="trends-matches">
+          <summary>Показать матчи</summary>
+          <div class="trends-matches-body">
+            <p class="hint" style="margin:6px 0">${escapeHtml(summary)}</p>
+            <p class="hint" style="margin:6px 0">${escapeHtml(ft.rangeReason || '')}</p>
+            ${emptySeries}
+            ${seriesInDetails}
+            <div class="bt5-sides">
+              ${bt5OuSideTable(ft.home, 'хозяева', 'home')}
+              ${bt5OuSideTable(ft.away, 'гости', 'away')}
+            </div>
+          </div>
+        </details>
+      </div>`;
+    }
+    function bt5PatchTotalTendencyRow(){
+      const table = document.querySelector('#goalOut .goal-predict-table--total');
+      if (!table || !table.tBodies || !table.tBodies[0]) return;
+      const snap = lastLineOuSnap;
+      const ft = trendsLastResult && trendsLastResult.freshTendencyTotal;
+      if (snap && ft) bt5EnsureOuOddsRange(ft, snap.useM, snap.mg, snap.pOver, snap.pUnder);
+      if (snap){
+        const row = table.querySelector('tbody tr');
+        const cells = row ? row.querySelectorAll('td.odds') : [];
+        if (cells.length >= 2){
+          const bandO = ft && ft.range ? ft.range.over : null;
+          const bandU = ft && ft.range ? ft.range.under : null;
+          cells[0].innerHTML = bt5OuLineOddsHtml(snap.ot, bandO);
+          cells[1].innerHTML = bt5OuLineOddsHtml(snap.ut, bandU);
+        }
+      }
+      const block = table.closest('.goal-predict-block');
+      if (!block) return;
+      let banner = block.querySelector('#bt5OuNoTendencyBanner');
+      const want = bt5OuNoTendencyBannerHtml(ft);
+      if (!want){
+        if (banner) banner.remove();
+      } else if (banner){
+        banner.outerHTML = want;
+      } else {
+        table.insertAdjacentHTML('afterend', want);
+      }
+    }
+    function bt5RefreshTotalBlock(){
+      const el = document.getElementById('bt5OuFreshBlock');
+      const ft = trendsLastResult && trendsLastResult.freshTendencyTotal;
+      const snap = lastLineOuSnap;
+      if (snap && ft) bt5EnsureOuOddsRange(ft, snap.useM, snap.mg, snap.pOver, snap.pUnder);
+      if (el){
+        const html = bt5OuDetailsHtml(ft);
+        if (el.parentElement) el.outerHTML = html;
+        else el.innerHTML = html;
+      }
+      bt5PatchTotalTendencyRow();
     }
     bindClick('goalTrends', () => { trendsRun().catch(e => console.error(e)); });
     ['goalPredLeague','goalPredHome','goalPredAway','goalDerby','goalNeutral'].forEach(id => {
@@ -14079,6 +14316,15 @@ bash scripts/update_and_serve.sh --start</div>
       const t=mk.mainTotal, [ot,ut]=k2(1/t.over,1/t.under,t.over,t.under);
       const a=mk.mainAh, [ah,aa]=k2(1/a.home,1/a.away,a.home,a.away);
       const ahLine=`${a.line>=0?'+':''}${a.line}`;
+      // mainTotal.over/under are fair odds (same as 1/p); convert to fair probs for Δ bands.
+      const pOver = 1 / Number(t.over), pUnder = 1 / Number(t.under);
+      lastLineOuSnap = {
+        line: t.line, pOver, pUnder, ot, ut, useM: !!useM, mg: mg || 0, tag,
+      };
+      const ftOu = trendsLastResult && trendsLastResult.freshTendencyTotal;
+      bt5EnsureOuOddsRange(ftOu, useM, mg, pOver, pUnder);
+      const bandO = ftOu && ftOu.range ? ftOu.range.over : null;
+      const bandU = ftOu && ftOu.range ? ftOu.range.under : null;
       return {
         html: `<div class="goal-predict-block">
           <h5>Asian Handicap — Auto · ${tag}</h5>
@@ -14087,12 +14333,26 @@ bash scripts/update_and_serve.sh --start</div>
             <tbody><tr><td>${ahLine}</td><td class="odds">${ah.toFixed(2)}</td><td class="odds">${aa.toFixed(2)}</td></tr></tbody>
           </table>
         </div>
-        <div class="goal-predict-block">
+        <div class="goal-predict-block" id="goalTotalBlock">
           <h5>Total — Auto · ${tag}</h5>
-          <table class="goal-predict-table">
-            <thead><tr><th class="lbl">Линия</th><th>Over</th><th>Under</th></tr></thead>
-            <tbody><tr><td>${t.line}</td><td class="odds">${ot.toFixed(2)}</td><td class="odds">${ut.toFixed(2)}</td></tr></tbody>
+          <table class="goal-predict-table goal-predict-table--total">
+            <thead><tr><th class="lbl"></th><th>Линия</th><th>Over</th><th>Under</th></tr></thead>
+            <tbody>
+              <tr><td class="lbl">Коэффициент</td>
+                <td class="num">${t.line}</td>
+                <td class="odds">${bt5OuLineOddsHtml(ot, bandO)}</td>
+                <td class="odds">${bt5OuLineOddsHtml(ut, bandU)}</td>
+              </tr>
+              <tr><td class="lbl">Вероятность</td>
+                <td></td>
+                <td class="prob">${(pOver*100).toFixed(1)}%</td>
+                <td class="prob">${(pUnder*100).toFixed(1)}%</td>
+              </tr>
+            </tbody>
           </table>
+          ${bt5OuNoTendencyBannerHtml(ftOu)}
+          <div class="hint" style="margin-top:4px">Свежая тенденция Total — строкой под кэфом Over/Under (↓/↑). Δ по P(Over); Under зеркалит. Маржа как у базы. Линию не меняет.</div>
+          ${bt5OuDetailsHtml(ftOu)}
         </div>`,
         t, a, ot, ut, ah, aa, ahLine,
       };
