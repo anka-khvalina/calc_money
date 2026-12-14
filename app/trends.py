@@ -16,7 +16,7 @@ from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
 import numpy as np
 
-from fresh_tendency import fresh_block, snapshot_replays
+from fresh_tendency import fresh_block, fresh_total_block, snapshot_replays
 from supabase_teams import SupabaseError, _request
 
 log = logging.getLogger("trends")
@@ -62,6 +62,15 @@ def proportional_probs(k1: float, kx: float, k2: float) -> Tuple[float, float, f
     i1, ix, i2 = 1.0 / k1, 1.0 / kx, 1.0 / k2
     s = i1 + ix + i2
     return i1 / s, ix / s, i2 / s
+
+
+def proportional_probs_2(ko: float, ku: float) -> Tuple[float, float]:
+    """Fair Over/Under probs from two-way odds (no margin)."""
+    if min(ko, ku) <= 1:
+        raise ValueError("odds must be > 1")
+    io, iu = 1.0 / ko, 1.0 / ku
+    s = io + iu
+    return io / s, iu / s
 
 
 # Absolute gap between stored fair probs and proportional(odds) → treat probs as stale
@@ -136,6 +145,77 @@ def extract_market_1x2(match: Mapping[str, Any]) -> Optional[Tuple[float, float,
         return None
     p1, px, p2 = proportional_probs(k1, kx, k2)
     return p1, px, p2, k1, kx, k2
+
+
+def extract_our_total(
+    prediction_data: Mapping[str, Any],
+) -> Optional[Tuple[float, float, float, float, Optional[float]]]:
+    """Return (p_over, p_under, k_over, k_under, line) or None.
+
+    Saved TOTAL ideals usually store odds only (no probability). Prefer fair probs
+    from odds; if stored probs exist and match odds within tolerance, keep them.
+    """
+    markets = prediction_data.get("markets") if isinstance(prediction_data, Mapping) else None
+    if not isinstance(markets, list):
+        return None
+    for m in markets:
+        if not isinstance(m, Mapping):
+            continue
+        if str(m.get("market") or "").upper() not in ("TOTAL", "OU", "OVER_UNDER"):
+            continue
+        outs = m.get("outcomes")
+        if not isinstance(outs, list):
+            return None
+        by: Dict[str, Mapping[str, Any]] = {}
+        for o in outs:
+            if isinstance(o, Mapping) and o.get("outcome") is not None:
+                by[str(o["outcome"]).upper()] = o
+        if "OVER" not in by or "UNDER" not in by:
+            return None
+        ko = _num(by["OVER"].get("odds"))
+        ku = _num(by["UNDER"].get("odds"))
+        po = _num(by["OVER"].get("probability"))
+        pu = _num(by["UNDER"].get("probability"))
+        line = _num(m.get("line"))
+        have_odds = ko is not None and ku is not None and ko > 1 and ku > 1
+        have_probs = (
+            po is not None and pu is not None and 0 < po < 1 and 0 < pu < 1
+        )
+        derived = None
+        if have_odds:
+            derived = proportional_probs_2(float(ko), float(ku))
+        if have_probs:
+            p_o, p_u = float(po), float(pu)
+            s = p_o + p_u
+            if s <= 0:
+                return None
+            p_o, p_u = p_o / s, p_u / s
+            if derived is not None:
+                gap = max(abs(p_o - derived[0]), abs(p_u - derived[1]))
+                if gap > _STALE_PROB_TOL:
+                    p_o, p_u = derived
+            k_o = float(ko) if have_odds else (1.0 / p_o if p_o > 0 else None)
+            k_u = float(ku) if have_odds else (1.0 / p_u if p_u > 0 else None)
+            if k_o is None or k_u is None:
+                return None
+            return p_o, p_u, k_o, k_u, line
+        if derived is not None and have_odds:
+            return derived[0], derived[1], float(ko), float(ku), line
+        return None
+    return None
+
+
+def extract_market_total(
+    match: Mapping[str, Any],
+) -> Optional[Tuple[float, float, float, float, Optional[float]]]:
+    """Closing Total → (p_over, p_under, k_over, k_under, line)."""
+    ko = _num(match.get("over_odds"))
+    ku = _num(match.get("under_odds"))
+    line = _num(match.get("closing_total_line"))
+    if ko is None or ku is None or min(ko, ku) <= 1:
+        return None
+    po, pu = proportional_probs_2(ko, ku)
+    return po, pu, ko, ku, line
 
 
 def derby_flag(match: Mapping[str, Any]) -> Optional[int]:
@@ -327,8 +407,11 @@ def build_dataset(
         names[hid] = str(m.get("home_team") or hid)
         names[aid] = str(m.get("away_team") or aid)
         ideal = ideals.get(mid)
-        our = extract_our_1x2(ideal.get("prediction_data") or {}) if ideal else None
+        pred = (ideal.get("prediction_data") or {}) if ideal else {}
+        our = extract_our_1x2(pred) if ideal else None
         mkt = extract_market_1x2(m)
+        our_ou = extract_our_total(pred) if ideal else None
+        mkt_ou = extract_market_total(m)
         if not ideal:
             status = "missing_ideal"
         elif our is None:
@@ -337,6 +420,14 @@ def build_dataset(
             status = "missing_closing"
         else:
             status = "ok"
+        if not ideal:
+            ou_status = "missing_ideal"
+        elif our_ou is None:
+            ou_status = "missing_our"
+        elif mkt_ou is None:
+            ou_status = "missing_closing"
+        else:
+            ou_status = "ok"
         ev: Dict[str, Any] = {
             "matchId": mid,
             "date": _date_str(m.get("match_date")),
@@ -345,6 +436,7 @@ def build_dataset(
             "homeTeam": str(m.get("home_team") or ""),
             "awayTeam": str(m.get("away_team") or ""),
             "status": status,
+            "ouStatus": ou_status,
         }
         if status == "ok" and our is not None and mkt is not None:
             ev["pO"] = [our[0], our[1], our[2]]
@@ -357,6 +449,13 @@ def build_dataset(
                 ev["snapshot"] = snap
             else:
                 ev["replayOk"] = False
+        if ou_status == "ok" and our_ou is not None and mkt_ou is not None:
+            ev["ouPO"] = [our_ou[0], our_ou[1]]
+            ev["ouPM"] = [mkt_ou[0], mkt_ou[1]]
+            ev["ourOuOdds"] = {"over": our_ou[2], "under": our_ou[3]}
+            ev["marketOuOdds"] = {"over": mkt_ou[2], "under": mkt_ou[3]}
+            ev["ourTotalLine"] = our_ou[4]
+            ev["marketTotalLine"] = mkt_ou[4]
         timeline.append(ev)
         if not ideal:
             excluded.append({"matchId": mid, "reason": "нет ideal_predictions"})
@@ -1221,6 +1320,7 @@ def compute_trends(req: Mapping[str, Any]) -> Dict[str, Any]:
         "ridge": ridge_result,
         "bayesian": bayes_result,
         "freshTendency": fresh_block(ds.timeline, home_id, away_id),
+        "freshTendencyTotal": fresh_total_block(ds.timeline, home_id, away_id),
         "matches": details,
         "durationMs": duration_ms,
         "disclaimer": "Сравнение наших сохраненных прогнозов с рынком за текущий сезон. Результаты не изменяют расчет коэффициентов.",
