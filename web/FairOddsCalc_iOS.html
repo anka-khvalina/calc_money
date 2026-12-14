@@ -11145,14 +11145,14 @@ bash scripts/update_and_serve.sh --start</div>
       const emptySeries = hasSeries
         ? ''
         : '<p class="hint" style="margin:0 0 8px">Серии нет ни у одной стороны — внутри только доступная история матчей (если есть).</p>';
-      // Under the line-calc 1X2: status + history + «Показать матчи» series expander.
+      // Outside expander: only short status. History notes + Δ legend live inside «Показать матчи».
       return `<div class="bt5-form-tendency">
         <p class="hint">Свежая тенденция: ${escapeHtml(status)}.${escapeHtml(note)}</p>
-        ${history}
-        <p class="bt5-odds-legend">Δ кэф = Наши − Closing: плюс (зелёный) — кэф упал, сыграли лучше; минус (красный) — хуже. Δ п.п. — справочно.</p>
         <details class="trends-matches">
           <summary>Показать матчи</summary>
           <div class="trends-matches-body">
+            ${history}
+            <p class="bt5-odds-legend">Δ кэф = Наши − Closing: плюс (зелёный) — кэф упал, сыграли лучше; минус (красный) — хуже. Δ п.п. — справочно.</p>
             <p class="hint" style="margin:6px 0">${escapeHtml(summary)}</p>
             <p class="hint" style="margin:6px 0">${probeTxt}${escapeHtml(ft.rangeReason || '')}</p>
             ${emptySeries}
@@ -11404,11 +11404,11 @@ bash scripts/update_and_serve.sh --start</div>
         : '<p class="hint" style="margin:0 0 8px">Серии Total нет ни у одной стороны — внутри только доступная история матчей (если есть).</p>';
       return `<div class="bt5-form-tendency">
         <p class="hint">Свежая тенденция Total: ${escapeHtml(status)}.</p>
-        ${history}
-        <p class="bt5-odds-legend">Δ кэф = Наши − Closing (Over): плюс (зелёный) — кэф упал; минус (красный) — хуже. Δ п.п. — справочно. Under зеркалит знак.</p>
         <details class="trends-matches">
           <summary>Показать матчи</summary>
           <div class="trends-matches-body">
+            ${history}
+            <p class="bt5-odds-legend">Δ кэф = Наши − Closing (Over): плюс (зелёный) — кэф упал; минус (красный) — хуже. Δ п.п. — справочно. Under зеркалит знак.</p>
             <p class="hint" style="margin:6px 0">${escapeHtml(summary)}</p>
             <p class="hint" style="margin:6px 0">${escapeHtml(ft.rangeReason || '')}</p>
             ${emptySeries}
