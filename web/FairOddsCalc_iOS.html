@@ -679,6 +679,10 @@
       border:2px solid #f59e0b; background:#fffbeb; color:#92400e;
       font-size:16px; font-weight:800; text-align:center; letter-spacing:.03em;
     }
+    .bt5-no-tendency-why{
+      margin-top:4px; font-size:12px; font-weight:500; letter-spacing:0; line-height:1.35;
+      opacity:.92;
+    }
     .goal-predict-table--1x2 td.prob{
       font-size:12px; color:#64748b;
     }
@@ -10866,9 +10870,23 @@ bash scripts/update_and_serve.sh --start</div>
     function bt5HasActiveTendency(ft){
       return !!(ft && ((ft.home && ft.home.signal) || (ft.away && ft.away.signal)));
     }
+    /** Почему нет тенденции (календарные правила BT-5, без фильтров роли/r). */
+    function bt5NoTendencyWhy(ft){
+      const raw = ft && ft.rangeReason ? String(ft.rangeReason).trim() : '';
+      if (raw){
+        // Первое предложение — коротко под плашкой.
+        const first = raw.split(/(?<=\.)\s+/)[0] || raw;
+        return first;
+      }
+      return 'Нет серии отклонения (≥2 матча с |Δ|>1 п.п. одного знака).';
+    }
     function bt5NoTendencyBannerHtml(ft){
       if (bt5HasActiveTendency(ft)) return '';
-      return `<div class="bt5-no-tendency-banner" id="bt5NoTendencyBanner" role="status">Нет тенденции</div>`;
+      const why = bt5NoTendencyWhy(ft);
+      return `<div class="bt5-no-tendency-banner" id="bt5NoTendencyBanner" role="status">`
+        + `<div>Нет тенденции</div>`
+        + `<div class="bt5-no-tendency-why">${escapeHtml(why)}</div>`
+        + `</div>`;
     }
     function bt5FmtOdds(o){
       if (!o) return '';

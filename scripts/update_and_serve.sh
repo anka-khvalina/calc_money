@@ -39,7 +39,11 @@ for arg in "$@"; do
 done
 
 detect_lan_ip() {
-  local ip=""
+  local ip="${FAIR_ODDS_LAN_IP:-}"
+  if [[ -n "$ip" ]]; then
+    echo "$ip"
+    return 0
+  fi
   if [[ "$(uname -s)" == "Darwin" ]]; then
     for iface in en0 en1 en2; do
       ip="$(ipconfig getifaddr "$iface" 2>/dev/null || true)"
