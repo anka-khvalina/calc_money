@@ -533,6 +533,9 @@
       display:flex; flex-wrap:wrap; gap:14px; align-items:stretch; margin-top:12px;
     }
     .goal-results-col{ flex:1 1 340px; min-width:0; display:flex; flex-direction:column; }
+    /* Anna: hide right tendencies panel; line calc uses full page width. */
+    .goal-results-col--line{ flex:1 1 100%; width:100%; max-width:100%; }
+    .goal-results-col--trends{ display:none !important; }
     .goal-results-col--line .goal-predict-out,
     .goal-results-col--trends .trends-panel{
       flex:1; margin-top:0; max-height:none;
@@ -1448,9 +1451,9 @@ Osasuna,Leganes,2.40,3.25,3.10</textarea>
             <p class="goal-predict-placeholder">Нажмите «Рассчитать линию» — результат появится здесь.</p>
           </div>
         </div>
-        <div class="goal-results-col goal-results-col--trends">
+        <div class="goal-results-col goal-results-col--trends" hidden aria-hidden="true">
           <div class="goal-results-col__label">Тенденции</div>
-          <div id="trendsPanel" class="trends-panel" aria-live="polite">
+          <div id="trendsPanel" class="trends-panel" aria-live="off">
             <div id="trendsStatus" class="trends-status" style="display:none"></div>
             <!-- Old Ridge/Bayesian trendsBody kept hidden; fresh tendency lives in #bt5FreshBlock. -->
             <div id="trendsBody" style="display:none" aria-hidden="true"></div>
