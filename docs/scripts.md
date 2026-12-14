@@ -31,6 +31,7 @@ bash scripts/update_and_serve.sh --start
 | `logs.sh` | логи (`.run/fair-odds-api.log`, `.run/fair-odds-web.log`) |
 | `check_lan_api.sh` | проверка `/health` по LAN |
 | `reset_derby_flags.py` | сброс `derby_weight=0` для всех матчей в Supabase |
+| `import_epl_calendar_xlsx.py` | календарь топ-5 из Excel → Supabase (`--dates-only` = только `match_date`) |
 
 ## Команды
 
@@ -58,6 +59,10 @@ curl http://192.168.x.x:8080/health
 # сброс дерби: все матчи → не дерби (derby_weight=0)
 python3 scripts/reset_derby_flags.py --dry-run
 python3 scripts/reset_derby_flags.py
+
+# обновить только даты матчей сезона 2026-27 из Excel-календаря
+python3 scripts/import_epl_calendar_xlsx.py path/to/calendars.xlsx --all --dates-only --dry-run
+python3 scripts/import_epl_calendar_xlsx.py path/to/calendars.xlsx --all --dates-only
 ```
 
 ## Переменные окружения
