@@ -663,8 +663,9 @@
       text-align:left; background:#f8fafc; color:#64748b; font-weight:500;
       width:auto; padding-right:10px;
     }
-    /* 1X2 + Total share the same coeff / tendency hierarchy */
+    /* 1X2 + AH + Total: same coefficient font size */
     .goal-predict-table--1x2 td.odds,
+    .goal-predict-table--ah td.odds,
     .goal-predict-table--total td.odds{
       font-weight:700; font-size:15px; color:#0f172a;
     }
@@ -14324,7 +14325,7 @@ bash scripts/update_and_serve.sh --start</div>
       return {
         html: `<div class="goal-predict-block">
           <h5>Asian Handicap — Auto · ${tag}</h5>
-          <table class="goal-predict-table">
+          <table class="goal-predict-table goal-predict-table--ah">
             <thead><tr><th class="lbl">Линия</th><th>Хозяева</th><th>Гости</th></tr></thead>
             <tbody><tr><td>${ahLine}</td><td class="odds">${ah.toFixed(2)}</td><td class="odds">${aa.toFixed(2)}</td></tr></tbody>
           </table>
