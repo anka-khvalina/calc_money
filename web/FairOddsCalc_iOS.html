@@ -406,7 +406,7 @@
     .goal-predict-out{
       margin-top:12px; padding:12px 14px; background:#f8fafc;
       border:1px solid var(--line); border-radius:10px;
-      font-size:13px; line-height:1.4; max-height:520px; overflow:auto; color:#1a1a1a;
+      font-size:13px; line-height:1.4; max-height:min(85vh, 960px); overflow:auto; color:#1a1a1a;
       position:relative;
     }
     .goal-predict-out--empty{ color:var(--muted); }
@@ -590,8 +590,20 @@
     .trends-rec-lbl{ font-size:11px; font-weight:700; margin-right:2px; }
     .trends-verdict{ font-size:12px; color:#475569; line-height:1.3; max-width:140px; white-space:normal; }
     .trends-stale{ margin:8px 0; padding:8px 10px; border-radius:8px; border:1px solid #fde68a; background:#fffbeb; color:#92400e; font-size:13px; }
-    .trends-matches{ margin-top:10px; font-size:12px; }
-    .trends-matches summary{ cursor:pointer; font-weight:600; color:#334155; }
+    .trends-matches{
+      margin-top:10px; font-size:13px;
+      border:1px solid #cbd5e1; border-radius:8px; background:#fff;
+      padding:0;
+    }
+    .trends-matches > summary{
+      cursor:pointer; font-weight:700; color:#0f172a; font-size:14px;
+      list-style:none; padding:10px 12px; user-select:none;
+    }
+    .trends-matches > summary::-webkit-details-marker{ display:none; }
+    .trends-matches > summary::before{ content:'▸ '; color:#334155; }
+    .trends-matches[open] > summary::before{ content:'▾ '; }
+    .trends-matches[open] > summary{ border-bottom:1px solid #e2e8f0; }
+    .trends-matches-body{ padding:8px 12px 12px; }
     .bt5-sides{
       display:flex; flex-direction:column; gap:14px; align-items:stretch;
     }
@@ -11235,7 +11247,18 @@ bash scripts/update_and_serve.sh --start</div>
     }
     let bt5LastCatNote = '';
     function bt5DetailsHtml(ft, probe, catNote){
-      if (!ft) return '<p class="hint" style="margin:0">Свежая тенденция появится после «Рассчитать тенденции».</p>';
+      // Always render «Показать матчи» under 1X2 so the expander stays visible.
+      if (!ft){
+        return `<div class="bt5-form-tendency">
+          <p class="hint" style="margin:0 0 8px">Свежая тенденция появится после «Рассчитать тенденции».</p>
+          <details class="trends-matches">
+            <summary>Показать матчи</summary>
+            <div class="trends-matches-body">
+              <p class="hint" style="margin:0">Серии ещё нет — сначала нажмите «Рассчитать тенденции».</p>
+            </div>
+          </details>
+        </div>`;
+      }
       const status = bt5FreshStatusText(ft);
       const note = catNote != null ? String(catNote) : '';
       const probeTxt = !probe ? '' : (probe.canShift
@@ -11244,6 +11267,10 @@ bash scripts/update_and_serve.sh --start</div>
       const summary = bt5ShowMatchesSummary(ft);
       const history = bt5HistoryNotesHtml(ft);
       const seriesInDetails = bt5HistoryInsideMatchesHtml(ft);
+      const hasSeries = !!(ft.home && ft.home.signal) || !!(ft.away && ft.away.signal);
+      const emptySeries = hasSeries
+        ? ''
+        : '<p class="hint" style="margin:0 0 8px">Серии нет ни у одной стороны — внутри только доступная история матчей (если есть).</p>';
       // Under the line-calc 1X2: status + history + «Показать матчи» series expander.
       return `<div class="bt5-form-tendency">
         <p class="hint">Свежая тенденция: ${escapeHtml(status)}.${escapeHtml(note)}</p>
@@ -11251,12 +11278,15 @@ bash scripts/update_and_serve.sh --start</div>
         <p class="bt5-odds-legend">Δ кэф = Наши − Closing: плюс (зелёный) — кэф упал, сыграли лучше; минус (красный) — хуже. Δ п.п. — справочно.</p>
         <details class="trends-matches">
           <summary>Показать матчи</summary>
-          <p class="hint" style="margin:6px 0">${escapeHtml(summary)}</p>
-          <p class="hint" style="margin:6px 0">${probeTxt}${escapeHtml(ft.rangeReason || '')}</p>
-          ${seriesInDetails}
-          <div class="bt5-sides">
-            ${bt5SideTable(ft.home, 'хозяева', 'home')}
-            ${bt5SideTable(ft.away, 'гости', 'away')}
+          <div class="trends-matches-body">
+            <p class="hint" style="margin:6px 0">${escapeHtml(summary)}</p>
+            <p class="hint" style="margin:6px 0">${probeTxt}${escapeHtml(ft.rangeReason || '')}</p>
+            ${emptySeries}
+            ${seriesInDetails}
+            <div class="bt5-sides">
+              ${bt5SideTable(ft.home, 'хозяева', 'home')}
+              ${bt5SideTable(ft.away, 'гости', 'away')}
+            </div>
           </div>
         </details>
       </div>`;
@@ -11472,21 +11502,13 @@ bash scripts/update_and_serve.sh --start</div>
             useM, mg
           );
           if (raHtml){
-            // Place after base 1X2 block so baseline stays visible first.
-            const marker = '<h5>1X2 — Legacy';
-            const idx = html.indexOf(marker);
-            if (idx >= 0){
-              const blockStart = html.lastIndexOf('<div class="goal-predict-block">', idx);
-              const afterOpen = html.indexOf('>', html.indexOf(marker)) + 1;
-              // find matching close of this block: next sibling start or end — use table end
-              const tableEnd = html.indexOf('</table>', idx);
-              const blockEnd = tableEnd >= 0 ? html.indexOf('</div>', tableEnd) + 6 : -1;
-              if (blockStart >= 0 && blockEnd > blockStart){
-                html = html.slice(0, blockEnd) + raHtml + html.slice(blockEnd);
-              } else {
-                html += raHtml;
-              }
-              void afterOpen;
+            // Place after the full 1X2 block (incl. #bt5FreshBlock). Do not splice on the
+            // first </div> after </table> — that breaks the series expander DOM.
+            const endMarker = '<!--GOAL_1X2_END-->';
+            const endIdx = html.indexOf(endMarker);
+            if (endIdx >= 0){
+              const insertAt = endIdx + endMarker.length;
+              html = html.slice(0, insertAt) + raHtml + html.slice(insertAt);
             } else {
               html += raHtml;
             }
@@ -14165,7 +14187,7 @@ bash scripts/update_and_serve.sh --start</div>
       } catch (_e) {}
       bt5LastCatNote = catNote || '';
       return {
-        html: `<div class="goal-predict-block">
+        html: `<div class="goal-predict-block" id="goal1x2Block">
           <h5>1X2 — Legacy · ${tag}</h5>
           <table class="goal-predict-table goal-predict-table--1x2">
             <thead><tr><th class="lbl"></th><th>П1 (${escapeHtml(home)})</th><th>X</th><th>П2 (${escapeHtml(away)})</th></tr></thead>
@@ -14181,7 +14203,7 @@ bash scripts/update_and_serve.sh --start</div>
           ${bt5NoTendencyBannerHtml(ft)}
           ${hasRec ? '<div class="hint" style="margin-top:4px">В скобках R — точечный кэф (куда двигать). Зелёный — поднять, красный — опустить. Свежая тенденция — строкой под кэфом (↓/↑). Маржа как у базы. Линию не меняет.</div>' : ''}
           <div id="bt5FreshBlock">${bt5DetailsHtml(ft, probe, catNote)}</div>
-        </div>`,
+        </div><!--GOAL_1X2_END-->`,
         kk1, kkx, kk2,
       };
     }
