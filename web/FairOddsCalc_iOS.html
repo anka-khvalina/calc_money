@@ -1560,7 +1560,7 @@ Osasuna,Leganes,2.40,3.25,3.10</textarea>
             <table class="adv-stats-table" id="advStatsTable">
               <thead>
                 <tr>
-                  <th class="team">Команда</th>
+                  <th class="team" data-adv-col="team">Команда</th>
                   <th data-adv-col="xg">xG</th>
                   <th data-adv-col="xga">xGa</th>
                   <th data-adv-col="xgot">xGOT</th>
@@ -16364,7 +16364,6 @@ bash scripts/update_and_serve.sh --start</div>
     // ========== END INACTIVE REPORT ==========
 
     // ========== Продвинутая статистика лиги (средние, без расчёта кэфов) ==========
-    const ADV_STATS_COLS = ['xg','xga','xgot','xgota','big_chances','big_chances_a','touches_box','tob_a'];
     const advStatsState = {
       open: false,
       mode: 'all',
@@ -16380,54 +16379,80 @@ bash scripts/update_and_serve.sh --start</div>
         if (th.querySelector('.adv-stats-sort')) return;
         const col = th.getAttribute('data-adv-col');
         const label = th.textContent.trim();
+        const ascTitle = col === 'team' ? 'От А к Я' : 'От меньшего к большему';
+        const descTitle = col === 'team' ? 'От Я к А' : 'От большего к меньшему';
         th.innerHTML = `${escapeHtml(label)}<span class="adv-stats-sort">`
-          + `<button type="button" data-adv-sort="${col}" data-adv-dir="asc" title="От меньшего к большему" aria-label="От меньшего к большему">▲</button>`
-          + `<button type="button" data-adv-sort="${col}" data-adv-dir="desc" title="От большего к меньшему" aria-label="От большего к меньшему">▼</button>`
+          + `<button type="button" data-adv-sort="${col}" data-adv-dir="asc" title="${ascTitle}" aria-label="${ascTitle}">▲</button>`
+          + `<button type="button" data-adv-sort="${col}" data-adv-dir="desc" title="${descTitle}" aria-label="${descTitle}">▼</button>`
           + `</span>`;
       });
     }
 
-    function advStatsCurrentSeason(leagueId){
-      const seasons = (window.__SB.seasons || []).filter(s => String(s.league_id) === String(leagueId) && Number(s.matches_count) > 0);
-      if (!seasons.length) return null;
-      seasons.sort((a, b) => Number(b.season_id) - Number(a.season_id));
-      return seasons[0];
+    // ADV_STATS_PURE_BEGIN
+    const ADV_STATS_COLS = ['xg','xga','xgot','xgota','big_chances','big_chances_a','touches_box','tob_a'];
+
+    function advStatsNum(v){
+      if (v == null || v === '') return null;
+      const n = Number(v);
+      return Number.isFinite(n) ? n : null;
     }
 
-    function advStatsAverages(rows){
-      const from = document.getElementById('advStatsFrom')?.value || '';
-      const mode = advStatsState.mode;
+    function advStatsCurrentSeason(leagueId, seasons){
+      const src = seasons || ((typeof window !== 'undefined' && window.__SB && window.__SB.seasons) || []);
+      const list = src.filter(s => String(s.league_id) === String(leagueId) && Number(s.matches_count) > 0);
+      if (!list.length) return null;
+      list.sort((a, b) => {
+        const la = String(a.season_label || '').trim();
+        const lb = String(b.season_label || '').trim();
+        if (la !== lb) return lb.localeCompare(la);
+        const na = Number(a.season_id);
+        const nb = Number(b.season_id);
+        if (Number.isFinite(na) && Number.isFinite(nb) && na !== nb) return nb - na;
+        return String(b.season_id).localeCompare(String(a.season_id));
+      });
+      return list[0];
+    }
+
+    function advStatsAverages(rows, opts){
+      opts = opts || {};
+      const from = opts.from != null
+        ? String(opts.from)
+        : (document.getElementById('advStatsFrom')?.value || '');
+      const mode = opts.mode != null ? opts.mode : advStatsState.mode;
       const byTeam = new Map();
-      rows.forEach(r => {
+      (rows || []).forEach(r => {
+        if (r.team_id == null || r.team_id === '') return;
         const venue = String(r.venue || '').toLowerCase();
         if (mode === 'home' && venue !== 'home') return;
         if (mode === 'away' && venue !== 'away') return;
         const d = String(r.match_date || '').slice(0, 10);
-        if (from && d && d < from) return;
+        if (from && (!d || d < from)) return;
         const id = String(r.team_id);
-        if (!byTeam.has(id)) byTeam.set(id, { teamId: id, team: r.team_name || id, n: 0, sums: {} });
+        if (!byTeam.has(id)) byTeam.set(id, { teamId: id, team: r.team_name || id, n: 0, sums: {}, counts: {} });
         const rec = byTeam.get(id);
         rec.n += 1;
         if (r.team_name) rec.team = r.team_name;
         ADV_STATS_COLS.forEach(key => {
-          const n = Number(r[key]);
-          if (!Number.isFinite(n)) return;
+          const n = advStatsNum(r[key]);
+          if (n == null) return;
           rec.sums[key] = (rec.sums[key] || 0) + n;
+          rec.counts[key] = (rec.counts[key] || 0) + 1;
         });
       });
       return Array.from(byTeam.values()).map(rec => {
         const avg = { teamId: rec.teamId, team: rec.team, n: rec.n };
         ADV_STATS_COLS.forEach(key => {
-          avg[key] = rec.n && rec.sums[key] != null ? rec.sums[key] / rec.n : null;
+          const c = rec.counts[key] || 0;
+          avg[key] = c ? rec.sums[key] / c : null;
         });
         return avg;
       });
     }
 
-    function advStatsSortRows(rows){
-      const key = advStatsState.sortKey;
-      const dir = advStatsState.sortDir === 'desc' ? -1 : 1;
-      return rows.slice().sort((a, b) => {
+    function advStatsSortRows(rows, sortKey, sortDir){
+      const key = sortKey || advStatsState.sortKey;
+      const dir = (sortDir || advStatsState.sortDir) === 'desc' ? -1 : 1;
+      return (rows || []).slice().sort((a, b) => {
         if (key === 'team') return dir * String(a.team).localeCompare(String(b.team), 'ru');
         const av = a[key];
         const bv = b[key];
@@ -16442,6 +16467,7 @@ bash scripts/update_and_serve.sh --start</div>
     function advStatsFmt(v){
       return (v == null || !Number.isFinite(v)) ? '—' : v.toFixed(2);
     }
+    // ADV_STATS_PURE_END
 
     function advStatsRender(){
       const tbody = document.querySelector('#advStatsTable tbody');
@@ -16470,9 +16496,8 @@ bash scripts/update_and_serve.sh --start</div>
       }
       if (status && !status.dataset.lock){
         const from = document.getElementById('advStatsFrom')?.value;
-        status.textContent = from
-          ? `Среднее с ${from}: сумма показателя делится на число матчей команды в выборке. xG — общий expected goals SofaScore.`
-          : 'Среднее за сыгранные матчи текущего сезона. xG — общий expected goals SofaScore, пенальти не вычтены.';
+        const note = 'Среднее только по матчам, где показатель заполнен; пустое не считается нулём. xG — общий expected goals SofaScore, пенальти не вычтены.';
+        status.textContent = from ? `С ${from}. ${note}` : `Текущий сезон. ${note}`;
       }
     }
 
