@@ -79,7 +79,9 @@ JOIN v_matches_full m ON m.match_id = s.match_id;
 COMMENT ON VIEW v_team_match_advanced_stats IS
   'One team-side per match for the league averages table. Reads match_advanced_stats.';
 
-GRANT SELECT ON match_advanced_stats TO anon, authenticated;
+-- anon читает таблицу в UI и догружает CSV скриптом scripts/load_match_advanced_stats.py.
+-- Создание таблицы по-прежнему только из SQL Editor.
+GRANT SELECT, INSERT, UPDATE ON match_advanced_stats TO anon, authenticated;
 GRANT SELECT ON v_team_match_advanced_stats TO anon, authenticated;
 
 ALTER TABLE match_advanced_stats ENABLE ROW LEVEL SECURITY;
@@ -90,6 +92,21 @@ CREATE POLICY match_advanced_stats_read
   FOR SELECT
   TO anon, authenticated
   USING (true);
+
+DROP POLICY IF EXISTS match_advanced_stats_insert ON match_advanced_stats;
+CREATE POLICY match_advanced_stats_insert
+  ON match_advanced_stats
+  FOR INSERT
+  TO anon, authenticated
+  WITH CHECK (true);
+
+DROP POLICY IF EXISTS match_advanced_stats_update ON match_advanced_stats;
+CREATE POLICY match_advanced_stats_update
+  ON match_advanced_stats
+  FOR UPDATE
+  TO anon, authenticated
+  USING (true)
+  WITH CHECK (true);
 
 INSERT INTO match_advanced_stats (
   match_id, sofascore_event_id,

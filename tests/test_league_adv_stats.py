@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import csv
+import importlib.util
 import json
 import re
 import subprocess
@@ -254,6 +255,57 @@ class LeagueAdvStatsTests(unittest.TestCase):
         self.assertEqual(asc, ["Alpha", "Gamma", "Beta"])
         by_team = [row["team"] for row in _call("advStatsSortRows", rows, "team", "desc")]
         self.assertEqual(by_team, ["Gamma", "Beta", "Alpha"])
+
+
+def _loader():
+    path = ROOT / "scripts" / "load_match_advanced_stats.py"
+    spec = importlib.util.spec_from_file_location("load_match_advanced_stats", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+class LoadMatchAdvancedStatsTests(unittest.TestCase):
+    def test_csv_rows_match_table_shape(self):
+        loader = _loader()
+        rows = loader.rows_from_csv(CSV_PATH)
+        self.assertEqual(len(rows), 705)
+        by_id = {row["match_id"]: row for row in rows}
+        self.assertEqual(len(by_id), 705)
+        null_big = [
+            row for row in rows
+            if row["home_big_chances"] is None or row["away_big_chances"] is None
+        ]
+        self.assertEqual(len(null_big), 8)
+        sample = by_id[13759]
+        self.assertEqual(sample["sofascore_event_id"], 16434087)
+        self.assertEqual(sample["home_xg"], 4.06)
+        self.assertEqual(sample["home_big_chances"], 6)
+        self.assertEqual(
+            sample["source_url"],
+            "https://www.sofascore.com/api/v1/event/16434087/statistics",
+        )
+        self.assertNotIn("home_team", sample)
+        self.assertTrue(all(row["home_xg"] is not None for row in rows))
+
+    def test_blank_number_is_null_and_duplicates_fail(self):
+        loader = _loader()
+        self.assertIsNone(loader.parse_number(""))
+        self.assertEqual(loader.parse_number("0"), 0)
+        self.assertEqual(loader.parse_number("4.06"), 4.06)
+        with tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False, encoding="utf-8") as handle:
+            handle.write(
+                "match_id,sofascore_event_id,home_xg,away_xg,home_xgot,away_xgot,"
+                "home_big_chances,away_big_chances,home_touches_box,away_touches_box\n"
+                "1,10,1,2,1,2,,0,3,4\n"
+                "1,11,1,2,1,2,1,1,3,4\n"
+            )
+            path = Path(handle.name)
+        try:
+            with self.assertRaises(ValueError):
+                loader.rows_from_csv(path)
+        finally:
+            path.unlink(missing_ok=True)
 
 
 def _side(team_id, name, venue, match_date, **stats):
