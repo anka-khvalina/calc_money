@@ -652,6 +652,36 @@
     @media (max-width:860px){
       .goal-results-split{ flex-direction:column; }
     }
+    .adv-stats{ margin-top:14px; }
+    .adv-stats-panel{
+      margin-top:8px; border:1px solid #e2e8f0; border-radius:12px;
+      background:#f8fafc; padding:10px;
+    }
+    .adv-stats-toolbar{
+      display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between;
+      margin-bottom:8px;
+    }
+    .adv-stats-modes{ display:flex; gap:6px; flex-wrap:wrap; }
+    .adv-stats-modes .btn{ padding:6px 12px; font-size:13px; }
+    .adv-stats-modes .btn.is-on{ background:var(--accent); color:#fff; border-color:var(--accent); }
+    .adv-stats-date{ display:flex; align-items:center; gap:8px; font-size:13px; color:#334155; }
+    .adv-stats-date input{ width:auto; min-width:168px; }
+    .adv-stats-title{ margin:0 0 8px; font-size:15px; color:#10204a; }
+    .adv-stats-table{ width:100%; border-collapse:collapse; font-size:12px; background:#fff; font-variant-numeric:tabular-nums; }
+    .adv-stats-table th, .adv-stats-table td{
+      border:1px solid #e2e8f0; padding:4px 6px; text-align:center; white-space:nowrap;
+    }
+    .adv-stats-table th{ background:#eef2ff; color:#1e3a5f; font-weight:600; }
+    .adv-stats-table td.team, .adv-stats-table th.team{ text-align:left; }
+    .adv-stats-sort{ display:inline-flex; flex-direction:column; margin-left:2px; vertical-align:middle; }
+    .adv-stats-sort button{
+      border:0; background:transparent; padding:0 2px; line-height:1; cursor:pointer;
+      color:#94a3b8; font-size:9px;
+    }
+    .adv-stats-sort button.is-on{ color:#1d4ed8; font-weight:700; }
+    .adv-stats-table tr.adv-stats-home td{ box-shadow:inset 0 0 0 2px #ef4444; }
+    .adv-stats-table tr.adv-stats-away td{ box-shadow:inset 0 0 0 2px #2563eb; }
+    .adv-stats-note{ margin:6px 0 0; }
     .goal-predict-block h5{
       margin:0 0 6px; font-size:12px; font-weight:600; color:#334155;
       letter-spacing:.02em;
@@ -1510,6 +1540,41 @@ Osasuna,Leganes,2.40,3.25,3.10</textarea>
             <div id="trendsBody" style="display:none" aria-hidden="true"></div>
             <p class="hint" id="trendsHint" style="display:none">Выберите лигу и команды, затем нажмите «Рассчитать тенденции».</p>
           </div>
+        </div>
+      </div>
+      <div id="advStatsBlock" class="adv-stats">
+        <button type="button" id="advStatsToggle" class="btn" aria-expanded="false" aria-controls="advStatsPanel">Продвинутая статистика лиги</button>
+        <div id="advStatsPanel" class="adv-stats-panel" hidden>
+          <div class="adv-stats-toolbar">
+            <div class="adv-stats-modes" role="group" aria-label="Какие матчи учитывать">
+              <button type="button" class="btn is-on" data-adv-mode="all">Все матчи</button>
+              <button type="button" class="btn" data-adv-mode="home">Дома</button>
+              <button type="button" class="btn" data-adv-mode="away">В гостях</button>
+            </div>
+            <label class="adv-stats-date">С даты
+              <input id="advStatsFrom" type="date" />
+            </label>
+          </div>
+          <h4 id="advStatsTitle" class="adv-stats-title">Средние показатели</h4>
+          <div class="table-wrap">
+            <table class="adv-stats-table" id="advStatsTable">
+              <thead>
+                <tr>
+                  <th class="team">Команда</th>
+                  <th data-adv-col="xg">xG</th>
+                  <th data-adv-col="xga">xGa</th>
+                  <th data-adv-col="xgot">xGOT</th>
+                  <th data-adv-col="xgota">xGOTa</th>
+                  <th data-adv-col="big_chances">Big Chances</th>
+                  <th data-adv-col="big_chances_a">Big Chances A</th>
+                  <th data-adv-col="touches_box">Touches in opposition box</th>
+                  <th data-adv-col="tob_a">TOB(a)</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p id="advStatsStatus" class="hint adv-stats-note"></p>
         </div>
       </div>
       <div style="margin-top:12px">
@@ -16298,6 +16363,219 @@ bash scripts/update_and_serve.sh --start</div>
     bindClick('irRunReport', ()=>{ irRunReport().catch(e=>{ console.error(e); irSetReportStatus(e.message||String(e), true); }); });
     // ========== END INACTIVE REPORT ==========
 
+    // ========== Продвинутая статистика лиги (средние, без расчёта кэфов) ==========
+    const ADV_STATS_COLS = ['xg','xga','xgot','xgota','big_chances','big_chances_a','touches_box','tob_a'];
+    const advStatsState = {
+      open: false,
+      mode: 'all',
+      sortKey: 'team',
+      sortDir: 'asc',
+      rows: [],
+      seasonLabel: '',
+      loadedKey: '',
+    };
+
+    function advStatsDecorateHeaders(){
+      document.querySelectorAll('#advStatsTable thead th[data-adv-col]').forEach(th => {
+        if (th.querySelector('.adv-stats-sort')) return;
+        const col = th.getAttribute('data-adv-col');
+        const label = th.textContent.trim();
+        th.innerHTML = `${escapeHtml(label)}<span class="adv-stats-sort">`
+          + `<button type="button" data-adv-sort="${col}" data-adv-dir="asc" title="От меньшего к большему" aria-label="От меньшего к большему">▲</button>`
+          + `<button type="button" data-adv-sort="${col}" data-adv-dir="desc" title="От большего к меньшему" aria-label="От большего к меньшему">▼</button>`
+          + `</span>`;
+      });
+    }
+
+    function advStatsCurrentSeason(leagueId){
+      const seasons = (window.__SB.seasons || []).filter(s => String(s.league_id) === String(leagueId) && Number(s.matches_count) > 0);
+      if (!seasons.length) return null;
+      seasons.sort((a, b) => Number(b.season_id) - Number(a.season_id));
+      return seasons[0];
+    }
+
+    function advStatsAverages(rows){
+      const from = document.getElementById('advStatsFrom')?.value || '';
+      const mode = advStatsState.mode;
+      const byTeam = new Map();
+      rows.forEach(r => {
+        const venue = String(r.venue || '').toLowerCase();
+        if (mode === 'home' && venue !== 'home') return;
+        if (mode === 'away' && venue !== 'away') return;
+        const d = String(r.match_date || '').slice(0, 10);
+        if (from && d && d < from) return;
+        const id = String(r.team_id);
+        if (!byTeam.has(id)) byTeam.set(id, { teamId: id, team: r.team_name || id, n: 0, sums: {} });
+        const rec = byTeam.get(id);
+        rec.n += 1;
+        if (r.team_name) rec.team = r.team_name;
+        ADV_STATS_COLS.forEach(key => {
+          const n = Number(r[key]);
+          if (!Number.isFinite(n)) return;
+          rec.sums[key] = (rec.sums[key] || 0) + n;
+        });
+      });
+      return Array.from(byTeam.values()).map(rec => {
+        const avg = { teamId: rec.teamId, team: rec.team, n: rec.n };
+        ADV_STATS_COLS.forEach(key => {
+          avg[key] = rec.n && rec.sums[key] != null ? rec.sums[key] / rec.n : null;
+        });
+        return avg;
+      });
+    }
+
+    function advStatsSortRows(rows){
+      const key = advStatsState.sortKey;
+      const dir = advStatsState.sortDir === 'desc' ? -1 : 1;
+      return rows.slice().sort((a, b) => {
+        if (key === 'team') return dir * String(a.team).localeCompare(String(b.team), 'ru');
+        const av = a[key];
+        const bv = b[key];
+        if (av == null && bv == null) return String(a.team).localeCompare(String(b.team), 'ru');
+        if (av == null) return 1;
+        if (bv == null) return -1;
+        if (av !== bv) return dir * (av - bv);
+        return String(a.team).localeCompare(String(b.team), 'ru');
+      });
+    }
+
+    function advStatsFmt(v){
+      return (v == null || !Number.isFinite(v)) ? '—' : v.toFixed(2);
+    }
+
+    function advStatsRender(){
+      const tbody = document.querySelector('#advStatsTable tbody');
+      const status = document.getElementById('advStatsStatus');
+      const title = document.getElementById('advStatsTitle');
+      if (!tbody) return;
+      const leagueId = document.getElementById('goalPredLeague')?.value || '';
+      const leagueName = leagueId ? (sbLeagueName(leagueId) || 'Лига') : 'Лига';
+      if (title) title.textContent = `${leagueName}${advStatsState.seasonLabel ? ' ' + advStatsState.seasonLabel : ''} — средние показатели`;
+      document.querySelectorAll('.adv-stats-sort button').forEach(btn => {
+        const on = btn.getAttribute('data-adv-sort') === advStatsState.sortKey
+          && btn.getAttribute('data-adv-dir') === advStatsState.sortDir;
+        btn.classList.toggle('is-on', on);
+      });
+      const homeId = String(document.getElementById('goalPredHome')?.value || '');
+      const awayId = String(document.getElementById('goalPredAway')?.value || '');
+      const rows = advStatsSortRows(advStatsAverages(advStatsState.rows));
+      if (!rows.length){
+        tbody.innerHTML = '<tr><td class="team" colspan="9">Нет матчей для выбранного фильтра</td></tr>';
+      } else {
+        tbody.innerHTML = rows.map(r => {
+          const cls = r.teamId === homeId ? 'adv-stats-home' : (r.teamId === awayId ? 'adv-stats-away' : '');
+          const cells = ADV_STATS_COLS.map(k => `<td>${advStatsFmt(r[k])}</td>`).join('');
+          return `<tr class="${cls}"><td class="team">${escapeHtml(r.team)}</td>${cells}</tr>`;
+        }).join('');
+      }
+      if (status && !status.dataset.lock){
+        const from = document.getElementById('advStatsFrom')?.value;
+        status.textContent = from
+          ? `Среднее с ${from}: сумма показателя делится на число матчей команды в выборке. xG — общий expected goals SofaScore.`
+          : 'Среднее за сыгранные матчи текущего сезона. xG — общий expected goals SofaScore, пенальти не вычтены.';
+      }
+    }
+
+    async function advStatsLoad(){
+      const status = document.getElementById('advStatsStatus');
+      const leagueId = document.getElementById('goalPredLeague')?.value || '';
+      if (!leagueId){
+        advStatsState.rows = [];
+        advStatsState.seasonLabel = '';
+        if (status){
+          status.dataset.lock = '1';
+          status.textContent = 'Сначала выберите лигу в расчёте линии.';
+        }
+        advStatsRender();
+        return;
+      }
+      try {
+        if (!window.__SB.seasons || !window.__SB.seasons.length) await sbLoadSeasonSummary();
+        const season = advStatsCurrentSeason(leagueId);
+        if (!season){
+          advStatsState.rows = [];
+          advStatsState.seasonLabel = '';
+          advStatsState.loadedKey = '';
+          if (status){
+            status.dataset.lock = '1';
+            status.textContent = 'Для лиги нет текущего сезона с матчами.';
+          }
+          advStatsRender();
+          return;
+        }
+        const key = `${leagueId}|${season.season_id}`;
+        advStatsState.seasonLabel = season.season_label || '';
+        if (advStatsState.loadedKey !== key){
+          const q = [
+            'select=team_id,team_name,match_date,venue,xg,xga,xgot,xgota,big_chances,big_chances_a,touches_box,tob_a',
+            `league_id=eq.${encodeURIComponent(leagueId)}`,
+            `season_id=eq.${encodeURIComponent(season.season_id)}`,
+            'order=match_date.asc',
+          ].join('&');
+          const rows = await sbFetchAllRows(`/v_team_match_advanced_stats?${q}`);
+          advStatsState.rows = Array.isArray(rows) ? rows : [];
+          advStatsState.loadedKey = key;
+        }
+        if (status) status.dataset.lock = '';
+        advStatsRender();
+        if (!advStatsState.rows.length && status){
+          status.dataset.lock = '1';
+          status.textContent = 'В базе нет продвинутой статистики за текущий сезон. Расчёт коэффициентов не менялся.';
+          advStatsRender();
+        }
+      } catch (e){
+        console.error('advStatsLoad', e);
+        advStatsState.rows = [];
+        advStatsState.loadedKey = '';
+        if (status){
+          status.dataset.lock = '1';
+          const missing = e && (e.status === 404 || /v_team_match_advanced_stats|match_advanced_stats|schema cache/i.test(String(e.message || '')));
+          status.textContent = missing
+            ? 'Таблица match_advanced_stats ещё не создана в базе. Расчёт коэффициентов от этого не зависит.'
+            : ('Не удалось загрузить статистику: ' + (e.message || e));
+        }
+        advStatsRender();
+      }
+    }
+
+    function advStatsInit(){
+      advStatsDecorateHeaders();
+      const toggle = document.getElementById('advStatsToggle');
+      const panel = document.getElementById('advStatsPanel');
+      toggle?.addEventListener('click', () => {
+        advStatsState.open = !advStatsState.open;
+        if (panel) panel.hidden = !advStatsState.open;
+        toggle.setAttribute('aria-expanded', advStatsState.open ? 'true' : 'false');
+        if (advStatsState.open) advStatsLoad();
+      });
+      document.querySelectorAll('[data-adv-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          advStatsState.mode = btn.getAttribute('data-adv-mode') || 'all';
+          document.querySelectorAll('[data-adv-mode]').forEach(b => b.classList.toggle('is-on', b === btn));
+          advStatsRender();
+        });
+      });
+      document.getElementById('advStatsFrom')?.addEventListener('change', () => advStatsRender());
+      document.getElementById('advStatsTable')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-adv-sort]');
+        if (!btn) return;
+        advStatsState.sortKey = btn.getAttribute('data-adv-sort');
+        advStatsState.sortDir = btn.getAttribute('data-adv-dir') || 'asc';
+        advStatsRender();
+      });
+      ['goalPredLeague','goalPredHome','goalPredAway'].forEach(id => {
+        document.getElementById(id)?.addEventListener('change', () => {
+          if (!advStatsState.open) return;
+          if (id === 'goalPredLeague'){
+            advStatsState.loadedKey = '';
+            advStatsLoad();
+          } else {
+            advStatsRender();
+          }
+        });
+      });
+    }
+
     bindClick('goalHistClear',()=>{
       if(!gmLoadPredHist().length) return;
       if(confirm('Очистить всю историю расчётов?')){ gmSavePredHist([]); gmRenderPredHist(); }
@@ -16316,6 +16594,7 @@ bash scripts/update_and_serve.sh --start</div>
     });
     loadApiConfig().catch(e => console.error('API config preload failed', e));
     goalInitTab().catch(e => console.error('goalInitTab failed', e));
+    try { advStatsInit(); } catch (e) { console.error('advStatsInit', e); }
     setJsStatus('Версия goal-model-v1 — Линия: Supabase → S/D → λ → матрица → рынки');
     } catch (err) {
       setJsStatus('Ошибка JS: ' + (err.message || err), true);
