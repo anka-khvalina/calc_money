@@ -682,6 +682,63 @@
     .adv-stats-table tr.adv-stats-home td{ box-shadow:inset 0 0 0 2px #ef4444; }
     .adv-stats-table tr.adv-stats-away td{ box-shadow:inset 0 0 0 2px #2563eb; }
     .adv-stats-note{ margin:6px 0 0; }
+    .last4{ margin-top:14px; }
+    .last4-title{ margin:0 0 8px; font-size:15px; color:#10204a; font-weight:700; }
+    .last4-grid{
+      display:grid; gap:10px;
+      grid-template-columns:repeat(2, minmax(0,1fr));
+    }
+    .last4-card{
+      border:1px solid #bfdbfe; border-radius:12px; background:#fff;
+      padding:8px 10px 10px; min-width:0;
+    }
+    .last4-head{
+      width:100%; display:flex; align-items:center; justify-content:space-between; gap:8px;
+      border:0; background:transparent; padding:2px 0 8px; cursor:pointer;
+      font:inherit; font-weight:700; font-size:14px; color:#1d4ed8; text-align:left;
+    }
+    .last4-chevron{
+      flex:0 0 auto; width:18px; height:18px; color:#2563eb;
+      transition:transform .15s ease;
+    }
+    .last4-card.is-open .last4-chevron{ transform:rotate(180deg); }
+    .last4-form{
+      font-size:12px; line-height:1.45; color:#334155; margin:0 0 8px;
+      font-variant-numeric:tabular-nums;
+    }
+    .last4-form .last4-sep{ color:#94a3b8; margin:0 4px; }
+    .last4-score-w{ color:#16a34a; font-weight:700; }
+    .last4-score-l{ color:#dc2626; font-weight:700; }
+    .last4-score-d{ color:#2563eb; font-weight:700; }
+    .last4-score-u{ color:#64748b; font-weight:600; }
+    .last4-avgs{
+      font-size:12px; color:#475569; line-height:1.5;
+      font-variant-numeric:tabular-nums;
+    }
+    .last4-avgs-row{ display:flex; flex-wrap:wrap; gap:4px 0; }
+    .last4-avgs-item{ white-space:nowrap; }
+    .last4-avgs-pipe{ color:#94a3b8; margin:0 8px; }
+    .last4-avgs-label{ color:#64748b; }
+    .last4-table-wrap{ overflow-x:auto; margin-top:2px; }
+    .last4-table{
+      width:100%; border-collapse:collapse; font-size:11px;
+      font-variant-numeric:tabular-nums; background:#fff;
+    }
+    .last4-table th, .last4-table td{
+      border:1px solid #e2e8f0; padding:4px 6px; text-align:center; white-space:nowrap;
+    }
+    .last4-table th{ background:#eef2ff; color:#1e3a5f; font-weight:600; }
+    .last4-table td.match{ text-align:left; }
+    .last4-table tr.last4-div-after td{
+      border-bottom:2px solid #ef4444;
+    }
+    .last4-table tbody tr:nth-child(even){ background:#f8fafc; }
+    .last4-more{ margin-top:8px; }
+    .last4-status{ margin:6px 0 0; }
+    .last4-empty{ font-size:12px; color:#64748b; margin:0; }
+    @media (max-width:860px){
+      .last4-grid{ grid-template-columns:1fr; }
+    }
     .goal-predict-block h5{
       margin:0 0 6px; font-size:12px; font-weight:600; color:#334155;
       letter-spacing:.02em;
@@ -1541,6 +1598,28 @@ Osasuna,Leganes,2.40,3.25,3.10</textarea>
             <p class="hint" id="trendsHint" style="display:none">Выберите лигу и команды, затем нажмите «Рассчитать тенденции».</p>
           </div>
         </div>
+      </div>
+      <div id="last4Block" class="last4" hidden>
+        <h4 class="last4-title">Контекст последних 4 матчей</h4>
+        <div class="last4-grid">
+          <div class="last4-card" data-last4-side="home" id="last4CardHome">
+            <button type="button" class="last4-head" data-last4-toggle="home" aria-expanded="false">
+              <span data-last4-title>Команда — последние 4 матча</span>
+              <svg class="last4-chevron" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M5.2 7.5a1 1 0 0 1 1.4 0L10 10.9l3.4-3.4a1 1 0 1 1 1.4 1.4l-4.1 4.1a1 1 0 0 1-1.4 0L5.2 8.9a1 1 0 0 1 0-1.4z"/></svg>
+            </button>
+            <div class="last4-collapsed" data-last4-collapsed></div>
+            <div class="last4-expanded" data-last4-expanded hidden></div>
+          </div>
+          <div class="last4-card" data-last4-side="away" id="last4CardAway">
+            <button type="button" class="last4-head" data-last4-toggle="away" aria-expanded="false">
+              <span data-last4-title>Команда — последние 4 матча</span>
+              <svg class="last4-chevron" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M5.2 7.5a1 1 0 0 1 1.4 0L10 10.9l3.4-3.4a1 1 0 1 1 1.4 1.4l-4.1 4.1a1 1 0 0 1-1.4 0L5.2 8.9a1 1 0 0 1 0-1.4z"/></svg>
+            </button>
+            <div class="last4-collapsed" data-last4-collapsed></div>
+            <div class="last4-expanded" data-last4-expanded hidden></div>
+          </div>
+        </div>
+        <p id="last4Status" class="hint last4-status" hidden></p>
       </div>
       <div id="advStatsBlock" class="adv-stats">
         <button type="button" id="advStatsToggle" class="btn" aria-expanded="false" aria-controls="advStatsPanel">Продвинутая статистика лиги</button>
@@ -16469,6 +16548,175 @@ bash scripts/update_and_serve.sh --start</div>
     }
     // ADV_STATS_PURE_END
 
+    // LAST4_PURE_BEGIN
+    const LAST4_FORM_N = 4;
+    const LAST4_PAGE_N = 15;
+    const LAST4_STAT_KEYS = ['xg','xga','xgot','xgota','big_chances','big_chances_a','touches_box','tob_a'];
+    const LAST4_AVG_PAIRS = [
+      { keyFor: 'xg', keyAgainst: 'xga', label: 'npxG / npxG(a)', short: 'npxG' },
+      { keyFor: 'xgot', keyAgainst: 'xgota', label: 'npxGOT(a)', short: 'npxGOT' },
+      { keyFor: 'big_chances', keyAgainst: 'big_chances_a', label: 'Big chances(a)', short: 'Big chances' },
+      { keyFor: 'touches_box', keyAgainst: 'tob_a', label: 'Box touches', short: 'Box touches' },
+    ];
+
+    function last4DateISO(value){
+      if (value == null || value === '') return '';
+      if (value instanceof Date && !Number.isNaN(value.getTime())){
+        const y = value.getFullYear();
+        const m = String(value.getMonth() + 1).padStart(2, '0');
+        const d = String(value.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+      return String(value).slice(0, 10);
+    }
+
+    function last4ScorePolarity(goalsFor, goalsAgainst){
+      const gf = advStatsNum(goalsFor);
+      const ga = advStatsNum(goalsAgainst);
+      if (gf == null || ga == null) return null;
+      if (gf > ga) return 'win';
+      if (gf < ga) return 'loss';
+      return 'draw';
+    }
+
+    function last4FmtScore(goalsFor, goalsAgainst){
+      const gf = advStatsNum(goalsFor);
+      const ga = advStatsNum(goalsAgainst);
+      if (gf == null || ga == null) return null;
+      return `${Math.round(gf)}:${Math.round(ga)}`;
+    }
+
+    function last4FmtStat(v, kind){
+      const n = advStatsNum(v);
+      if (n == null) return '—';
+      if (kind === 'xg' || kind === 'xgot') return n.toFixed(2);
+      if (Number.isInteger(n)) return String(n);
+      return n.toFixed(1);
+    }
+
+    function last4FmtPair(forVal, againstVal, kind){
+      return `${last4FmtStat(forVal, kind)} / ${last4FmtStat(againstVal, kind)}`;
+    }
+
+    function last4VenueLabel(venue){
+      const v = String(venue || '').toLowerCase();
+      if (v === 'home') return 'H';
+      if (v === 'away') return 'A';
+      return '';
+    }
+
+    function last4GoalsForTeam(venue, homeGoals, awayGoals){
+      const v = String(venue || '').toLowerCase();
+      const hg = advStatsNum(homeGoals);
+      const ag = advStatsNum(awayGoals);
+      if (hg == null || ag == null) return { goalsFor: null, goalsAgainst: null };
+      if (v === 'home') return { goalsFor: hg, goalsAgainst: ag };
+      if (v === 'away') return { goalsFor: ag, goalsAgainst: hg };
+      return { goalsFor: null, goalsAgainst: null };
+    }
+
+    function last4IndexRowsByMatch(rows){
+      const byMatch = new Map();
+      (rows || []).forEach(r => {
+        if (r == null || r.match_id == null) return;
+        const mid = String(r.match_id);
+        if (!byMatch.has(mid)) byMatch.set(mid, {});
+        const slot = byMatch.get(mid);
+        const venue = String(r.venue || '').toLowerCase();
+        if (venue === 'home' || venue === 'away') slot[venue] = r;
+      });
+      return byMatch;
+    }
+
+    function last4BuildTeamMatches(teamId, rows, scoresByMatchId, asOfDate){
+      const tid = String(teamId || '');
+      if (!tid) return [];
+      const asOf = last4DateISO(asOfDate || new Date());
+      const byMatch = last4IndexRowsByMatch(rows);
+      const scores = scoresByMatchId || {};
+      const out = [];
+      (rows || []).forEach(r => {
+        if (String(r.team_id) !== tid) return;
+        const d = last4DateISO(r.match_date);
+        if (!d || (asOf && d > asOf)) return;
+        const mid = String(r.match_id);
+        const pair = byMatch.get(mid) || {};
+        const venue = String(r.venue || '').toLowerCase();
+        const oppRow = venue === 'home' ? pair.away : (venue === 'away' ? pair.home : null);
+        const score = scores[mid] || scores[Number(mid)] || null;
+        const goals = last4GoalsForTeam(
+          venue,
+          score && score.home_goals,
+          score && score.away_goals
+        );
+        const item = {
+          matchId: mid,
+          matchDate: d,
+          venue,
+          venueLabel: last4VenueLabel(venue),
+          teamId: tid,
+          teamName: r.team_name || tid,
+          opponent: (oppRow && oppRow.team_name) || '',
+          goalsFor: goals.goalsFor,
+          goalsAgainst: goals.goalsAgainst,
+          result: last4ScorePolarity(goals.goalsFor, goals.goalsAgainst),
+          scoreText: last4FmtScore(goals.goalsFor, goals.goalsAgainst),
+        };
+        LAST4_STAT_KEYS.forEach(k => { item[k] = advStatsNum(r[k]); });
+        out.push(item);
+      });
+      out.sort((a, b) => {
+        if (a.matchDate !== b.matchDate) return a.matchDate < b.matchDate ? 1 : -1;
+        return String(b.matchId).localeCompare(String(a.matchId));
+      });
+      return out;
+    }
+
+    function last4FormMatches(matches){
+      return (matches || []).slice(0, LAST4_FORM_N);
+    }
+
+    function last4Averages(matches){
+      const src = last4FormMatches(matches);
+      const avg = { n: src.length };
+      LAST4_STAT_KEYS.forEach(key => {
+        let sum = 0;
+        let count = 0;
+        src.forEach(m => {
+          const n = advStatsNum(m[key]);
+          if (n == null) return;
+          sum += n;
+          count += 1;
+        });
+        avg[key] = count ? sum / count : null;
+      });
+      return avg;
+    }
+
+    function last4VisibleMatches(matches, showAll){
+      const list = matches || [];
+      if (showAll) return list.slice();
+      return list.slice(0, LAST4_PAGE_N);
+    }
+
+    function last4NeedsMoreButton(matches, showAll){
+      return !showAll && (matches || []).length > LAST4_PAGE_N;
+    }
+
+    function last4DividerAfterIndex(){
+      return LAST4_FORM_N - 1;
+    }
+
+    function last4FormParts(matches){
+      return last4FormMatches(matches).map(m => ({
+        opponent: m.opponent || '—',
+        venueLabel: m.venueLabel || '',
+        scoreText: m.scoreText,
+        result: m.result,
+      }));
+    }
+    // LAST4_PURE_END
+
     function advStatsRender(){
       const tbody = document.querySelector('#advStatsTable tbody');
       const status = document.getElementById('advStatsStatus');
@@ -16601,6 +16849,241 @@ bash scripts/update_and_serve.sh --start</div>
       });
     }
 
+    // ========== Контекст последних 4 матчей (отображение, без расчёта кэфов) ==========
+    const last4State = {
+      rows: [],
+      scores: null,
+      scoresLoaded: false,
+      loadedKey: '',
+      seasonLabel: '',
+      open: { home: false, away: false },
+      showAll: { home: false, away: false },
+    };
+
+    function last4ScoreClass(result){
+      if (result === 'win') return 'last4-score-w';
+      if (result === 'loss') return 'last4-score-l';
+      if (result === 'draw') return 'last4-score-d';
+      return 'last4-score-u';
+    }
+
+    function last4RenderScoreSpan(scoreText, result){
+      const text = scoreText || '—';
+      return `<span class="${last4ScoreClass(result)}">${escapeHtml(text)}</span>`;
+    }
+
+    function last4RenderFormHtml(matches){
+      const parts = last4FormParts(matches);
+      if (!parts.length) return '<p class="last4-empty">Нет сыгранных матчей сезона</p>';
+      return `<div class="last4-form">${parts.map((p, i) => {
+        const venue = p.venueLabel ? ` (${escapeHtml(p.venueLabel)})` : '';
+        const chunk = `${escapeHtml(p.opponent)}${venue} ${last4RenderScoreSpan(p.scoreText, p.result)}`;
+        const sep = i ? '<span class="last4-sep">·</span>' : '';
+        return `${sep}${chunk}`;
+      }).join('')}</div>`;
+    }
+
+    function last4RenderAvgsHtml(matches){
+      const avg = last4Averages(matches);
+      if (!avg.n) return '';
+      const items = [
+        { pair: LAST4_AVG_PAIRS[0], kind: 'xg' },
+        { pair: LAST4_AVG_PAIRS[2], kind: 'count' },
+        { pair: LAST4_AVG_PAIRS[1], kind: 'xgot' },
+        { pair: LAST4_AVG_PAIRS[3], kind: 'count' },
+      ];
+      const row1 = items.slice(0, 3).map((it, i) => {
+        const pipe = i ? '<span class="last4-avgs-pipe">|</span>' : '';
+        const text = last4FmtPair(avg[it.pair.keyFor], avg[it.pair.keyAgainst], it.kind === 'count' ? 'count' : it.kind);
+        return `${pipe}<span class="last4-avgs-item"><span class="last4-avgs-label">${escapeHtml(it.pair.label)}</span> ${escapeHtml(text)}</span>`;
+      }).join('');
+      const it = items[3];
+      const text = last4FmtPair(avg[it.pair.keyFor], avg[it.pair.keyAgainst], 'count');
+      const row2 = `<span class="last4-avgs-item"><span class="last4-avgs-label">${escapeHtml(it.pair.label)}</span> ${escapeHtml(text)}</span>`;
+      return `<div class="last4-avgs"><div class="last4-avgs-row">${row1}</div><div class="last4-avgs-row">${row2}</div></div>`;
+    }
+
+    function last4RenderTableHtml(side, matches){
+      const showAll = !!last4State.showAll[side];
+      const visible = last4VisibleMatches(matches, showAll);
+      const divAt = last4DividerAfterIndex();
+      if (!visible.length){
+        return '<p class="last4-empty">Нет сыгранных матчей сезона</p>';
+      }
+      const head = '<thead><tr>'
+        + '<th>Матч</th><th>Счет</th>'
+        + '<th>npxG / npxG(a)</th><th>Big chances(a)</th><th>npxGOT(a)</th><th>Box touches</th>'
+        + '</tr></thead>';
+      const body = visible.map((m, idx) => {
+        const venue = m.venueLabel ? ` (${escapeHtml(m.venueLabel)})` : '';
+        const cls = idx === divAt ? ' class="last4-div-after"' : '';
+        return `<tr${cls}>`
+          + `<td class="match">${escapeHtml(m.opponent || '—')}${venue}</td>`
+          + `<td>${last4RenderScoreSpan(m.scoreText, m.result)}</td>`
+          + `<td>${escapeHtml(last4FmtPair(m.xg, m.xga, 'xg'))}</td>`
+          + `<td>${escapeHtml(last4FmtPair(m.big_chances, m.big_chances_a, 'count'))}</td>`
+          + `<td>${escapeHtml(last4FmtPair(m.xgot, m.xgota, 'xgot'))}</td>`
+          + `<td>${escapeHtml(last4FmtPair(m.touches_box, m.tob_a, 'count'))}</td>`
+          + `</tr>`;
+      }).join('');
+      let more = '';
+      if (last4NeedsMoreButton(matches, showAll)){
+        more = `<div class="last4-more"><button type="button" class="btn" data-last4-more="${side}">Дальше</button></div>`;
+      }
+      return `<div class="last4-table-wrap"><table class="last4-table">${head}<tbody>${body}</tbody></table></div>${more}`;
+    }
+
+    function last4RenderCard(side, teamId, teamName){
+      const card = document.querySelector(`[data-last4-side="${side}"]`);
+      if (!card) return;
+      const title = card.querySelector('[data-last4-title]');
+      const collapsed = card.querySelector('[data-last4-collapsed]');
+      const expanded = card.querySelector('[data-last4-expanded]');
+      const toggle = card.querySelector('[data-last4-toggle]');
+      const name = teamName || 'Команда';
+      if (title) title.textContent = `${name} — последние 4 матча`;
+      const matches = last4BuildTeamMatches(teamId, last4State.rows, last4State.scores || {}, new Date());
+      const open = !!last4State.open[side];
+      card.classList.toggle('is-open', open);
+      if (toggle) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (collapsed){
+        collapsed.hidden = open;
+        collapsed.innerHTML = last4RenderFormHtml(matches) + last4RenderAvgsHtml(matches);
+      }
+      if (expanded){
+        expanded.hidden = !open;
+        expanded.innerHTML = open ? last4RenderTableHtml(side, matches) : '';
+      }
+    }
+
+    function last4Render(){
+      const block = document.getElementById('last4Block');
+      const status = document.getElementById('last4Status');
+      const picked = (typeof goalPredSelectedTeams === 'function') ? goalPredSelectedTeams() : null;
+      if (!block) return;
+      if (!picked || !picked.homeId || !picked.awayId){
+        block.hidden = true;
+        if (status){ status.hidden = true; status.textContent = ''; }
+        return;
+      }
+      block.hidden = false;
+      const leagueId = picked.leagueId || document.getElementById('goalPredLeague')?.value || '';
+      const homeName = (typeof sbTeamName === 'function' && sbTeamName(leagueId, picked.homeId))
+        || picked.homeName
+        || 'Хозяева';
+      const awayName = (typeof sbTeamName === 'function' && sbTeamName(leagueId, picked.awayId))
+        || picked.awayName
+        || 'Гости';
+      last4RenderCard('home', picked.homeId, homeName);
+      last4RenderCard('away', picked.awayId, awayName);
+      if (status){
+        if (!last4State.rows.length){
+          status.hidden = false;
+          status.textContent = 'Нет продвинутой статистики за текущий сезон для этих команд.';
+        } else {
+          status.hidden = true;
+          status.textContent = '';
+        }
+      }
+    }
+
+    async function last4LoadScores(){
+      if (last4State.scoresLoaded) return last4State.scores || {};
+      last4State.scoresLoaded = true;
+      try {
+        const res = await fetchWithTimeout('match_scores_2026-27.json', { cache: 'no-store' }, 8000);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        last4State.scores = data && typeof data === 'object' ? data : {};
+      } catch (e){
+        console.warn('last4LoadScores', e);
+        last4State.scores = {};
+      }
+      return last4State.scores;
+    }
+
+    async function last4Load(){
+      const picked = (typeof goalPredSelectedTeams === 'function') ? goalPredSelectedTeams() : null;
+      const block = document.getElementById('last4Block');
+      if (!picked || !picked.homeId || !picked.awayId){
+        if (block) block.hidden = true;
+        return;
+      }
+      if (block) block.hidden = false;
+      const leagueId = picked.leagueId || document.getElementById('goalPredLeague')?.value || '';
+      try {
+        await last4LoadScores();
+        if (!window.__SB.seasons || !window.__SB.seasons.length) await sbLoadSeasonSummary();
+        const season = advStatsCurrentSeason(leagueId);
+        if (!season){
+          last4State.rows = [];
+          last4State.loadedKey = '';
+          last4State.seasonLabel = '';
+          last4Render();
+          return;
+        }
+        const key = `${leagueId}|${season.season_id}`;
+        last4State.seasonLabel = season.season_label || '';
+        if (last4State.loadedKey !== key){
+          if (advStatsState.loadedKey === key && Array.isArray(advStatsState.rows) && advStatsState.rows.length){
+            last4State.rows = advStatsState.rows;
+          } else {
+            const q = [
+              'select=match_id,team_id,team_name,match_date,venue,xg,xga,xgot,xgota,big_chances,big_chances_a,touches_box,tob_a',
+              `league_id=eq.${encodeURIComponent(leagueId)}`,
+              `season_id=eq.${encodeURIComponent(season.season_id)}`,
+              'order=match_date.asc',
+            ].join('&');
+            const rows = await sbFetchAllRows(`/v_team_match_advanced_stats?${q}`);
+            last4State.rows = Array.isArray(rows) ? rows : [];
+          }
+          last4State.loadedKey = key;
+          last4State.showAll = { home: false, away: false };
+        }
+        last4Render();
+      } catch (e){
+        console.error('last4Load', e);
+        last4State.rows = [];
+        last4State.loadedKey = '';
+        last4Render();
+        const status = document.getElementById('last4Status');
+        if (status){
+          status.hidden = false;
+          status.textContent = 'Не удалось загрузить контекст последних матчей: ' + (e.message || e);
+        }
+      }
+    }
+
+    function last4Init(){
+      document.querySelectorAll('[data-last4-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const side = btn.getAttribute('data-last4-toggle');
+          if (side !== 'home' && side !== 'away') return;
+          last4State.open[side] = !last4State.open[side];
+          last4Render();
+        });
+      });
+      document.getElementById('last4Block')?.addEventListener('click', (e) => {
+        const more = e.target.closest('[data-last4-more]');
+        if (!more) return;
+        const side = more.getAttribute('data-last4-more');
+        if (side !== 'home' && side !== 'away') return;
+        last4State.showAll[side] = true;
+        last4Render();
+      });
+      ['goalPredLeague','goalPredHome','goalPredAway'].forEach(id => {
+        document.getElementById(id)?.addEventListener('change', () => {
+          if (id === 'goalPredLeague'){
+            last4State.loadedKey = '';
+            last4State.open = { home: false, away: false };
+            last4State.showAll = { home: false, away: false };
+          }
+          last4Load();
+        });
+      });
+      last4Load();
+    }
+
     bindClick('goalHistClear',()=>{
       if(!gmLoadPredHist().length) return;
       if(confirm('Очистить всю историю расчётов?')){ gmSavePredHist([]); gmRenderPredHist(); }
@@ -16620,6 +17103,7 @@ bash scripts/update_and_serve.sh --start</div>
     loadApiConfig().catch(e => console.error('API config preload failed', e));
     goalInitTab().catch(e => console.error('goalInitTab failed', e));
     try { advStatsInit(); } catch (e) { console.error('advStatsInit', e); }
+    try { last4Init(); } catch (e) { console.error('last4Init', e); }
     setJsStatus('Версия goal-model-v1 — Линия: Supabase → S/D → λ → матрица → рынки');
     } catch (err) {
       setJsStatus('Ошибка JS: ' + (err.message || err), true);
